@@ -5,10 +5,9 @@ import Menu from '../components/Menu.astro';
 import KepalaBagian from '../components/KepalaBagian.astro';
 import KorselDuta from '../components/KorselDuta.astro';
 import Sampul from '../components/Sampul.astro';
-import Objek from '../components/Objek.astro';
 import { situs } from '../data/situs';
 import { guru, ringkasan, siswa, tahapan, tanyaJawab } from '../data/program';
-import { altFoto, foto, panggilan, pilihDuta, semuaBuku, semuaDuta, tautan, type Duta } from '../lib/data';
+import { altFoto, foto, objek, panggilan, pilihDuta, sampulAsli, semuaBuku, semuaDuta, tautan, type Duta } from '../lib/data';
 
 const pilihan = await pilihDuta(situs.dutaPilihan);
 const [utama] = pilihan;
@@ -27,9 +26,11 @@ const deretPenutup = deret(penutup[pusat], penutup.slice(0, pusat), penutup.slic
 const asal = semua.toSorted((a, b) => a.data.daerah.localeCompare(b.data.daerah, 'id'));
 const buku = await semuaBuku();
 const bukuPilihan = situs.bukuPilihan.flatMap((id) => buku.find((b) => b.buku.id === id) ?? []);
+// Kartu Duta guru memakai sampul antologi sekolah yang disusun bersama guru, sampai foto Duta guru tersedia.
+const kipas = ['nadi-borneo-di-pesisir-teluk', 'sekolahku-duniaku', 'bumi-nusantara-jilid-1', 'senyum-di-balik-keringat', 'jejak-persahabatan'];
 const kelompok = [
-  { judul: 'Duta Literasi Siswa', isi: 'Siswa SD, SMP, dan SMA yang menang lewat puisi, cerita, cerpen, dan esai.', ke: '/duta-literasi-siswa/', objek: 'piala.webp', latar: 'biru-gelap', bidang: siswa.bidang },
-  { judul: 'Duta Literasi Guru', isi: 'Guru yang membagikan praktik baik dan tulisannya untuk dipakai guru lain.', ke: '/duta-literasi-guru/', objek: 'mik.webp', latar: 'ungu-gelap', bidang: guru.bidang },
+  { judul: 'Duta Literasi Siswa', isi: 'Siswa SD, SMP, dan SMA yang menang lewat puisi, cerita, cerpen, dan esai.', ke: '/duta-literasi-siswa/', gambar: 'duta', latar: 'biru-gelap', bidang: siswa.bidang },
+  { judul: 'Duta Literasi Guru', isi: 'Guru yang membagikan praktik baik dan tulisannya untuk dipakai guru lain.', ke: '/duta-literasi-guru/', gambar: 'buku', latar: 'ungu-gelap', bidang: guru.bidang },
 ];
 ---
 <Halaman>
@@ -96,7 +97,11 @@ const kelompok = [
         {kelompok.map((k) => (
           <div>
             <a class="pintu" href={tautan(k.ke)}>
-              <Objek nama={k.objek} latar={k.latar} class="penuh" />
+              <span class={`adegan latar-${k.latar}`}>
+                {k.gambar === 'duta'
+                  ? <Image class="bersama" src={objek('duta-bersama.webp')} alt="Lima Duta Literasi Siswa" width={1180} />
+                  : <span class="kipas">{kipas.map((b, i) => <Image src={sampulAsli(`${b}.jpg`)} alt="" width={360} style={`--i:${i - 2}`} />)}</span>}
+              </span>
               <span><strong>{k.judul}</strong><span>{k.isi}</span><span class="garis-bawah">Baca detail programnya</span></span>
             </a>
             <div class="bidang">
@@ -199,11 +204,22 @@ const kelompok = [
   .cerita .asal { font-size: 16px; color: #d6deff; }
 
   .kelompok { gap: 40px 20px; }
-  .pintu { position: relative; display: block; min-height: 490px; overflow: hidden; border-radius: 28px; color: var(--putih); text-decoration: none; }
-  .pintu :global(.penuh) { position: absolute; inset: 0; height: 100%; place-items: start center; padding-top: 40px; border-radius: 0; }
-  .pintu :global(.penuh img) { height: 270px; transition: transform .35s; }
-  .pintu:hover :global(.penuh img) { transform: scale(1.05); }
-  .pintu > span:last-child { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(24px, 3vw, 36px); font-size: 18px; line-height: 1.5; color: #dde4ff; }
+  .pintu { position: relative; display: block; container-type: inline-size; min-height: 530px; overflow: hidden; border-radius: 28px; color: var(--putih); text-decoration: none; }
+  .adegan { position: absolute; inset: 0; background: var(--bg) center / cover; }
+  .adegan::before { content: ''; position: absolute; left: 50%; top: 44px; width: min(290px, 60cqw); aspect-ratio: 1; border-radius: 50%; background: #ffb52e; transform: translateX(-50%); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .adegan::after { content: ''; position: absolute; inset: 36% 0 0; background: linear-gradient(transparent, var(--dasar) 44%); }
+  .latar-biru-gelap { --dasar: #0b1245; }
+  .latar-ungu-gelap { --dasar: #190a48; }
+  .bersama { position: absolute; left: 50%; top: 34px; width: max(100%, 470px); max-width: none; height: auto; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  .kipas { position: absolute; inset: 0; isolation: isolate; }
+  .kipas img { position: absolute; left: 50%; top: 62px; width: min(182px, 40cqw); height: auto; border-radius: 3px 9px 9px 3px; box-shadow: 0 16px 30px rgb(13 10 50 / .42); z-index: calc(3 - max(var(--i), -1 * var(--i))); transform: translateX(calc(-50% + var(--i) * var(--jarak-buku, min(84px, 15cqw)))) translateY(calc(max(var(--i), -1 * var(--i)) * 20px)) rotate(calc(var(--i) * 7deg)); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+  @media (hover: hover) {
+    .pintu:hover .bersama { transform: translateX(-50%) scale(1.035); }
+    .pintu:hover .adegan::before { transform: translateX(-50%) scale(1.08); }
+    .pintu:hover .kipas { --jarak-buku: min(96px, 17cqw); }
+  }
+  @media (max-width: 900px) { .pintu { min-height: 500px; } }
+  .pintu > span:last-child { z-index: 1; position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(24px, 3vw, 36px); font-size: 18px; line-height: 1.5; color: #dde4ff; }
   .pintu strong { font-size: 32px; line-height: 1.12; letter-spacing: -.035em; font-weight: 500; color: var(--putih); }
   .bidang { padding: 0 8px; }
   .bidang h3 { font-size: 18px; letter-spacing: 0; }
