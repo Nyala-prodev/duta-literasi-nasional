@@ -13,7 +13,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
   <section class="cahaya"><Menu />
     <div class="atas"><div class="wadah">
       <h1>Karya para Duta</h1>
-      <p>Puisi dan cerpen yang mereka tulis untuk lomba literasi. Pilih salah satu untuk membacanya.</p>
+      <p>Puisi dan cerpen para Duta, dengan sampul buku sekolah yang memuatnya. Pilih salah satu untuk membacanya.</p>
       {semua.length > 0 && <div class="panel" id="buku" tabindex="-1">
         {semua.map(({ buku, penulis }, i) => (
           <article data-detail={buku.id} hidden={i > 0}>
@@ -25,7 +25,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
               {buku.data.cuplikan && <blockquote>{buku.data.cuplikan.map((x) => <>{x}<br /></>)}</blockquote>}
               {buku.data.ringkasan && <p>{buku.data.ringkasan}</p>}
               {buku.data.pertanyaan && <p><span class="biru">Pertanyaan diskusi:</span> {buku.data.pertanyaan}</p>}
-              {buku.data.antologi && <p>Sampul di samping adalah buku <em>{buku.data.antologi.judul}</em>, {buku.data.antologi.keterangan}.</p>}
+              {buku.data.antologi && <p><span class="biru">Dimuat di buku:</span> {buku.data.antologi.judul}, {buku.data.antologi.keterangan}.</p>}
               <div class="penulis">
                 <Image class="foto-kecil" src={foto(penulis.data.foto)} alt="" width={104} />
                 <span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}, {penulis.data.daerah}</span></span>
@@ -33,7 +33,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
               <div class="aksi">
                 {naskah(buku.id) && <a class="tombol" href={tautan(`/karya/${buku.id}/`)}>Baca lengkap</a>}
                 {buku.data.berkas && <a class="tombol" href={buku.data.berkas}>Baca buku</a>}
-                {buku.data.antologi && <a class="tombol tombol-terang" href={buku.data.antologi.tautan}>Lihat buku di Nyalagaleri</a>}
+                {buku.data.antologi?.tautan && <a class="tombol tombol-terang" href={buku.data.antologi.tautan}>Lihat buku di Nyalagaleri</a>}
                 <a class="tombol tombol-terang" href={tautan(`/profil/${penulis.id}/`)}>Lihat profil penulis</a>
               </div>
               {!buku.data.antologi && !buku.data.contoh && <p class="catatan">Sampul ini ilustrasi untuk situs.</p>}
@@ -51,18 +51,18 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
         {kategori.map((k) => <button type="button" data-kelompok-tombol={k} aria-pressed="false">{k}</button>)}
       </div>
       <div class="isian">
-        <label>Cari<input type="search" placeholder="Judul atau nama penulis" /></label>
+        <label>Cari<input type="search" placeholder="Judul karya, buku, atau penulis" /></label>
 {semua.some((b) => b.penulis.data.kelompok === 'guru') && <label>Penulis<select><option value="">Siswa dan guru</option><option value="siswa">Siswa</option><option value="guru">Guru</option></select></label>}
       </div>
     </div>
     <p class="redup"><span data-jumlah aria-live="polite">{semua.length} karya</span>{situs.tampilkanContoh && ', termasuk contoh'}</p>
     <div class="kisi">
       {semua.map(({ buku, penulis }) => (
-        <a href={`#${buku.id}`} data-butir data-kelompok={buku.data.kategori} data-pilihan={penulis.data.kelompok} data-teks={`${buku.data.judul} ${buku.data.jenis} ${penulis.data.nama} ${penulis.data.sekolah}`.toLocaleLowerCase('id')}>
+        <a href={`#${buku.id}`} data-butir data-kelompok={buku.data.kategori} data-pilihan={penulis.data.kelompok} data-teks={`${buku.data.judul} ${buku.data.antologi?.judul ?? ''} ${buku.data.jenis} ${penulis.data.nama} ${penulis.data.sekolah}`.toLocaleLowerCase('id')}>
           <Sampul {buku} {penulis} />
           <strong>{buku.data.judul}</strong>
           <span class="redup">{buku.data.jenis}, {penulis.data.nama}</span>
-          {buku.data.antologi && <span class="redup">Sampul: {buku.data.antologi.judul}</span>}
+          {buku.data.antologi && <span class="redup">Buku: {buku.data.antologi.judul}</span>}
         </a>
       ))}
     </div>

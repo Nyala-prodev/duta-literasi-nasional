@@ -32,6 +32,7 @@ const pemisah = (x: string) => x === '***' || x === '-Selesai-';
             <span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}</span></span>
           </a>
           <p class="redup">{d.jenis}{d.prestasi && `. ${d.prestasi}`}</p>
+          {d.antologi && <p>Dimuat di buku {d.antologi.tautan ? <a href={d.antologi.tautan}>{d.antologi.judul}</a> : d.antologi.judul}, {d.antologi.keterangan}.</p>}
         </div>
       </div>
     </header>

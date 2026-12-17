@@ -71,7 +71,7 @@ Warna latar tiap bagian memakai `data-nuansa="biru"`, `"oranye"`, atau `"ungu"` 
 Data 18 Duta siswa sudah asli, diambil dari formulir perkenalan November 2026. Cerita mereka dirapikan tanpa mengubah maksudnya. Data contoh dari tahap desain masih ada di `duta.json` dan `buku.json` dengan tanda `"contoh": true`, dan tidak ditampilkan.
 
 - [ ] Minta foto yang lebih tajam untuk Habib Bulloh, Rafael Adonai Mewo, dan Aldira Putri Fiandra
-- [ ] Lengkapi sampul asli. Baru `desaku` yang memakai sampul buku dari Nyalagaleri, karya lain memakai ilustrasi. Simpan gambarnya di `src/assets/sampul/`, lalu isi `antologi` di `buku.json`
+- [ ] Tujuh buku (FL Balikpapan dan FL Batang Hari) belum ada di Nyalagaleri. Kalau sudah terbit, isi `antologi.tautan` di `buku.json`
 - [ ] Tambahkan data Duta guru
 - [ ] Pastikan peringkat Khairin di lomba puisi dan judul cerpen nasional Tiardina
 - [ ] Ganti logo sementara di `src/components/Logo.astro` dan `public/favicon.svg`
