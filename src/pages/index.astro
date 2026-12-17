@@ -76,7 +76,7 @@ const kelompok = [
       <div class="cerita">
         {pilihan.map((d, i) => (
           <a class:list={['berfoto', { lebar: i === 0 }]} href={tautan(`/profil/${d.id}/`)}>
-            <Image src={foto((i === 0 && d.data.fotoLebar) || d.data.foto)} alt={altFoto(d)} widths={[480, 800, 1600]} sizes={i === 0 ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 860px) 100vw, 590px'} />
+            <Image src={foto((i === 0 ? d.data.fotoLebar : d.data.fotoKartu) ?? d.data.foto)} alt={altFoto(d)} widths={[480, 800, 1600]} sizes={i === 0 ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 860px) 100vw, 590px'} />
             <span class="isi">
               <span class="lencana">{d.data.prestasiUtama.gelar} {d.data.prestasiUtama.lomba}</span>
               <strong>{d.data.nama}</strong>

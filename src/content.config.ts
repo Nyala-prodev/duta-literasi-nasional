@@ -22,6 +22,8 @@ const duta = defineCollection({
       foto: z.string(),
       /** Foto mendatar untuk kartu besar di Beranda */
       fotoLebar: z.string().optional(),
+      /** Foto dengan warna latar lain untuk dua kartu di bawah kartu besar di Beranda */
+      fotoKartu: z.string().optional(),
       prestasiUtama: z.object({ gelar: z.string(), lomba: z.string(), acara: z.string() }),
       /** Duta hanya tampil di situs kalau nilainya true. Untuk siswa, izinnya dari orang tua atau wali. */
       izinPublikasi: z.boolean(),
