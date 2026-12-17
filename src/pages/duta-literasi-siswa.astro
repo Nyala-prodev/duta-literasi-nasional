@@ -32,7 +32,7 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
     <Rincian isi={siswa.jenjang} />
   </div></section>
 
-  <section class="bagian"><div class="wadah samping">
+  <section class="bagian" data-nuansa="biru"><div class="wadah samping">
     <div><h2>Tiga kelas dasar</h2><p class="teks">Semua peserta mengikuti ketiganya sebelum memilih bidang.</p></div>
     <Rincian isi={siswa.kelas} />
   </div></section>
@@ -42,7 +42,7 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
     <KartuBidang bidang={siswa.bidang} />
   </div></section>
 
-  <section class="bagian"><div class="wadah tumpuk">
+  <section class="bagian" data-nuansa="oranye"><div class="wadah tumpuk">
     <KepalaBagian judul="Kegiatan setiap minggu" />
     <ol class="minggu">
       {siswa.mingguan.map((m, i) => <li><span class="redup">Minggu {i + 1}</span><strong>{m.kegiatan}</strong><span class="redup">Hasil: {m.hasil[0].toLowerCase() + m.hasil.slice(1)}</span></li>)}

@@ -21,7 +21,7 @@ const aktif = (ke: string) => rapi(Astro.url.pathname) === rapi(tautan(ke));
 </header>
 
 <style>
-  header { position: relative; z-index: 3; padding: 24px 16px 0; }
+  header { view-transition-name: menu; position: relative; z-index: 3; padding: 24px 16px 0; }
   div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; max-width: 1040px; margin-inline: auto; padding: 10px 12px; border-radius: 38px; background: var(--navy); }
   a { display: flex; align-items: center; text-decoration: none; }
   .merek { gap: 11px; color: var(--putih); font-size: 18px; font-weight: 500; line-height: 1.15; letter-spacing: -.02em; }

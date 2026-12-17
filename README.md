@@ -49,6 +49,17 @@ Bagian profil yang datanya kosong tidak ditampilkan. Urutan di situs mengikuti u
 
 Tambahkan satu data di `src/data/buku.json` dan isi `penulis` dengan `id` Duta. Tombol "Baca buku" muncul kalau `berkas` diisi dengan alamat PDF atau tautan buku.
 
+## Gerak dan transisi
+
+| Yang diatur | Berkas |
+| --- | --- |
+| Korsel foto: geser, pegas, gerak otomatis | `src/lib/korsel.ts` |
+| Letak dan ukuran kartu korsel | `src/lib/korsel-posisi.ts` |
+| Elemen mana yang bergerak saat digulir | `src/lib/gerak.ts` |
+| Bentuk gerak, transisi antarbagian, pindah halaman | `src/styles/global.css` |
+
+Warna latar tiap bagian memakai `data-nuansa="biru"`, `"oranye"`, atau `"ungu"` di tag `<section>`. Untuk pengunjung yang mengaktifkan pengurangan gerak di perangkatnya, semua gerak otomatis dimatikan dan korsel tetap bisa digeser.
+
 ## Izin dan data siswa
 
 - Duta hanya tampil kalau `izinPublikasi` bernilai `true`. Isi `true` setelah ada persetujuan tertulis. Untuk siswa, persetujuan dari orang tua atau wali.

@@ -3,17 +3,27 @@ import { Image } from 'astro:assets';
 import Halaman from '../layouts/Halaman.astro';
 import Menu from '../components/Menu.astro';
 import KepalaBagian from '../components/KepalaBagian.astro';
+import KorselDuta from '../components/KorselDuta.astro';
 import Objek from '../components/Objek.astro';
 import { situs } from '../data/situs';
 import { guru, ringkasan, siswa, tahapan, tanyaJawab } from '../data/program';
-import { foto, namaDepan, pilihDuta, semuaBuku, semuaDuta, tautan } from '../lib/data';
+import { foto, namaDepan, pilihDuta, semuaBuku, semuaDuta, tautan, type Duta } from '../lib/data';
 
 const pilihan = await pilihDuta(situs.dutaPilihan);
 const [utama] = pilihan;
-const pembuka = await pilihDuta(situs.fotoPembuka);
-const tengah = Math.ceil(pembuka.length / 2);
+const semua = await semuaDuta();
+// Korsel melingkar: kartu pertama di tengah, paruh depan di kirinya, sisanya di kanan. Duta lain mengisi sisi belakang.
+function deret(tengah: Duta | undefined, kiri: Duta[], kanan: Duta[]) {
+  const dipakai = new Set([tengah, ...kiri, ...kanan].map((d) => d?.id));
+  return [tengah, ...kanan, ...semua.filter((d) => !dipakai.has(d.id)), ...kiri].filter((d) => d !== undefined);
+}
+const pembuka = (await pilihDuta(situs.fotoPembuka)).filter((d) => d.id !== utama?.id);
+const paruh = Math.ceil(pembuka.length / 2);
+const deretPembuka = deret(utama, pembuka.slice(0, paruh), pembuka.slice(paruh));
 const penutup = await pilihDuta(situs.fotoPenutup);
-const asal = (await semuaDuta()).toSorted((a, b) => a.data.daerah.localeCompare(b.data.daerah, 'id'));
+const pusat = Math.floor(penutup.length / 2);
+const deretPenutup = deret(penutup[pusat], penutup.slice(0, pusat), penutup.slice(pusat + 1));
+const asal = semua.toSorted((a, b) => a.data.daerah.localeCompare(b.data.daerah, 'id'));
 const buku = await semuaBuku();
 const bukuPilihan = situs.bukuPilihan.flatMap((id) => buku.find((b) => b.buku.id === id) ?? []);
 const kelompok = [
@@ -32,19 +42,7 @@ const kelompok = [
         <a class="tombol tombol-terang" href="#tentang">Apa itu Duta Literasi?</a>
       </div>
     </div>
-    <div class="deret">
-      {pembuka.slice(0, tengah).map((d) => <Image class="sisi" src={foto(d.data.foto)} alt="" width={560} loading="eager" />)}
-      {utama && (
-        <a class="kartu-tengah" href={tautan(`/profil/${utama.id}/`)}>
-          <span class="berfoto">
-            <Image src={foto(utama.data.foto)} alt={`Foto ${utama.data.nama}`} width={680} loading="eager" fetchpriority="high" />
-            <span class="lencana">{utama.data.prestasiUtama.gelar}</span>
-            <span class="isi"><strong>{utama.data.nama}</strong><span>{utama.data.prestasiUtama.lomba}, {utama.data.daerah}</span></span>
-          </span>
-        </a>
-      )}
-      {pembuka.slice(tengah).map((d) => <Image class="sisi" src={foto(d.data.foto)} alt="" width={560} loading="eager" />)}
-    </div>
+    <div class="deret"><KorselDuta duta={deretPembuka} ragam="pembuka" label="Foto para Duta" /></div>
   </section>
 
   <section class="bagian" id="tentang">
@@ -70,7 +68,7 @@ const kelompok = [
     </div>
   </section>
 
-  <section class="bagian">
+  <section class="bagian" data-nuansa="biru">
     <div class="wadah tumpuk">
       <KepalaBagian judul="Beberapa Duta dan ceritanya" keterangan={situs.masihContoh ? 'Nama, foto, dan kutipan di bawah ini masih contoh.' : undefined} />
       <div class="cerita">
@@ -110,7 +108,7 @@ const kelompok = [
     </div>
   </section>
 
-  <section class="bagian">
+  <section class="bagian" data-nuansa="oranye">
     <div class="wadah tumpuk">
       <KepalaBagian judul="Dari sekolah mana mereka berasal" />
       <ul class="sekolah">
@@ -124,7 +122,7 @@ const kelompok = [
     </div>
   </section>
 
-  <section class="bagian">
+  <section class="bagian" data-nuansa="ungu">
     <div class="wadah tumpuk">
       <KepalaBagian judul="Karya yang bisa dibaca bersama di kelas" keterangan="Di bawah setiap karya ada satu pertanyaan untuk membuka diskusi." />
       <div class="karya">
@@ -160,29 +158,18 @@ const kelompok = [
 
   <section class="penutup">
     <h2>Masih ada Duta lain yang bisa Anda kenali</h2>
-    <div class="lengkung">
-      {penutup.map((d, i) => {
-        const dariTengah = i - (penutup.length - 1) / 2;
-        return <Image src={foto(d.data.foto)} alt="" width={480} style={`--putar:${dariTengah * -14}deg;--skala:${Math.abs(dariTengah)}`} />;
-      })}
-    </div>
+    <KorselDuta duta={deretPenutup} ragam="penutup" label="Duta lainnya" />
     <a class="tombol tombol-terang" href={tautan('/profil/')}>Lihat semua Duta</a>
   </section>
 </Halaman>
 
 <style>
   .pembuka { overflow-x: clip; padding-bottom: clamp(72px, 8vw, 104px); background: radial-gradient(ellipse 62% 74% at 50% 0%, #a9bcff 0%, #cdd8ff 38%, transparent 100%); }
-  .sapa { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: clamp(48px, 6vw, 80px) 20px 0; text-align: center; }
+  .sapa { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: clamp(40px, 4.4vw, 64px) 20px 0; text-align: center; }
   .sapa h1 { font-size: clamp(38px, 5.6vw, 70px); }
   .sapa p { max-width: 520px; font-size: 19px; line-height: 1.5; color: var(--redup); text-wrap: balance; }
   .sapa .aksi { justify-content: center; }
-  .deret { display: flex; align-items: center; justify-content: center; margin-top: clamp(36px, 4vw, 56px); }
-  .sisi { flex: none; width: clamp(150px, 20.5vw, 280px); max-width: none; margin: 0 8px; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; object-position: 50% 12%; }
-  .kartu-tengah { position: relative; z-index: 2; flex: none; width: clamp(230px, 25vw, 340px); aspect-ratio: 3 / 4.5; margin: 0 -44px; padding: 9px; border-radius: 40px; background: var(--putih); box-shadow: 0 34px 70px rgb(13 26 82 / .3), 0 0 0 1px rgb(13 26 82 / .08); color: var(--putih); text-decoration: none; }
-  .kartu-tengah .berfoto { height: 100%; border-radius: 32px; }
-  .kartu-tengah .lencana { position: absolute; z-index: 1; left: 20px; top: 20px; }
-  .kartu-tengah .isi { gap: 3px; padding: 22px; font-size: 16px; line-height: 1.4; color: #e3e8ff; }
-  .kartu-tengah strong { font-size: 25px; line-height: 1.15; letter-spacing: -.03em; font-weight: 500; color: var(--putih); }
+  .deret { margin-top: clamp(12px, 1.2vw, 20px); }
 
   .besar { font-size: 20px; }
   .fakta { gap: 0 !important; align-self: center; }
@@ -246,8 +233,6 @@ const kelompok = [
   details[open] svg { transform: rotate(45deg); }
   details p { max-width: 620px; margin: 8px 0 4px; }
 
-  .penutup { display: flex; flex-direction: column; align-items: center; gap: clamp(36px, 4vw, 56px); overflow: hidden; padding: clamp(72px, 8vw, 104px) 0; background: var(--navy); color: var(--putih); text-align: center; }
+  .penutup { display: flex; flex-direction: column; align-items: center; gap: 32px; overflow: hidden; padding: clamp(72px, 8vw, 104px) 0; background: var(--navy); color: var(--putih); text-align: center; }
   .penutup h2 { padding: 0 20px; }
-  .lengkung { display: flex; align-items: center; gap: 14px; }
-  .lengkung img { flex: none; width: max(calc(98px + var(--skala) * 11px), calc(12.6vw + var(--skala) * 1.4vw)); max-width: none; aspect-ratio: 4 / 5.4; border-radius: 18px; object-fit: cover; transform: perspective(760px) rotateY(var(--putar)); }
 </style>

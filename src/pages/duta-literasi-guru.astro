@@ -24,7 +24,7 @@ const warna = ['#16245f', '#2440c8', '#5f7df5', '#4a35c4', '#f7a20d'];
     <div class="syarat"><Daftar isi={guru.syarat} /></div>
   </div></section>
 
-  <section class="bagian"><div class="wadah tumpuk">
+  <section class="bagian" data-nuansa="biru"><div class="wadah tumpuk">
     <KepalaBagian judul="Dua kelas dasar" keterangan="Semua peserta mengikuti keduanya sebelum memilih bidang." />
     <div class="kelas">{guru.kelas.map((k) => <article><h3>{k.nama}</h3><div><p>{k.isi}</p><p>{k.hasil}</p></div></article>)}</div>
   </div></section>
@@ -34,7 +34,7 @@ const warna = ['#16245f', '#2440c8', '#5f7df5', '#4a35c4', '#f7a20d'];
     <KartuBidang bidang={guru.bidang} />
   </div></section>
 
-  <section class="bagian"><div class="wadah samping">
+  <section class="bagian" data-nuansa="oranye"><div class="wadah samping">
     <div><h2>Kegiatan setiap minggu</h2><p class="teks">Kelas berlangsung lewat Zoom. Di antara kelas, peserta mengerjakan latihan dan karyanya sendiri.</p></div>
     <ol class="minggu">{guru.mingguan.map((m, i) => <li><span class="biru">Minggu {i + 1}</span><span>{m.kegiatan}</span><span class="redup">{m.hasil}</span></li>)}</ol>
   </div></section>

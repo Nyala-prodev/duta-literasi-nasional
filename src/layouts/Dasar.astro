@@ -27,6 +27,9 @@ const judulLengkap = judul ? `${judul} | ${situs.nama}` : situs.nama;
   <body>
     <a class="lewati" href="#isi">Lewati ke isi</a>
     <slot />
+    <script>
+      import '../lib/gerak';
+    </script>
   </body>
 </html>
 
