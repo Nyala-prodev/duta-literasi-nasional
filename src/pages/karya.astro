@@ -13,7 +13,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
   <section class="cahaya"><Menu />
     <div class="atas"><div class="wadah">
       <h1>Karya para Duta</h1>
-      <p>Puisi dan cerpen yang mereka tulis untuk lomba literasi. Pilih salah satu untuk melihat penulisnya.</p>
+      <p>Puisi dan cerpen yang mereka tulis untuk lomba literasi. Pilih salah satu untuk membaca cuplikannya.</p>
       {semua.length > 0 && <div class="panel" id="buku" tabindex="-1">
         {semua.map(({ buku, penulis }, i) => (
           <article data-detail={buku.id} hidden={i > 0}>
@@ -22,7 +22,8 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
               <p class="biru">{buku.data.jenis}</p>
               <h2>{buku.data.judul}</h2>
               {buku.data.prestasi && <p class="ringkas">{buku.data.prestasi}</p>}
-              {buku.data.ringkasan && <p class="ringkas">{buku.data.ringkasan}</p>}
+              {buku.data.cuplikan && <blockquote>{buku.data.cuplikan.map((x) => <>{x}<br /></>)}</blockquote>}
+              {buku.data.ringkasan && <p>{buku.data.ringkasan}</p>}
               {buku.data.pertanyaan && <p><span class="biru">Pertanyaan diskusi:</span> {buku.data.pertanyaan}</p>}
               {buku.data.antologi && <p>Sampul di samping adalah buku <em>{buku.data.antologi.judul}</em>, {buku.data.antologi.keterangan}.</p>}
               <div class="penulis">
@@ -99,6 +100,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
   .rinci { flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px; }
   .rinci > p { max-width: 600px; }
   .ringkas { font-size: 19px; color: var(--redup); }
+  blockquote { max-width: 600px; margin: 0; font-size: 21px; line-height: 1.6; letter-spacing: -.01em; }
   .catatan { font-size: 15px; color: var(--redup); }
   .penulis { display: flex; align-items: center; gap: 12px; line-height: 1.35; }
   .rak { padding: 20px var(--tepi) clamp(64px, 7vw, 96px); }

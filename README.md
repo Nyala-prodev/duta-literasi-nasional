@@ -73,7 +73,7 @@ Data 18 Duta siswa sudah asli, diambil dari formulir perkenalan November 2026. C
 - [ ] Minta foto yang lebih tajam untuk Habib Bulloh, Rafael Adonai Mewo, dan Aldira Putri Fiandra
 - [ ] Lengkapi sampul asli. Baru `desaku` yang memakai sampul buku dari Nyalagaleri, karya lain memakai ilustrasi. Simpan gambarnya di `src/assets/sampul/`, lalu isi `antologi` di `buku.json`
 - [ ] Tambahkan data Duta guru
-- [ ] Pastikan peringkat Rafael (juara 2 atau 3) dan Khairin di lomba puisi
+- [ ] Pastikan peringkat Khairin di lomba puisi dan judul cerpen nasional Tiardina
 - [ ] Ganti logo sementara di `src/components/Logo.astro` dan `public/favicon.svg`
 - [ ] Ubah `tampilDiPencarian` menjadi `true` dan kosongkan `catatan` di `situs.ts`
 

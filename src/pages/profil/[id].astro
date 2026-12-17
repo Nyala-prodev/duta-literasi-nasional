@@ -88,6 +88,7 @@ const isi = [
                 {b.data.cuplikan ? <p class="cuplikan redup">{b.data.cuplikan.map((x) => <>{x}<br /></>)}</p>
                   : b.data.langkah ? <ol class="langkah redup">{b.data.langkah.map((x) => <li>{x}</li>)}</ol>
                   : <p class="redup">{b.data.ringkasan ?? `${b.data.jenis}. ${b.data.prestasi ?? ''}`}</p>}
+                {b.data.cuplikan && b.data.ringkasan && <p>{b.data.ringkasan}</p>}
                 {b.data.antologi && <p class="redup">Buku sekolahnya: <a href={b.data.antologi.tautan}>{b.data.antologi.judul}</a></p>}
                 <a href={tautan(`/karya/#${b.id}`)}>Lihat di halaman Karya</a>
               </div>

@@ -17,7 +17,16 @@
       "keterangan": "antologi puisi SDIT Bina Insan Kongbeng",
       "gambar": "diary-kehidupan-bina-insan.jpg",
       "tautan": "https://nyalagaleri.nyalanesia.id/shop/diary-kehidupan-bina-insan-11789"
-    }
+    },
+    "ringkasan": "Satu hari di desa yang jauh dari kota: sawah di pagi hari, anak-anak bersepeda ke sekolah, azan saat senja, sampai suara jangkrik pada malam hari.",
+    "pertanyaan": "Suara apa yang paling kamu ingat dari tempat tinggalmu?",
+    "cuplikan": [
+      "Di sebuah tempat yang jauh dari kebisingan kota",
+      "Ada sebuah tempat yang indah di mata",
+      "Hamparan sawah menghijau",
+      "Suara air mengalir di antara bebatuan berpasir",
+      "Gemercik merdu menenangkan kalbu"
+    ]
   },
   {
     "id": "sepucuk-surat-di-bawah-sinar-purnama",
@@ -31,7 +40,12 @@
       "latar": "ungu-gelap",
       "teks": "terang",
       "letakJudul": "bawah"
-    }
+    },
+    "ringkasan": "Raka, Shinta, dan Wira menemukan peta tua di gudang nenek. Petunjuknya membawa mereka ke ruang rahasia di bawah Museum Bali, sementara seorang arkeolog diam-diam mengikuti.",
+    "pertanyaan": "Kalau menemukan peta itu, apakah kamu akan mengikutinya atau menyerahkannya kepada orang dewasa? Mengapa?",
+    "cuplikan": [
+      "Di gudang tua rumah nenek, Raka menyibak debu yang menutupi kotak-kotak kayu. Cahaya sore menembus jendela berlapis debu, menyoroti ukiran-ukiran kayu yang sudah pudar warnanya."
+    ]
   },
   {
     "id": "dialog-fiksi",
@@ -45,7 +59,15 @@
       "latar": "biru-terang",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Kegelisahan tentang negeri yang terasa seperti cerita rekaan. Di akhir puisi, matahari tetap menolak menyerah.",
+    "pertanyaan": "Menurutmu, mengapa penyair menyebut pertiwi sebagai dialog fiksi?",
+    "cuplikan": [
+      "Lolongan panjang di ujung cahaya",
+      "Menenun ranum suci sang matahari",
+      "Ragaku diseret lakon-lakon rindu",
+      "Yang saban hari, terus mengikis ideologi"
+    ]
   },
   {
     "id": "legenda-nyanyi-sunyi",
@@ -59,7 +81,15 @@
       "latar": "navy",
       "teks": "terang",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Legenda dari Bengalon, Kutai, tentang perempuan yang terkena kutukan dan terbang pada malam hari. Penyair melihatnya juga sebagai kisah cinta dan duka.",
+    "pertanyaan": "Legenda apa yang dikenal di daerahmu, dan apa yang sebenarnya ditakuti orang dari cerita itu?",
+    "cuplikan": [
+      "Di antara kabut kecamatan Bengalon yang renta",
+      "Candra menggantung bagai luka di mata langit",
+      "Suara gumaman perempuan melantun doa yang sirna",
+      "Meninggalkan tubuh sempit tanpa roh"
+    ]
   },
   {
     "id": "langit-tanpa-arah",
@@ -73,7 +103,16 @@
       "latar": "biru-terang",
       "teks": "gelap",
       "letakJudul": "bawah"
-    }
+    },
+    "ringkasan": "Seseorang tetap bertahan mencintai walau terus ditolak, seperti ombak yang berulang kali menghantam karang.",
+    "pertanyaan": "Kapan bertahan menjadi hal yang baik, dan kapan sebaiknya kita melepaskan?",
+    "cuplikan": [
+      "Meski kau ingin karam sebagai senja",
+      "yang menutup langit dengan luka,",
+      "aku tetap jadi ombak yang sabar,",
+      "menghantam karang hatimu",
+      "meski selalu hancur, selalu kalah."
+    ]
   },
   {
     "id": "perang-senyap-di-dalam-hati",
@@ -87,7 +126,15 @@
       "latar": "biru-gelap",
       "teks": "terang",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Pergulatan melawan ragu dan cemas di dalam diri, yang berakhir dengan menerima diri sendiri apa adanya.",
+    "pertanyaan": "Apa yang membantumu ketika ragu pada diri sendiri?",
+    "cuplikan": [
+      "Di dalam hatiku, ada perang senyap yang ku lalui",
+      "Aku berlayar di samudera batin yang dalam",
+      "Jangkar ragu memberatkan jalannya kapal",
+      "Sementara ombak kecemasan menerjang tanpa henti"
+    ]
   },
   {
     "id": "lonceng-terakhir",
@@ -101,21 +148,12 @@
       "latar": "oranye",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
-  },
-  {
-    "id": "tumbuh-dengan-trauma",
-    "judul": "Tumbuh dengan Trauma",
-    "penulis": "tiardina-sitompul",
-    "jenis": "Cerpen",
-    "kategori": "Cerita",
-    "prestasi": "Juara 1 Menulis Cerpen SMA, Festival Literasi Nasional 2026",
-    "sampul": {
-      "objek": "payung.webp",
-      "latar": "ungu-gelap",
-      "teks": "terang",
-      "letakJudul": "bawah"
-    }
+    },
+    "ringkasan": "Hari perpisahan sekolah, ketika bunyi lonceng menandai akhir satu masa dan awal langkah berikutnya.",
+    "pertanyaan": "Kenangan sekolah apa yang ingin kamu bawa setelah lulus?",
+    "cuplikan": [
+      "Di antara riuh tawa dan bisikan rahasia, Waktu merangkak pelan, tak terasa. Jejak langkah di koridor berdebu, Mengukir kisah, dalam hati yang haru."
+    ]
   },
   {
     "id": "seharusnya-aku-tak-melakukan-itu",
@@ -123,13 +161,18 @@
     "penulis": "tiardina-sitompul",
     "jenis": "Cerpen",
     "kategori": "Cerita",
-    "prestasi": "Karya pemenang Festival Literasi Batang Hari",
+    "prestasi": "Juara 3 Menulis Cerpen SMA, Festival Literasi Batang Hari",
     "sampul": {
       "objek": "cangkir.webp",
       "latar": "biru-muda",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Ecy dan ayahnya mengganti tas kesayangan Ibu tanpa memberi tahu. Keputusan kecil itu berujung kehilangan yang mereka sesali.",
+    "pertanyaan": "Mengapa benda lama bisa sangat berarti bagi seseorang?",
+    "cuplikan": [
+      "Lemari tua di sudut kamar itu sudah berdebu. Semenjak kepergian ibu empat tahun yang lalu tidak ada lagi yang membukanya."
+    ]
   },
   {
     "id": "palu-keadilan",
@@ -143,7 +186,12 @@
       "latar": "biru",
       "teks": "terang",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Cita-cita menjadi hakim yang jujur, yang membela orang lemah dan tidak goyah oleh godaan.",
+    "pertanyaan": "Apa yang membuat sebuah keputusan terasa adil bagi semua pihak?",
+    "cuplikan": [
+      "Di ruang sidang yang sunyi, aku memimpikan diriku berdiri di sana, bukan mencari pujian atau perhatian, melainkan mengabdi pada kebenaran."
+    ]
   },
   {
     "id": "berdua-di-antara-ribuan-pergi",
@@ -157,7 +205,16 @@
       "latar": "oranye-terang",
       "teks": "gelap",
       "letakJudul": "bawah"
-    }
+    },
+    "ringkasan": "Tentang sahabat yang tetap tinggal ketika satu per satu orang lain menjauh.",
+    "pertanyaan": "Apa tanda seorang sahabat sejati menurutmu?",
+    "cuplikan": [
+      "Dalam gelap malam, hati kutetap teduh",
+      "Sepi berbisik pelan, sunyinya menyentuh",
+      "Satu per satu menjauh",
+      "Dari cerita yang pernah utuh",
+      "Bukan karena salah atau dusta"
+    ]
   },
   {
     "id": "the-loop",
@@ -171,7 +228,12 @@
       "latar": "ungu-terang",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Vivienne, seorang peneliti, menerima pesan dari dirinya di masa depan untuk menghentikan wabah. Setelah kehilangan sahabatnya, ia harus memilih antara mengulang waktu dan menyembuhkan dunia.",
+    "pertanyaan": "Kalau bisa mengirim satu pesan ke masa lalu, apa yang akan kamu tulis?",
+    "cuplikan": [
+      "Suara sirene meraung di seluruh penjuru kota, menggema di antara reruntuhan gedung yang nyaris rata dengan tanah."
+    ]
   },
   {
     "id": "balikpapan-dalam-kuas-senja",
@@ -185,7 +247,15 @@
       "latar": "oranye",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Balikpapan dari Pantai Melawai saat senja, disertai pesan para orang tua untuk menjaga hutan dan laut.",
+    "pertanyaan": "Pesan apa tentang alam yang pernah kamu dengar dari orang tua atau kakek-nenekmu?",
+    "cuplikan": [
+      "Di pantai Melawai, senja membakar langit dengan kuas merahnya,",
+      "Laut bagai cermin, memantulkan wajah Balikpapan yang tenang.",
+      "Ia berbisik tentang keindahan alam, tentang hidup yang harus disyukuri",
+      "Lukisan abadi yang terpatri di mataku, tak pernah pergi"
+    ]
   },
   {
     "id": "rasa-yang-tertinggal-di-lempeng-sagu",
@@ -199,7 +269,15 @@
       "latar": "biru-terang",
       "teks": "gelap",
       "letakJudul": "bawah"
-    }
+    },
+    "ringkasan": "Aroma lempeng sagu buatan ibu membawa penyair pulang ke masa kecil dan rumah lama di Riau.",
+    "pertanyaan": "Makanan apa yang mengingatkanmu pada rumah?",
+    "cuplikan": [
+      "Saat api menari dalam gemulai,",
+      "Ibu mengaduk sagu dengan segenap jiwa.",
+      "Aroma manis perlahan membalut udara,",
+      "Menghangatkan hati, mengusir segala lara."
+    ]
   },
   {
     "id": "lumbung-yang-merindu",
@@ -213,7 +291,12 @@
       "latar": "navy",
       "teks": "terang",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Lumbung Nek Siti di lembah Kerinci lama kosong karena anak muda merantau. Keadaan berubah saat Rian pulang dari Jakarta dan ingin belajar bertani.",
+    "pertanyaan": "Apa yang bisa membuat anak muda mau kembali membangun desanya?",
+    "cuplikan": [
+      "Mentari pagi menyapa lembut Bukit Barisan, menyinari hamparan sawah yang menghijau di lembah Kerinci. Aroma tanah basah dan embun yang menguap bercampur dengan bau kopi robusta yang baru diseduh dari dapur kayu Nek Siti."
+    ]
   },
   {
     "id": "sekeping-tradisi-di-ujung-nusantara",
@@ -221,13 +304,18 @@
     "penulis": "rafael-adonai-mewo",
     "jenis": "Cerpen",
     "kategori": "Cerita",
-    "prestasi": "Juara 3 Cerita Pendek, Tingkat Kota Balikpapan",
+    "prestasi": "Juara 2 Menulis Cerpen SMA, Festival Literasi Balikpapan #5",
     "sampul": {
       "objek": "lampu.webp",
       "latar": "ungu-terang",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Budi dan Siti menyiapkan pertunjukan untuk festival budaya sekolah. Sambil memperkenalkan tradisi berbagai daerah, mereka baru mengenalnya sendiri.",
+    "pertanyaan": "Kalau kelasmu membuat pertunjukan budaya, tradisi apa yang ingin kamu tampilkan?",
+    "cuplikan": [
+      "Angin sore menyapu halaman sekolah ketika bel berbunyi panjang. Budi berdiri di bawah pohon ketapang sambil menatap papan pengumuman yang baru ditempeli selebaran berwarna merah bata."
+    ]
   },
   {
     "id": "kotak-menjadi-bulat",
@@ -241,7 +329,16 @@
       "latar": "biru",
       "teks": "terang",
       "letakJudul": "bawah"
-    }
+    },
+    "ringkasan": "Beban hidup digambarkan sebagai kotak yang berat, lalu pelan-pelan menjadi bulat dan bisa bergulir. Semua itu demi mengembalikan tawa di rumah.",
+    "pertanyaan": "Mengapa penyair memilih kotak dan bulat untuk menggambarkan beban?",
+    "cuplikan": [
+      "Jam berbunyi mengatakan bagian pagiku",
+      "menatap langit yang sunyi sepi",
+      "aku terbangun dan ada beban yang kupikul",
+      "memikirkan esok yang tak pasti",
+      "Hari-hari bagai kotak yang kaku"
+    ]
   },
   {
     "id": "di-balik-seragam-ayah",
@@ -255,7 +352,12 @@
       "latar": "biru-muda",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Nisa tumbuh di keluarga satpam dan penjahit. Dari ketekunan ayah dan ibunya, ia belajar bertahan di masa sulit sampai bisa mewujudkan cita-citanya.",
+    "pertanyaan": "Kerja keras siapa di rumahmu yang jarang terlihat orang lain?",
+    "cuplikan": [
+      "Setiap pagi, sebelum matahari benar-benar naik, suara motor tua ayah selalu membangunkan seluruh rumah. Bunyi mesinnya yang sudah bergetar parah itu seperti lagu wajib pagi di keluarga kami."
+    ]
   },
   {
     "id": "nafas-kehidupan-di-ujung-senja",
@@ -269,7 +371,15 @@
       "latar": "oranye-terang",
       "teks": "gelap",
       "letakJudul": "atas"
-    }
+    },
+    "ringkasan": "Pelaut dan pedagang bekerja dari subuh sampai sore. Bagi penyair, mata pencaharian juga soal harga diri.",
+    "pertanyaan": "Pekerjaan apa di sekitarmu yang sering dianggap biasa, padahal sangat dibutuhkan?",
+    "cuplikan": [
+      "Di ufuk timur mentari berjanji",
+      "Menarik tirai mengusir sepi",
+      "Jutaan pasang kaki mulai melangkah",
+      "Menyambut hari meniti rezeki"
+    ]
   },
   {
     "id": "di-teras-rumah-nenek",

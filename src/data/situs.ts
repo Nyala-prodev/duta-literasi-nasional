@@ -7,7 +7,7 @@ export const situs = {
   /** Ubah ke true kalau situs sudah siap ditemukan lewat mesin pencari. */
   tampilDiPencarian: false,
   /** Catatan kecil di bagian bawah situs. Kosongkan kalau semua isi sudah lengkap. */
-  catatan: 'Naskah lengkap karya para Duta sedang disiapkan.',
+  catatan: 'Karya ditampilkan dalam bentuk cuplikan.',
   /** id dari duta.json. Yang pertama tampil di kartu tengah dan kartu lebar. */
   dutaPilihan: ['azzam-faiz-al-arkhan', 'zahra-alya-nabila', 'andreas-sirait'],
   fotoPembuka: ['felix-nevan-setiawan', 'khairin-adhwa', 'andreas-sirait', 'zahra-alya-nabila', 'esa-widianti', 'tiardina-sitompul'],
