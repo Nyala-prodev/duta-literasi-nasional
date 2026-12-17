@@ -441,9 +441,9 @@
     "angkatan": 2026,
     "foto": "khairin-adhwa.jpg",
     "prestasiUtama": {
-      "gelar": "Juara",
-      "lomba": "Menulis Puisi SMP",
-      "acara": "Festival Literasi Batang Hari"
+      "gelar": "Juara 2",
+      "lomba": "Menulis Puisi",
+      "acara": "Festival Literasi Batang Hari #3"
     },
     "izinPublikasi": true,
     "kutipan": "Jalan hidupmu hanya milikmu sendiri.",
@@ -482,7 +482,8 @@
         "judul": "Juara FLS3N",
         "keterangan": "Cabang tari kreasi, setelah juara di cabang yang sama pada 2024."
       }
-    ]
+    ],
+    "fotoLebar": "khairin-adhwa-lebar.jpg"
   },
   {
     "id": "dayu-aurel",

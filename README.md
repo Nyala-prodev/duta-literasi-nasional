@@ -74,7 +74,7 @@ Data 18 Duta siswa sudah asli, diambil dari formulir perkenalan November 2026. C
 - [ ] Tujuh buku (FL Balikpapan dan FL Batang Hari) belum ada di Nyalagaleri. Kalau sudah terbit, isi `antologi.tautan` di `buku.json`
 - [ ] Lengkapi logo sekolah Khairin (SMAN 1 Batanghari), Kimberly (SMAN 1 Siak Kecil), dan Tiardina (Universitas Graha Karya). Simpan di `src/assets/logo/`, lalu isi `logoSekolah` di `duta.json`
 - [ ] Tambahkan data Duta guru
-- [ ] Pastikan peringkat Khairin di lomba puisi dan judul cerpen nasional Tiardina
+- [ ] Pastikan judul cerpen nasional Tiardina
 - [ ] Ganti logo sementara di `src/components/Logo.astro` dan `public/favicon.svg`
 - [ ] Ubah `tampilDiPencarian` menjadi `true` dan kosongkan `catatan` di `situs.ts`
 

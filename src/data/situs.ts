@@ -9,8 +9,8 @@ export const situs = {
   /** Catatan kecil di bagian bawah situs. Kosongkan kalau semua isi sudah lengkap. */
   catatan: '',
   /** id dari duta.json. Yang pertama tampil di kartu tengah dan kartu lebar. */
-  dutaPilihan: ['azzam-faiz-al-arkhan', 'zahra-alya-nabila', 'andreas-sirait'],
-  fotoPembuka: ['felix-nevan-setiawan', 'khairin-adhwa', 'andreas-sirait', 'zahra-alya-nabila', 'esa-widianti', 'tiardina-sitompul'],
+  dutaPilihan: ['khairin-adhwa', 'zahra-alya-nabila', 'andreas-sirait'],
+  fotoPembuka: ['felix-nevan-setiawan', 'andreas-sirait', 'azzam-faiz-al-arkhan', 'esa-widianti', 'zahra-alya-nabila', 'dzakira-talita-zahra'],
   fotoPenutup: ['dayu-aurel', 'afifa-fitiya-adzyra', 'haibah-ainurrahmah', 'fitriani', 'dzakira-talita-zahra', 'khairin-adhwa', 'kimberly-angelyna'],
   bukuPilihan: ['desaku', 'sepucuk-surat-di-bawah-sinar-purnama', 'legenda-nyanyi-sunyi'],
 };
