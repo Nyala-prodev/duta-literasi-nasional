@@ -19,7 +19,7 @@ export function pasangSaring(akar: HTMLElement) {
     for (const b of butir) {
       const cocok =
         (!kelompok || b.dataset.kelompok === kelompok) &&
-        (!pilihan?.value || b.dataset.pilihan === pilihan.value) &&
+        (!pilihan?.value || (b.dataset.pilihan ?? '').split('|').includes(pilihan.value)) &&
         (b.dataset.teks ?? '').includes(kata);
       b.hidden = !cocok;
       if (cocok) tampil++;

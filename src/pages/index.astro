@@ -7,7 +7,7 @@ import KorselDuta from '../components/KorselDuta.astro';
 import Objek from '../components/Objek.astro';
 import { situs } from '../data/situs';
 import { guru, ringkasan, siswa, tahapan, tanyaJawab } from '../data/program';
-import { foto, namaDepan, pilihDuta, semuaBuku, semuaDuta, tautan, type Duta } from '../lib/data';
+import { altFoto, foto, panggilan, pilihDuta, semuaBuku, semuaDuta, tautan, type Duta } from '../lib/data';
 
 const pilihan = await pilihDuta(situs.dutaPilihan);
 const [utama] = pilihan;
@@ -70,17 +70,17 @@ const kelompok = [
 
   <section class="bagian" data-nuansa="biru">
     <div class="wadah tumpuk">
-      <KepalaBagian judul="Beberapa Duta dan ceritanya" keterangan={situs.masihContoh ? 'Nama, foto, dan kutipan di bawah ini masih contoh.' : undefined} />
+      <KepalaBagian judul="Beberapa Duta dan ceritanya" keterangan={situs.tampilkanContoh ? 'Nama, foto, dan kutipan di bawah ini masih contoh.' : undefined} />
       <div class="cerita">
         {pilihan.map((d, i) => (
           <a class:list={['berfoto', { lebar: i === 0 }]} href={tautan(`/profil/${d.id}/`)}>
-            <Image src={foto((i === 0 && d.data.fotoLebar) || d.data.foto)} alt={`Foto ${d.data.nama}`} widths={[480, 800, 1600]} sizes={i === 0 ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 860px) 100vw, 590px'} />
+            <Image src={foto((i === 0 && d.data.fotoLebar) || d.data.foto)} alt={altFoto(d)} widths={[480, 800, 1600]} sizes={i === 0 ? '(max-width: 1200px) 100vw, 1200px' : '(max-width: 860px) 100vw, 590px'} />
             <span class="isi">
               <span class="lencana">{d.data.prestasiUtama.gelar} {d.data.prestasiUtama.lomba}</span>
               <strong>{d.data.nama}</strong>
               {d.data.kutipan && <q>{d.data.kutipan}</q>}
               <span class="asal">{d.data.sekolah}, {d.data.daerah}</span>
-              <span class="garis-bawah">Baca cerita {namaDepan(d.data.nama)}</span>
+              <span class="garis-bawah">Baca cerita {panggilan(d)}</span>
             </span>
           </a>
         ))}
@@ -122,7 +122,7 @@ const kelompok = [
     </div>
   </section>
 
-  <section class="bagian" data-nuansa="ungu">
+  {bukuPilihan.length > 0 && <section class="bagian" data-nuansa="ungu">
     <div class="wadah tumpuk">
       <KepalaBagian judul="Karya yang bisa dibaca bersama di kelas" keterangan="Di bawah setiap karya ada satu pertanyaan untuk membuka diskusi." />
       <div class="karya">
@@ -140,7 +140,7 @@ const kelompok = [
       </div>
       <div><a class="tombol" href={tautan('/karya/')}>Lihat semua buku</a></div>
     </div>
-  </section>
+  </section>}
 
   <section class="bagian">
     <div class="wadah samping">

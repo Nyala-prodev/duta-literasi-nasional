@@ -2,6 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import type { ImageMetadata } from 'astro';
 import dutaMentah from '../data/duta.json';
 import bukuMentah from '../data/buku.json';
+import { situs } from '../data/situs';
 
 export type Duta = CollectionEntry<'duta'>;
 export type Buku = CollectionEntry<'buku'>;
@@ -25,7 +26,7 @@ function sesuaiBerkas<T extends { id: string }>(isi: T[], mentah: { id: string }
 
 /** Semua Duta yang sudah punya izin publikasi. Selalu pakai fungsi ini, jangan getCollection langsung. */
 export async function semuaDuta(): Promise<Duta[]> {
-  return sesuaiBerkas(await getCollection('duta', ({ data }) => data.izinPublikasi), dutaMentah);
+  return sesuaiBerkas(await getCollection('duta', ({ data }) => data.izinPublikasi && (situs.tampilkanContoh || !data.contoh)), dutaMentah);
 }
 
 /** Buku yang penulisnya sudah punya izin publikasi. */
@@ -43,7 +44,11 @@ export async function pilihDuta(ids: string[]): Promise<Duta[]> {
   return ids.flatMap((id) => peta.get(id) ?? []);
 }
 
-export const namaDepan = (nama: string) => nama.split(' ')[0];
+export const panggilan = (d: Duta) => d.data.panggilan ?? d.data.nama.split(' ')[0];
+
+/** true kalau Duta belum punya foto asli. */
+export const fotoSementara = (d: Duta) => d.data.foto.startsWith('sementara-');
+export const altFoto = (d: Duta) => (fotoSementara(d) ? `Ilustrasi sementara untuk ${d.data.nama}` : `Foto ${d.data.nama}`);
 
 /** Menambahkan BASE_PATH ke tautan dalam situs. */
 export function tautan(ke: string) {

@@ -40,7 +40,7 @@ Aturan setiap kolom data ada di `src/content.config.ts`. Kalau ada data yang sal
 ### Menambah Duta
 
 1. Simpan foto di `src/assets/foto/`. Pakai foto tegak, lebar minimal 800 piksel, wajah di bagian atas tengah.
-2. Tambahkan satu data di `src/data/duta.json`. Contoh yang lengkap: `alya-rahmadani`. Contoh yang singkat: `raka-pratama`.
+2. Tambahkan satu data di `src/data/duta.json`. Contoh yang lengkap: `khairin-adhwa`. Contoh yang singkat: `habib-bulloh`.
 3. Tulis `id` dengan huruf kecil dan tanda hubung. `id` menjadi alamat profilnya.
 
 Bagian profil yang datanya kosong tidak ditampilkan. Urutan di situs mengikuti urutan di berkas.
@@ -68,13 +68,14 @@ Warna latar tiap bagian memakai `data-nuansa="biru"`, `"oranye"`, atau `"ungu"` 
 
 ## Sebelum situs diterbitkan
 
-Semua nama, foto, sekolah, prestasi, kutipan, dan karya saat ini adalah contoh.
+Data 18 Duta siswa sudah asli, diambil dari formulir perkenalan November 2026. Cerita mereka dirapikan tanpa mengubah maksudnya. Data contoh dari tahap desain masih ada di `duta.json` dan `buku.json` dengan tanda `"contoh": true`, dan tidak ditampilkan.
 
-- [ ] Ganti isi `duta.json`, `buku.json`, dan foto dengan data asli
-- [ ] Perbarui `dutaPilihan`, `fotoPembuka`, `fotoPenutup`, dan `bukuPilihan` di `situs.ts`
-- [ ] Minta tim program memeriksa isi `program.ts`
+- [ ] Ganti ilustrasi `sementara-*.jpg` dengan foto asli di `src/assets/foto/`, lalu ubah kolom `foto` di `duta.json`
+- [ ] Isi buku asli di `buku.json` dan `bukuPilihan` di `situs.ts`. Selama kosong, halaman Karya menampilkan sampul dengan keterangan "Judul menyusul"
+- [ ] Tambahkan data Duta guru
+- [ ] Lengkapi nama lomba Habib Bulloh
 - [ ] Ganti logo sementara di `src/components/Logo.astro` dan `public/favicon.svg`
-- [ ] Ubah `masihContoh` menjadi `false` di `situs.ts`. Selama bernilai `true`, situs menampilkan keterangan contoh dan meminta mesin pencari tidak mengindeksnya
+- [ ] Ubah `tampilDiPencarian` menjadi `true` dan kosongkan `catatan` di `situs.ts`
 
 ## Menerbitkan
 

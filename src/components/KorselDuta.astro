@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { foto, tautan, type Duta } from '../lib/data';
+import { altFoto, foto, tautan, type Duta } from '../lib/data';
 import { lingkar, posisi, type Ragam } from '../lib/korsel-posisi';
 
 interface Props {
@@ -28,7 +28,7 @@ const n = duta.length;
         >
           {ragam === 'pembuka' && <span class="bingkai" data-dekat style={dekat} />}
           <span class="gambar">
-            <Image src={foto(d.data.foto)} alt={`Foto ${d.data.nama}`} width={ragam === 'pembuka' ? 680 : 480} loading={ragam === 'pembuka' && Math.abs(jarak) < 3 ? 'eager' : 'lazy'} fetchpriority={ragam === 'pembuka' && i === 0 ? 'high' : undefined} draggable="false" />
+            <Image src={foto(d.data.foto)} alt={altFoto(d)} width={ragam === 'pembuka' ? 680 : 480} loading={ragam === 'pembuka' && Math.abs(jarak) < 3 ? 'eager' : 'lazy'} fetchpriority={ragam === 'pembuka' && i === 0 ? 'high' : undefined} draggable="false" />
             {ragam === 'pembuka' && (
               <span class="info" data-dekat style={dekat}>
                 <span class="lencana">{p.gelar}</span>

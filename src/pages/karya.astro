@@ -4,17 +4,28 @@ import Halaman from '../layouts/Halaman.astro';
 import Menu from '../components/Menu.astro';
 import Sampul from '../components/Sampul.astro';
 import { situs } from '../data/situs';
-import { foto, semuaBuku, tautan } from '../lib/data';
+import { foto, panggilan, semuaBuku, semuaDuta, tautan, type Buku } from '../lib/data';
 
 const semua = await semuaBuku();
+
+// Selama belum ada buku, katalog menampilkan sampul kosong untuk setiap Duta.
+const rupa = [
+  ['buku', 'biru', 'terang'], ['pena', 'oranye-terang', 'gelap'], ['layang', 'biru-terang', 'gelap'], ['lampu', 'ungu-gelap', 'terang'],
+  ['perahu', 'navy', 'terang'], ['cangkir', 'ungu-terang', 'gelap'], ['payung', 'oranye', 'gelap'], ['jam', 'biru-muda', 'gelap'], ['rumah', 'biru-gelap', 'terang'],
+] as const;
+const menyusul = semua.length > 0 ? [] : (await semuaDuta()).map((penulis, i) => {
+  const [objek, latar, teks] = rupa[i % rupa.length];
+  const sampul = { objek: `${objek}.webp`, latar, teks, letakJudul: i % 2 ? 'bawah' : 'atas' };
+  return { penulis, buku: { data: { judul: `Karya ${panggilan(penulis)}`, sampul } } as Buku };
+});
 const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b) => ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(a) - ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(b));
 ---
 <Halaman judul="Karya" deskripsi="Katalog buku karya para Duta Literasi Nasional.">
   <section class="cahaya"><Menu />
     <div class="atas"><div class="wadah">
       <h1>Buku karya para Duta</h1>
-      <p>Setiap Duta punya satu buku. Pilih sampulnya untuk membaca isinya secara singkat.</p>
-      <div class="panel" id="buku" tabindex="-1">
+      <p>{semua.length > 0 ? 'Pilih sampulnya untuk membaca isinya secara singkat.' : 'Setiap Duta akan punya satu buku. Naskahnya sedang disiapkan, jadi judul dan isinya menyusul.'}</p>
+      {semua.length > 0 && <div class="panel" id="buku" tabindex="-1">
         {semua.map(({ buku, penulis }, i) => (
           <article data-detail={buku.id} hidden={i > 0}>
             <div class="sampul"><Sampul {buku} {penulis} /></div>
@@ -34,11 +45,21 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
             </div>
           </article>
         ))}
-      </div>
+      </div>}
     </div></div>
   </section>
 
-  <section class="rak"><div class="wadah" data-katalog data-satuan="buku">
+  {menyusul.length > 0 && <section class="rak"><div class="wadah"><div class="kisi">
+    {menyusul.map(({ buku, penulis }) => (
+      <a href={tautan(`/profil/${penulis.id}/`)}>
+        <Sampul {buku} {penulis} />
+        <strong>{penulis.data.nama}</strong>
+        <span class="redup">Judul menyusul</span>
+      </a>
+    ))}
+  </div></div></section>}
+
+  {semua.length > 0 && <section class="rak"><div class="wadah" data-katalog data-satuan="buku">
     <div class="alat">
       <div class="saring" role="group" aria-label="Pilih jenis buku">
         <button type="button" data-kelompok-tombol="" aria-pressed="true">Semua</button>
@@ -49,7 +70,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
         <label>Penulis<select><option value="">Siswa dan guru</option><option value="siswa">Siswa</option><option value="guru">Guru</option></select></label>
       </div>
     </div>
-    <p class="redup"><span data-jumlah aria-live="polite">{semua.length} buku</span>{situs.masihContoh && ', semuanya masih contoh'}</p>
+    <p class="redup"><span data-jumlah aria-live="polite">{semua.length} buku</span>{situs.tampilkanContoh && ', termasuk contoh'}</p>
     <div class="kisi">
       {semua.map(({ buku, penulis }) => (
         <a href={`#${buku.id}`} data-butir data-kelompok={buku.data.kategori} data-pilihan={penulis.data.kelompok} data-teks={`${buku.data.judul} ${buku.data.jenis} ${penulis.data.nama} ${penulis.data.sekolah}`.toLocaleLowerCase('id')}>
@@ -60,7 +81,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
       ))}
     </div>
     <p class="kosong" data-kosong hidden>Belum ada buku yang cocok. Coba judul atau jenis lain.</p>
-  </div></section>
+  </div></section>}
 </Halaman>
 
 <script>

@@ -21,7 +21,7 @@ const judulLengkap = judul ? `${judul} | ${situs.nama}` : situs.nama;
     <meta property="og:title" content={judulLengkap} />
     <meta property="og:description" content={deskripsi} />
     <meta name="theme-color" content="#0d1a52" />
-    {situs.masihContoh && <meta name="robots" content="noindex, nofollow" />}
+    {!situs.tampilDiPencarian && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={tautan('/favicon.svg')} type="image/svg+xml" />
   </head>
   <body>

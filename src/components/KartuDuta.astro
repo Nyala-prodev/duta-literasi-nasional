@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { foto, tautan, type Duta } from '../lib/data';
+import { altFoto, foto, tautan, type Duta } from '../lib/data';
 
 interface Props {
   duta: Duta;
@@ -10,7 +10,7 @@ const { duta, ...atribut } = Astro.props;
 const d = duta.data;
 ---
 <a class="berfoto kartu" href={tautan(`/profil/${duta.id}/`)} {...atribut}>
-  <Image src={foto(d.foto)} alt={`Foto ${d.nama}`} widths={[240, 360, 560]} sizes="(max-width: 640px) 45vw, 290px" />
+  <Image src={foto(d.foto)} alt={altFoto(duta)} widths={[240, 360, 560]} sizes="(max-width: 640px) 45vw, 290px" />
   <span class="isi">
     <span class="nama">{d.nama}</span>
     <span class="gelar">{d.prestasiUtama.gelar} {d.prestasiUtama.lomba}</span>
@@ -24,7 +24,13 @@ const d = duta.data;
   .nama { font-size: 21px; line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
   .gelar { font-size: 15px; line-height: 1.35; color: #ffd48a; }
   .asal { font-size: 15px; line-height: 1.4; color: #d9e0ff; }
+  .kartu::after { background: linear-gradient(to top, rgb(8 13 45 / .95) 0%, rgb(8 13 45 / .86) 34%, rgb(8 13 45 / .5) 50%, transparent 70%); }
+  /* Di HP, teks berada di bawah gambar supaya nama panjang tetap terbaca */
   @media (max-width: 640px) {
-    .kartu::after { background: linear-gradient(to top, rgb(8 13 45 / .95) 0%, rgb(8 13 45 / .88) 38%, transparent 66%); }
+    .kartu { display: flex; flex-direction: column; aspect-ratio: auto; }
+    .kartu > :global(img) { position: static; height: auto; aspect-ratio: 1; }
+    .kartu::after { content: none; }
+    .kartu > .isi { position: static; flex: 1; padding: 14px; }
+    .nama { font-size: 19px; }
   }
 </style>

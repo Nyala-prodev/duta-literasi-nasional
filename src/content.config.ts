@@ -7,13 +7,16 @@ const duta = defineCollection({
   schema: z
     .object({
       nama: z.string(),
+      /** Diisi kalau nama panggilannya bukan kata pertama dari nama */
+      panggilan: z.string().optional(),
       kelompok: z.enum(['siswa', 'guru']),
-      jenjang: z.enum(['SD', 'SMP', 'SMA']).optional(),
-      bidang: z.string(),
+      jenjang: z.enum(['SD', 'SMP', 'SMA', 'PT']).optional(),
+      /** Kelas atau bidang yang dipilih, boleh lebih dari satu */
+      bidang: z.array(z.string()).min(1),
       sekolah: z.string(),
       daerah: z.string(),
       angkatan: z.number(),
-      /** Nama berkas di src/assets/foto */
+      /** Nama berkas di src/assets/foto. Awalan "sementara-" berarti ilustrasi, belum foto asli. */
       foto: z.string(),
       /** Foto mendatar untuk kartu besar di Beranda */
       fotoLebar: z.string().optional(),

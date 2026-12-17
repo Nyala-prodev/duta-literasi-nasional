@@ -6,10 +6,11 @@ import { situs } from '../../data/situs';
 import { semuaDuta, type Duta } from '../../lib/data';
 
 const duta = await semuaDuta();
-const bidang = [...new Set(duta.map((d) => d.data.bidang))];
-const kelompok = [['', 'Semua'], ['SD', 'Siswa SD'], ['SMP', 'Siswa SMP'], ['SMA', 'Siswa SMA'], ['Guru', 'Guru']];
+const bidang = [...new Set(duta.flatMap((d) => d.data.bidang))];
+const kelompok = [['', 'Semua'], ['SD', 'SD'], ['SMP', 'SMP'], ['SMA', 'SMA/SMK'], ['PT', 'Perguruan tinggi'], ['Guru', 'Guru']]
+  .filter(([nilai]) => !nilai || duta.some((d) => (d.data.jenjang ?? 'Guru') === nilai));
 const teks = ({ data: d }: Duta) =>
-  [d.nama, d.sekolah, d.daerah, d.bidang, d.prestasiUtama.gelar, d.prestasiUtama.lomba].join(' ').toLocaleLowerCase('id');
+  [d.nama, d.sekolah, d.daerah, ...d.bidang, d.prestasiUtama.gelar, d.prestasiUtama.lomba].join(' ').toLocaleLowerCase('id');
 ---
 <Halaman judul="Profil Duta" deskripsi="Kenali guru dan siswa Duta Literasi Nasional.">
   <section class="cahaya"><Menu /><div class="sapa"><h1>Kenali para Duta</h1><p>Pilih fotonya untuk membaca cerita dan karyanya.</p></div></section>
@@ -20,12 +21,12 @@ const teks = ({ data: d }: Duta) =>
       </div>
       <div class="isian">
         <label>Cari<input type="search" placeholder="Nama, sekolah, atau daerah" /></label>
-        <label>Bidang<select><option value="">Semua bidang</option>{bidang.map((b) => <option>{b}</option>)}</select></label>
+        <label>Kelas<select><option value="">Semua kelas</option>{bidang.map((b) => <option>{b}</option>)}</select></label>
       </div>
     </div>
-    <p class="redup"><span data-jumlah aria-live="polite">{duta.length} Duta</span>{situs.masihContoh && ', semuanya masih data contoh'}</p>
+    <p class="redup"><span data-jumlah aria-live="polite">{duta.length} Duta</span>{situs.tampilkanContoh && ', termasuk data contoh'}</p>
     <div class="kisi-duta">
-      {duta.map((d) => <KartuDuta duta={d} data-butir="" data-kelompok={d.data.jenjang ?? 'Guru'} data-pilihan={d.data.bidang} data-teks={teks(d)} />)}
+      {duta.map((d) => <KartuDuta duta={d} data-butir="" data-kelompok={d.data.jenjang ?? 'Guru'} data-pilihan={d.data.bidang.join('|')} data-teks={teks(d)} />)}
     </div>
     <p class="kosong" data-kosong hidden>Belum ada Duta yang cocok. Coba kata atau bidang lain.</p>
   </section>

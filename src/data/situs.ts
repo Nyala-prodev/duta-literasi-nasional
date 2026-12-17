@@ -2,15 +2,16 @@ export const situs = {
   nama: 'Duta Literasi Nasional',
   deskripsi: 'Program Nyalanesia untuk guru dan siswa berprestasi di bidang literasi.',
   nyalanesia: 'https://nyalanesia.id',
-  /**
-   * Selama true, situs memberi keterangan bahwa datanya contoh dan meminta mesin pencari
-   * tidak mengindeksnya. Ubah ke false setelah semua data asli masuk.
-   */
-  masihContoh: true,
+  /** Kalau true, Duta dan buku bertanda "contoh" ikut tampil. Hanya untuk mencoba desain. */
+  tampilkanContoh: false,
+  /** Ubah ke true kalau situs sudah siap ditemukan lewat mesin pencari. */
+  tampilDiPencarian: false,
+  /** Catatan kecil di bagian bawah situs. Kosongkan kalau semua isi sudah lengkap. */
+  catatan: 'Foto dan karya para Duta sedang dilengkapi.',
   /** id dari duta.json. Yang pertama tampil di kartu tengah dan kartu lebar. */
-  dutaPilihan: ['alya-rahmadani', 'yosef-nahak', 'sinta-lestari'],
-  fotoPembuka: ['bagas-wicaksono', 'melati-kusuma', 'yosef-nahak', 'nur-aisyah', 'raka-pratama', 'ratna-dewi'],
-  fotoPenutup: ['fajar-hidayat', 'kadek-ayu-prameswari', 'hasan-fauzi', 'dominggus-wanma', 'melati-kusuma', 'yosef-nahak', 'ratna-dewi'],
+  dutaPilihan: ['azzam-faiz-al-arkhan', 'zahra-alya-nabila', 'andreas-sirait'],
+  fotoPembuka: ['esa-widianti', 'khairin-adhwa', 'andreas-sirait', 'zahra-alya-nabila', 'felix-nevan-setiawan', 'ni-komang-aura'],
+  fotoPenutup: ['dayu-aurel', 'afifa-fitiya-adzyra', 'fitriani', 'dzakira-talita-zahra', 'tiardina-sitompul', 'dwi-cahyo-saputro', 'haibah-ainurrahmah'],
   bukuPilihan: ['di-teras-rumah-nenek', 'jatuh-tiga-kali', 'murid-memilih-bukunya-sendiri'],
 };
 

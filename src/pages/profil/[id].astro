@@ -4,7 +4,7 @@ import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
 import Objek from '../../components/Objek.astro';
 import { situs } from '../../data/situs';
-import { foto, semuaBuku, semuaDuta, tautan } from '../../lib/data';
+import { altFoto, foto, fotoSementara, semuaBuku, semuaDuta, tautan } from '../../lib/data';
 
 export async function getStaticPaths() {
   const duta = await semuaDuta();
@@ -34,10 +34,11 @@ const isi = [
     <aside>
       <a class="menu" href={tautan('/profil/')}><Ikon nama="kembali" />Semua Duta</a>
       <div class="identitas">
-        <Image src={foto(d.foto)} alt={`Foto ${d.nama}`} width={560} loading="eager" fetchpriority="high" data-foto-profil />
+        <Image src={foto(d.foto)} alt={altFoto(duta)} width={560} loading="eager" fetchpriority="high" data-foto-profil />
         <div>
+          {fotoSementara(duta) && <p class="menyusul">Foto menyusul</p>}
           <p class="nama">{d.nama}</p>
-          <p class="peran">Duta {guru ? 'Guru' : 'Siswa'}, {d.bidang}</p>
+          <p class="peran">Duta {guru ? `Guru, ${d.bidang.join(', ')}` : 'Siswa'}</p>
           {d.ringkasan && <p class="redup kecil">{d.ringkasan}</p>}
           <p class="tanda-tangan" aria-hidden="true">{d.nama}</p>
           <ul>
@@ -95,7 +96,9 @@ const isi = [
         ))}
       </section>}
 
-      {d.pelatihan.length > 0 && <section><h2>Pelatihan yang diikuti</h2><ul class="pelatihan">{d.pelatihan.map((p) => <li>{p}</li>)}</ul></section>}
+      {!guru && <section><h2>Kelas yang dipilih</h2><ul class="pelatihan">{d.bidang.map((b) => <li>{b}</li>)}</ul></section>}
+
+      {guru && d.pelatihan.length > 0 && <section><h2>Pelatihan yang diikuti</h2><ul class="pelatihan">{d.pelatihan.map((p) => <li>{p}</li>)}</ul></section>}
 
       {d.testimoni.length > 0 && <section><h2>Kata mereka</h2>{d.testimoni.map((t) => <figure><blockquote>“{t.kutipan}”</blockquote><figcaption class="redup">{t.dari}</figcaption></figure>)}</section>}
 
@@ -134,6 +137,8 @@ const isi = [
   .identitas > img { width: 100%; max-height: 420px; aspect-ratio: 1 / 1.08; border-radius: 20px; object-fit: cover; object-position: 50% 12%; }
   .identitas > img { view-transition-name: foto-duta; }
   .identitas > div { display: flex; flex-direction: column; gap: 12px; padding: 18px 10px 8px; }
+  .identitas { position: relative; }
+  .menyusul { position: absolute; top: 24px; left: 24px; padding: 5px 11px; border-radius: 9px; background: var(--putih); font-size: 14px; }
   .nama { font-size: 25px; line-height: 1.2; letter-spacing: -.035em; font-weight: 500; }
   .peran { display: flex; align-items: center; gap: 8px; margin-top: -8px; font-size: 16px; color: var(--redup); }
   .peran::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--oranye); }

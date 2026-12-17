@@ -13,8 +13,10 @@ const duta = (await semuaDuta()).filter((d) => d.data.kelompok === kelompok).sli
 ---
 <section class="bagian" id="duta">
   <div class="wadah tumpuk">
-    <KepalaBagian judul={judul} keterangan={situs.masihContoh ? 'Nama, foto, dan prestasinya masih contoh.' : undefined} />
-    <div class="kisi-duta">{duta.map((d) => <KartuDuta duta={d} />)}</div>
+    <KepalaBagian judul={judul} keterangan={situs.tampilkanContoh ? 'Nama, foto, dan prestasinya masih contoh.' : undefined} />
+    {duta.length > 0
+      ? <div class="kisi-duta">{duta.map((d) => <KartuDuta duta={d} />)}</div>
+      : <p class="kosong">Profil para Duta {kelompok} sedang disiapkan.</p>}
     <div><a class="tombol" href={tautan('/profil/')}>Lihat semua Duta</a></div>
   </div>
 </section>
