@@ -47,7 +47,7 @@ Bagian profil yang datanya kosong tidak ditampilkan. Urutan di situs mengikuti u
 
 ### Menambah buku
 
-Tambahkan satu data di `src/data/buku.json` dan isi `penulis` dengan `id` Duta. Tombol "Baca buku" muncul kalau `berkas` diisi dengan alamat PDF atau tautan buku.
+Tambahkan satu data di `src/data/buku.json` dan isi `penulis` dengan `id` Duta. Naskah lengkapnya disimpan di `src/data/naskah/<id karya>.txt`: baris kosong memisahkan bait atau paragraf. Begitu berkasnya ada, halaman `/karya/<id>/` dan tombol "Baca lengkap" muncul sendiri. Tombol "Baca buku" muncul kalau `berkas` diisi dengan alamat PDF atau tautan buku.
 
 ## Gerak dan transisi
 

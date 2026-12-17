@@ -4,7 +4,7 @@ import Halaman from '../layouts/Halaman.astro';
 import Menu from '../components/Menu.astro';
 import Sampul from '../components/Sampul.astro';
 import { situs } from '../data/situs';
-import { foto, semuaBuku, tautan } from '../lib/data';
+import { foto, naskah, semuaBuku, tautan } from '../lib/data';
 
 const semua = await semuaBuku();
 const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b) => ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(a) - ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(b));
@@ -13,7 +13,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
   <section class="cahaya"><Menu />
     <div class="atas"><div class="wadah">
       <h1>Karya para Duta</h1>
-      <p>Puisi dan cerpen yang mereka tulis untuk lomba literasi. Pilih salah satu untuk membaca cuplikannya.</p>
+      <p>Puisi dan cerpen yang mereka tulis untuk lomba literasi. Pilih salah satu untuk membacanya.</p>
       {semua.length > 0 && <div class="panel" id="buku" tabindex="-1">
         {semua.map(({ buku, penulis }, i) => (
           <article data-detail={buku.id} hidden={i > 0}>
@@ -31,8 +31,9 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
                 <span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}, {penulis.data.daerah}</span></span>
               </div>
               <div class="aksi">
+                {naskah(buku.id) && <a class="tombol" href={tautan(`/karya/${buku.id}/`)}>Baca lengkap</a>}
                 {buku.data.berkas && <a class="tombol" href={buku.data.berkas}>Baca buku</a>}
-                {buku.data.antologi && <a class="tombol" href={buku.data.antologi.tautan}>Lihat buku di Nyalagaleri</a>}
+                {buku.data.antologi && <a class="tombol tombol-terang" href={buku.data.antologi.tautan}>Lihat buku di Nyalagaleri</a>}
                 <a class="tombol tombol-terang" href={tautan(`/profil/${penulis.id}/`)}>Lihat profil penulis</a>
               </div>
               {!buku.data.antologi && !buku.data.contoh && <p class="catatan">Sampul ini ilustrasi untuk situs.</p>}

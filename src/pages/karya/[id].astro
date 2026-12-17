@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource/noto-sans-balinese/400.css';
+import Halaman from '../../layouts/Halaman.astro';
+import Menu from '../../components/Menu.astro';
+import Sampul from '../../components/Sampul.astro';
+import { foto, naskah, semuaBuku, tautan } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const semua = (await semuaBuku()).filter((b) => naskah(b.buku.id));
+  return semua.map((b, i) => ({ params: { id: b.buku.id }, props: { ...b, berikutnya: semua[(i + 1) % semua.length] } }));
+}
+
+const { buku, penulis, berikutnya } = Astro.props;
+const d = buku.data;
+const puisi = d.kategori === 'Puisi';
+// Baris kosong memisahkan bait atau bagian. Di puisi, ganti baris dipertahankan. Di cerpen, tiap baris adalah satu paragraf.
+const bagian = naskah(buku.id)!.trim().split(/\n\s*\n/).map((b) => b.split('\n'));
+const paragraf = puisi ? bagian : bagian.flat().map((x) => [x]);
+const pemisah = (x: string) => x === '***' || x === '-Selesai-';
+---
+<Halaman judul={`${d.judul}, ${penulis.data.nama}`} deskripsi={`${d.jenis} karya ${penulis.data.nama}. ${d.ringkasan ?? ''}`}>
+  <article>
+    <header class="cahaya"><Menu />
+      <div class="kepala">
+        <div class="sampul"><Sampul {buku} {penulis} /></div>
+        <div>
+          <a class="kembali" href={tautan('/karya/')}>Semua karya</a>
+          <h1 class:list={{ panjang: d.judul.length > 44 }}>{d.judul}</h1>
+          <a class="penulis" href={tautan(`/profil/${penulis.id}/`)}>
+            <Image class="foto-kecil" src={foto(penulis.data.foto)} alt="" width={104} />
+            <span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}</span></span>
+          </a>
+          <p class="redup">{d.jenis}{d.prestasi && `. ${d.prestasi}`}</p>
+        </div>
+      </div>
+    </header>
+
+    <div class:list={['naskah', puisi ? 'puisi' : 'cerpen']}>
+      {paragraf.map((baris) => (
+        pemisah(baris[0])
+          ? <p class="pemisah">{baris[0].replaceAll('-', '')}</p>
+          : <p>{baris.map((x, i) => <>{i > 0 && <br />}{x}</>)}</p>
+      ))}
+    </div>
+
+    <footer>
+      {d.pertanyaan && <div class="diskusi"><h2>Pertanyaan diskusi</h2><p>{d.pertanyaan}</p></div>}
+      <a class="lanjut" href={tautan(`/karya/${berikutnya.buku.id}/`)}>
+        <span class="redup">Karya berikutnya</span>
+        <strong>{berikutnya.buku.data.judul}</strong>
+        <span class="redup">{berikutnya.buku.data.jenis}, {berikutnya.penulis.data.nama}</span>
+      </a>
+    </footer>
+  </article>
+</Halaman>
+
+<style>
+  .kepala { display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; max-width: 860px; margin-inline: auto; padding: clamp(40px, 5vw, 72px) 20px clamp(36px, 4vw, 56px); }
+  .sampul { width: clamp(150px, 22vw, 220px); }
+  .kepala > div:last-child { flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .kembali { display: inline-flex; align-items: center; min-height: 44px; color: var(--biru); }
+  h1 { font-size: clamp(36px, 5.4vw, 62px); overflow-wrap: break-word; }
+  h1.panjang { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.14; }
+  .penulis { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--tinta); line-height: 1.35; text-decoration: none; }
+  .penulis:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .naskah { max-width: 680px; margin-inline: auto; padding: clamp(20px, 3vw, 36px) 20px clamp(48px, 6vw, 80px); font-family: 'Helvetica Neue', Arial, 'Noto Sans Balinese', sans-serif; font-size: 19px; line-height: 1.75; overflow-wrap: break-word; }
+  .naskah p + p { margin-top: 1.05em; }
+  .puisi { font-size: clamp(19px, 2vw, 22px); }
+  .puisi p + p { margin-top: 1.7em; }
+  .pemisah { text-align: center; color: var(--redup); }
+  footer { display: flex; flex-direction: column; gap: 18px; max-width: 720px; margin-inline: auto; padding: 0 20px clamp(64px, 7vw, 96px); }
+  .diskusi, .lanjut { padding: 24px 28px; border-radius: 20px; background: var(--putih); box-shadow: 0 0 0 1px var(--garis); }
+  .diskusi h2 { margin-bottom: 8px; font-size: 18px; letter-spacing: 0; color: var(--biru); }
+  .lanjut { display: flex; flex-direction: column; gap: 4px; color: var(--tinta); text-decoration: none; }
+  .lanjut strong { font-size: 22px; font-weight: 500; line-height: 1.3; }
+  .lanjut:hover strong { color: var(--biru); }
+</style>

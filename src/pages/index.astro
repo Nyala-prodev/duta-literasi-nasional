@@ -132,7 +132,7 @@ const kelompok = [
             <span class="alas"><Sampul buku={b} {penulis} /></span>
             <div>
               <p class="biru">{b.data.jenis}</p>
-              <h3><a href={tautan(`/karya/#${b.id}`)}>{b.data.judul}</a></h3>
+              <h3><a href={tautan(`/karya/${b.id}/`)}>{b.data.judul}</a></h3>
               {b.data.prestasi && <p class="redup">{b.data.prestasi}</p>}
               {b.data.pertanyaan && <p class="redup"><span class="hitam">Pertanyaan diskusi:</span> {b.data.pertanyaan}</p>}
               <p class="penulis"><Image class="foto-kecil" src={foto(penulis.data.foto)} alt="" width={104} /><span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}</span></span></p>

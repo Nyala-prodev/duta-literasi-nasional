@@ -12,6 +12,10 @@ const objekSemua = import.meta.glob<{ default: ImageMetadata }>('../assets/objek
 
 const sampulSemua = import.meta.glob<{ default: ImageMetadata }>('../assets/sampul/*.{jpg,jpeg,png,webp}', { eager: true });
 
+const naskahSemua = import.meta.glob<string>('../data/naskah/*.txt', { eager: true, query: '?raw', import: 'default' });
+/** Naskah lengkap sebuah karya, atau undefined kalau berkasnya belum ada. */
+export const naskah = (id: string) => naskahSemua[`../data/naskah/${id}.txt`];
+
 function ambil(kumpulan: Record<string, { default: ImageMetadata }>, folder: string, nama: string) {
   const hasil = kumpulan[`../assets/${folder}/${nama}`];
   if (!hasil) throw new Error(`Gambar tidak ditemukan: src/assets/${folder}/${nama}`);

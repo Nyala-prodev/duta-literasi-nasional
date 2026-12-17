@@ -4,7 +4,7 @@ import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
 import Sampul from '../../components/Sampul.astro';
 import { situs } from '../../data/situs';
-import { altFoto, foto, fotoSementara, semuaBuku, semuaDuta, tautan } from '../../lib/data';
+import { altFoto, foto, fotoSementara, naskah, semuaBuku, semuaDuta, tautan } from '../../lib/data';
 
 export async function getStaticPaths() {
   const duta = await semuaDuta();
@@ -90,7 +90,7 @@ const isi = [
                   : <p class="redup">{b.data.ringkasan ?? `${b.data.jenis}. ${b.data.prestasi ?? ''}`}</p>}
                 {b.data.cuplikan && b.data.ringkasan && <p>{b.data.ringkasan}</p>}
                 {b.data.antologi && <p class="redup">Buku sekolahnya: <a href={b.data.antologi.tautan}>{b.data.antologi.judul}</a></p>}
-                <a href={tautan(`/karya/#${b.id}`)}>Lihat di halaman Karya</a>
+                <a href={tautan(naskah(b.id) ? `/karya/${b.id}/` : `/karya/#${b.id}`)}>{naskah(b.id) ? 'Baca lengkap' : 'Lihat di halaman Karya'}</a>
               </div>
               {b.data.pertanyaan && <div class="diskusi"><p class="biru">Pertanyaan diskusi</p><p>{b.data.pertanyaan}</p></div>}
             </div>
