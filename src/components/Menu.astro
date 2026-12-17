@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { menu, situs } from '../data/situs';
+import { menu } from '../data/situs';
 import { tautan } from '../lib/data';
 
 const rapi = (p: string) => p.replace(/\/$/, '') || '/';
@@ -8,7 +8,7 @@ const aktif = (ke: string) => rapi(Astro.url.pathname) === rapi(tautan(ke));
 ---
 <header>
   <div>
-    <a class="merek" href={tautan('/')}><Logo /><span>{situs.nama}</span></a>
+    <a class="merek" href={tautan('/')}><Logo putih /></a>
     <nav aria-label="Navigasi utama">
       {menu.map((m) => (
         <a href={tautan(m.ke)} aria-current={aktif(m.ke) ? 'page' : undefined}>
@@ -24,15 +24,14 @@ const aktif = (ke: string) => rapi(Astro.url.pathname) === rapi(tautan(ke));
   header { view-transition-name: menu; position: relative; z-index: 3; padding: 24px 16px 0; }
   div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; max-width: 1040px; margin-inline: auto; padding: 10px 12px; border-radius: 38px; background: var(--navy); }
   a { display: flex; align-items: center; text-decoration: none; }
-  .merek { gap: 11px; color: var(--putih); font-size: 18px; font-weight: 500; line-height: 1.15; letter-spacing: -.02em; }
+  .merek { min-height: 48px; padding: 0 6px 0 8px; }
   nav { display: flex; }
-  nav a { min-height: 44px; padding: 0 13px; color: #c5d0ff; font-size: 16px; }
+  nav a { min-height: 44px; padding: 0 13px; color: #d2ccf4; font-size: 16px; }
   nav a:hover, nav a[aria-current] { color: var(--putih); }
   .utama { min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--oranye); color: var(--tinta); font-size: 16px; font-weight: 500; }
-  .utama:hover { background: #ffb52e; }
+  .utama:hover { background: #f7b133; }
   .pendek { display: none; }
   @media (max-width: 900px) {
-    .merek span { max-width: 120px; font-size: 16px; }
     nav { order: 3; width: 100%; justify-content: space-between; padding: 0 6px; }
     nav a { padding: 0 4px; font-size: 15px; }
     .panjang { display: none; }

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '@fontsource/roboto/400.css';
+import '@fontsource/roboto/500.css';
+import '@fontsource/roboto/700.css';
 import '@fontsource/caveat/500.css';
 import { situs } from '../data/situs';
 import { tautan } from '../lib/data';
@@ -20,9 +23,9 @@ const judulLengkap = judul ? `${judul} | ${situs.nama}` : situs.nama;
     <meta name="description" content={deskripsi} />
     <meta property="og:title" content={judulLengkap} />
     <meta property="og:description" content={deskripsi} />
-    <meta name="theme-color" content="#0d1a52" />
+    <meta name="theme-color" content="#10277c" />
     {!situs.tampilDiPencarian && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" href={tautan('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={tautan('/ikon.png')} type="image/png" />
   </head>
   <body>
     <a class="lewati" href="#isi">Lewati ke isi</a>

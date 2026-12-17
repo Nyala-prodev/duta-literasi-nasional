@@ -60,6 +60,14 @@ Tambahkan satu data di `src/data/buku.json` dan isi `penulis` dengan `id` Duta. 
 
 Warna latar tiap bagian memakai `data-nuansa="biru"`, `"oranye"`, atau `"ungu"` di tag `<section>`. Untuk pengunjung yang mengaktifkan pengurangan gerak di perangkatnya, semua gerak otomatis dimatikan dan korsel tetap bisa digeser.
 
+## Identitas visual
+
+Mengikuti dokumen "Identitas Visual Duta Literasi Nasional". Biru `#312299`, jingga `#EF9E0F`, biru gelap `#10277C` untuk latar, huruf Roboto. Logo resmi ada di `src/assets/merek/`. Halaman Siswa dan Guru otomatis memakai logo versinya sendiri lewat `Logo.astro`.
+
+## Jadwal pelatihan
+
+Tambahkan kelas di `src/data/pelatihan.ts` dan posternya di `src/assets/poster/`. Status "Akan datang" atau "Sudah berlangsung" berganti sendiri menurut tanggal.
+
 ## Izin dan data siswa
 
 - Duta hanya tampil kalau `izinPublikasi` bernilai `true`. Isi `true` setelah ada persetujuan tertulis. Untuk siswa, persetujuan dari orang tua atau wali.
@@ -75,7 +83,6 @@ Data 18 Duta siswa sudah asli, diambil dari formulir perkenalan November 2026. C
 - [ ] Lengkapi logo sekolah Khairin (SMAN 1 Batanghari), Kimberly (SMAN 1 Siak Kecil), dan Tiardina (Universitas Graha Karya). Simpan di `src/assets/logo/`, lalu isi `logoSekolah` di `duta.json`
 - [ ] Tambahkan data Duta guru
 - [ ] Pastikan judul cerpen nasional Tiardina
-- [ ] Ganti logo sementara di `src/components/Logo.astro` dan `public/favicon.svg`
 - [ ] Ubah `tampilDiPencarian` menjadi `true` dan kosongkan `catatan` di `situs.ts`
 
 ## Menerbitkan

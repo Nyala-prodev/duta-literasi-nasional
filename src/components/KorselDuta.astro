@@ -64,28 +64,28 @@ const n = duta.length;
   .pembuka .panggung { padding: 20px 0 46px; }
   .pembuka .kartu { width: clamp(230px, min(25vw, 34svh), 340px); aspect-ratio: 3 / 4.5; border-radius: 40px; }
   .pembuka .gambar { border-radius: 32px; }
-  .bingkai { position: absolute; inset: -9px; border-radius: 41px; background: var(--putih); box-shadow: 0 30px 60px rgb(13 26 82 / .28), 0 0 0 1px rgb(13 26 82 / .08); }
+  .bingkai { position: absolute; inset: -9px; border-radius: 41px; background: var(--putih); box-shadow: 0 30px 60px rgb(28 20 96 / .28), 0 0 0 1px rgb(28 20 96 / .08); }
   .info { position: absolute; inset: 0; background: var(--bayang-teks); }
   .info .lencana { position: absolute; left: 18px; top: 18px; }
-  .info .nama { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 22px; font-size: 16px; line-height: 1.4; color: #e3e8ff; }
-  .info strong { font-size: 25px; line-height: 1.15; letter-spacing: -.03em; font-weight: 500; color: var(--putih); }
+  .info .nama { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 3px; padding: 22px; font-size: 16px; line-height: 1.4; color: #e7e3f8; }
+  .info strong { font-size: 25px; line-height: 1.15; letter-spacing: -.01em; font-weight: 500; color: var(--putih); }
 
   .penutup .panggung { padding: 34px 0 40px; }
   .penutup .kartu { width: clamp(118px, 12.6vw, 190px); aspect-ratio: 4 / 5.4; }
   .penutup .gambar { border-radius: 18px; }
-  .keterangan { min-height: 27px; padding: 0 20px; font-size: 18px; text-align: center; color: #d6deff; }
+  .keterangan { min-height: 27px; padding: 0 20px; font-size: 18px; text-align: center; color: #dcd8f6; }
 
   .kendali { display: flex; justify-content: center; gap: 8px; }
   .penutup .kendali { margin-top: 20px; }
-  .kendali button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #c3cff8; border-radius: 14px; background: var(--putih); color: var(--tinta); transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .16s; }
+  .kendali button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #cbc4ec; border-radius: 14px; background: var(--putih); color: var(--tinta); transition: transform .16s cubic-bezier(.23, 1, .32, 1), background-color .16s; }
   .kendali button:active { transform: scale(.94); }
   .kendali svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .putar, .berhenti .jeda { display: none; }
   .berhenti .putar { display: block; }
-  .penutup .kendali button { border-color: #4a5bb0; background: transparent; color: var(--putih); }
+  .penutup .kendali button { border-color: #5a6fc0; background: transparent; color: var(--putih); }
   @media (hover: hover) and (pointer: fine) {
-    .kendali button:hover { background: #e6ecff; }
-    .penutup .kendali button:hover { background: #1c2c72; }
+    .kendali button:hover { background: #eeebfb; }
+    .penutup .kendali button:hover { background: #1f3a96; }
   }
 
   /* Saat halaman dibuka, kartu menyebar dari tengah. Memakai translate, terpisah dari transform milik korsel. */

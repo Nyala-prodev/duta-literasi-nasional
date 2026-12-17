@@ -132,17 +132,17 @@ const isi = [
 </script>
 
 <style>
-  .halaman { display: flex; flex-wrap: wrap; max-width: 1480px; min-height: 100vh; margin-inline: auto; background: #eceff8; box-shadow: 0 0 0 100vmax #eceff8; clip-path: inset(0 -100vmax); }
+  .halaman { display: flex; flex-wrap: wrap; max-width: 1480px; min-height: 100vh; margin-inline: auto; background: #efedf8; box-shadow: 0 0 0 100vmax #efedf8; clip-path: inset(0 -100vmax); }
   aside { flex: 1 1 290px; align-self: flex-start; display: flex; flex-direction: column; gap: 14px; padding: 16px; }
   .menu { display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 0 14px; border-radius: 16px; color: var(--tinta); font-size: 16px; text-decoration: none; }
   .menu:hover { background: var(--putih); }
-  .identitas { padding: 12px; border-radius: 28px; background: var(--putih); box-shadow: 0 1px 2px rgb(13 20 51 / .1); }
+  .identitas { padding: 12px; border-radius: 28px; background: var(--putih); box-shadow: 0 1px 2px rgb(23 18 61 / .1); }
   .identitas > img { width: 100%; max-height: 420px; aspect-ratio: 1 / 1.08; border-radius: 20px; object-fit: cover; object-position: 50% 12%; }
   .identitas > img { view-transition-name: foto-duta; }
   .identitas > div { display: flex; flex-direction: column; gap: 12px; padding: 18px 10px 8px; }
   .identitas { position: relative; }
   .menyusul { position: absolute; top: 24px; left: 24px; padding: 5px 11px; border-radius: 9px; background: var(--putih); font-size: 14px; }
-  .nama { font-size: 25px; line-height: 1.2; letter-spacing: -.035em; font-weight: 500; }
+  .nama { font-size: 25px; line-height: 1.2; letter-spacing: -.01em; font-weight: 500; }
   .peran { display: flex; align-items: center; gap: 8px; margin-top: -8px; font-size: 16px; color: var(--redup); }
   .peran::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--oranye); }
   .kecil { font-size: 16px; line-height: 1.5; }
@@ -163,35 +163,35 @@ const isi = [
   section { display: flex; flex-direction: column; gap: 28px; padding: clamp(44px, 5vw, 68px) 0; border-top: 1px solid var(--garis); }
   section h2 { font-size: clamp(27px, 2.7vw, 34px); }
   .pembuka { align-items: flex-start; gap: 24px; padding-top: 0; border: 0; }
-  .gelar { display: inline-flex; align-items: center; gap: 10px; padding: 8px 17px 8px 9px; border-radius: 14px; background: #eef1fb; font-size: 16px; line-height: 1.35; font-weight: 500; }
+  .gelar { display: inline-flex; align-items: center; gap: 10px; padding: 8px 17px 8px 9px; border-radius: 14px; background: #f1effa; font-size: 16px; line-height: 1.35; font-weight: 500; }
   .gelar span { display: flex; padding: 5px; border-radius: 9px; background: var(--oranye); }
   .catatan { align-self: flex-end; margin-bottom: -12px; font: 500 27px/1.1 Caveat, cursive; color: var(--biru); transform: rotate(-4deg); }
   h1 { font-size: clamp(36px, 4.4vw, 58px); }
   .paragraf { display: flex; flex-direction: column; gap: 16px; font-size: 19px; line-height: 1.65; color: var(--redup); }
   .prestasi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1px; overflow: hidden; border-radius: 24px; background: var(--garis); box-shadow: 0 0 0 1px var(--garis); }
   .prestasi > div { display: flex; flex-direction: column; gap: 10px; padding: 28px; background: var(--putih); font-size: 18px; line-height: 1.4; }
-  .angka { font-size: 56px; line-height: 1; letter-spacing: -.055em; font-weight: 500; }
+  .angka { font-size: 56px; line-height: 1; letter-spacing: -.01em; font-weight: 500; }
   .perjalanan li { display: flex; flex-wrap: wrap; gap: 4px 24px; padding: 20px 0; border-top: 1px solid var(--garis); }
   .perjalanan li > span { flex: 0 0 110px; }
   .perjalanan li > div { flex: 1 1 260px; }
-  .perjalanan strong { font-size: 20px; letter-spacing: -.02em; font-weight: 500; }
+  .perjalanan strong { font-size: 20px; letter-spacing: -.01em; font-weight: 500; }
   .karya { padding: 10px; border-radius: 24px; box-shadow: 0 0 0 1px var(--garis); }
   .karya { display: flex; flex-wrap: wrap; }
-  .alas { flex: 0 1 240px; display: grid; place-items: center; padding: 28px; border-radius: 18px; background: #eef1fb; }
+  .alas { flex: 0 1 240px; display: grid; place-items: center; padding: 28px; border-radius: 18px; background: #f1effa; }
   .alas > :global(.buku) { width: 100%; max-width: 170px; }
   .rinci { flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 18px 18px; }
   .rinci > div:first-child { flex: 2 1 320px; display: flex; flex-direction: column; gap: 14px; }
   .cuplikan { font-size: 18px; line-height: 1.75; }
   .langkah { display: flex; flex-direction: column; gap: 8px; padding-left: 22px; list-style: decimal; }
-  .diskusi { flex: 1 1 180px; align-self: flex-start; padding: 18px 20px; border-radius: 18px; background: #f3f5fc; line-height: 1.5; }
+  .diskusi { flex: 1 1 180px; align-self: flex-start; padding: 18px 20px; border-radius: 18px; background: #f6f4fc; line-height: 1.5; }
   .pelatihan { display: flex; flex-wrap: wrap; gap: 10px; }
   .pelatihan li { padding: 11px 18px; border-radius: 14px; font-size: 16px; box-shadow: 0 0 0 1px var(--garis); }
   figure { padding: clamp(24px, 3.4vw, 36px); border-radius: 24px; box-shadow: 0 0 0 1px var(--garis); }
   blockquote { font-size: 22px; line-height: 1.5; }
   figcaption { margin-top: 18px; font-size: 16px; }
-  .berikutnya { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); padding: 12px; border-radius: 28px; background: #f3f5fc; color: var(--tinta); text-decoration: none; }
+  .berikutnya { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); padding: 12px; border-radius: 28px; background: #f6f4fc; color: var(--tinta); text-decoration: none; }
   .berikutnya img { flex: 0 0 34%; width: 34%; max-width: 190px; aspect-ratio: 4 / 5; border-radius: 20px; object-fit: cover; object-position: 50% 12%; }
   .berikutnya > span { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 16px; line-height: 1.4; }
-  .berikutnya strong { font-size: clamp(24px, 3vw, 34px); line-height: 1.12; letter-spacing: -.035em; font-weight: 500; }
+  .berikutnya strong { font-size: clamp(24px, 3vw, 34px); line-height: 1.12; letter-spacing: -.01em; font-weight: 500; }
   .keterangan { padding: 26px 4px 10px; font-size: 15px; }
 </style>

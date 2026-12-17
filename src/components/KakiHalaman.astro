@@ -1,11 +1,13 @@
 ---
 import Logo from './Logo.astro';
 import { menu, situs } from '../data/situs';
+import { Image } from 'astro:assets';
+import nyalanesia from '../assets/merek/nyalanesia-putih.webp';
 import { tautan } from '../lib/data';
 ---
 <footer>
   <div class="merek">
-    <a href={tautan('/')}><Logo />{situs.nama}</a>
+    <a href={tautan('/')}><Logo tinggi={58} /></a>
     <p>
       {situs.deskripsi}
       {' '}{situs.catatan}
@@ -14,16 +16,18 @@ import { tautan } from '../lib/data';
   <nav aria-label="Navigasi bawah">
     {menu.slice(1).map((m) => <a href={tautan(m.ke)}>{m.label}</a>)}
     <a href={tautan('/profil/')}>Profil Duta</a>
-    <a href={situs.nyalanesia}>nyalanesia.id</a>
+    <a class="induk" href={situs.nyalanesia}><Image src={nyalanesia} alt="Nyalanesia" height={60} /></a>
   </nav>
 </footer>
 
 <style>
   footer { display: flex; flex-wrap: wrap; gap: 16px; max-width: 1280px; margin-inline: auto; padding: 28px var(--tepi); }
-  .merek { flex: 2 1 420px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 32px; border-radius: 28px; background: #dfe6ff; }
-  .merek a { display: flex; align-items: center; gap: 12px; color: var(--tinta); font-size: 22px; font-weight: 500; letter-spacing: -.03em; text-decoration: none; }
+  .merek { flex: 2 1 420px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 32px; border-radius: 28px; background: #e7e3f8; }
+  .merek a { display: flex; align-items: center; gap: 12px; color: var(--tinta); font-size: 22px; font-weight: 500; letter-spacing: -.01em; text-decoration: none; }
   p { max-width: 460px; font-size: 16px; line-height: 1.55; color: var(--redup); }
   nav { flex: 1 1 260px; display: flex; flex-direction: column; gap: 2px; padding: 26px 32px; border-radius: 28px; background: var(--navy); }
-  nav a { display: flex; align-items: center; min-height: 44px; color: #d6deff; font-size: 16px; text-decoration: none; }
+  nav a { display: flex; align-items: center; min-height: 44px; color: #dcd8f6; font-size: 16px; text-decoration: none; }
+  .induk { margin-top: 12px; }
+  .induk img { width: auto; height: 30px; }
   nav a:hover { color: var(--putih); }
 </style>

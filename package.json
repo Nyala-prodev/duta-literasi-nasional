@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/caveat": "^5.3.1",
     "@fontsource/noto-sans-balinese": "^5.3.1",
+    "@fontsource/roboto": "^5.3.1",
     "astro": "^7.5.2",
     "sharp": "^0.35.6"
   },

@@ -1,11 +1,13 @@
 ---
-const { ukuran = 44 } = Astro.props;
----
-<span style={`width:${ukuran}px;height:${ukuran}px`}>
-  <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f7a20d" d="M31 3l8 17 19-4-9 17 12 15-20-2-9 16-7-18-20 1 12-15L6 14l19 5z" /></svg>
-</span>
+// Logo resmi dari dokumen Identitas Visual. Versi putih untuk latar gelap. Halaman Siswa dan Guru memakai logonya sendiri.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 
-<style>
-  span { flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--putih); }
-  svg { width: 64%; }
-</style>
+interface Props { putih?: boolean; tinggi?: number }
+const { putih = false, tinggi = 42 } = Astro.props;
+const berkas = import.meta.glob<{ default: ImageMetadata }>('../assets/merek/dln*.webp', { eager: true });
+const jalur = Astro.url.pathname;
+const varian = jalur.includes('/duta-literasi-siswa') ? '-siswa' : jalur.includes('/duta-literasi-guru') ? '-guru' : '';
+const gambar = berkas[`../assets/merek/dln${varian}${putih ? '-putih' : ''}.webp`].default;
+---
+<Image src={gambar} alt="Duta Literasi Nasional" height={tinggi * 2} loading="eager" style={`height:${tinggi}px;width:auto`} />

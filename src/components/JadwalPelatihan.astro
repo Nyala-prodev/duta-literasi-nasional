@@ -1,0 +1,89 @@
+---
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import sayap from '../assets/merek/sayap.webp';
+import { pelatihan } from '../data/pelatihan';
+
+const berkas = import.meta.glob<{ default: ImageMetadata }>('../assets/poster/*.jpg', { eager: true });
+const hari = new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' });
+const acara = await Promise.all(pelatihan.map(async (p) => {
+  const poster = berkas[`../assets/poster/${p.poster}`].default;
+  // Kelas dianggap selesai setelah harinya lewat menurut waktu Jakarta.
+  const selesai = new Date(`${p.tanggal}T23:59:59+07:00`);
+  return { ...p, poster, selesai, tampil: hari.format(new Date(`${p.tanggal}T10:00:00+07:00`)), besar: (await getImage({ src: poster, width: 1080 })).src };
+}));
+---
+<section class="bagian" id="jadwal"><div class="wadah panggung">
+  <Image class="sayap" src={sayap} alt="" width={520} />
+  <div class="kepala">
+    <h2>Jadwal kelas pelatihan</h2>
+    <p>Setiap kelas diisi narasumber dari bidangnya dan berlangsung daring lewat Zoom. Klik posternya untuk melihat ukuran penuh.</p>
+  </div>
+  <ol>
+    {acara.map((a) => (
+      <li data-selesai={a.selesai.toISOString()}>
+        <button type="button" data-poster={a.besar} aria-label={`Perbesar poster kelas ${a.kelas}`}>
+          <Image src={a.poster} alt={`Poster kelas ${a.kelas}: ${a.judul}`} widths={[400, 720, 1080]} sizes="(max-width: 700px) 90vw, 350px" />
+        </button>
+        <div class="isi">
+          <p class="status" data-status>{a.selesai < new Date() ? 'Sudah berlangsung' : 'Akan datang'}</p>
+          <p class="waktu"><time datetime={`${a.tanggal}T10:00+07:00`}>{a.tampil}</time>, {a.jam}</p>
+          <h3>{a.judul}</h3>
+          <p class="narasumber"><strong>{a.narasumber}</strong><br />{a.peran}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div></section>
+
+<dialog data-dialog aria-label="Poster kelas pelatihan">
+  <form method="dialog"><button aria-label="Tutup poster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></form>
+  <img alt="" width="1080" height="1350" />
+</dialog>
+
+<script>
+  // Status dihitung ulang di peramban, jadi tetap benar walau situs tidak dibangun ulang.
+  document.querySelectorAll<HTMLElement>('[data-selesai]').forEach((li) => {
+    const lewat = new Date(li.dataset.selesai!) < new Date();
+    li.classList.toggle('mendatang', !lewat);
+    li.querySelector('[data-status]')!.textContent = lewat ? 'Sudah berlangsung' : 'Akan datang';
+  });
+  const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]')!;
+  const gambar = dialog.querySelector('img')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-poster]').forEach((b) =>
+    b.addEventListener('click', () => {
+      gambar.src = b.dataset.poster!;
+      gambar.alt = b.querySelector('img')!.alt;
+      dialog.showModal();
+    }),
+  );
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+</script>
+
+<style>
+  .panggung { position: relative; overflow: hidden; padding: clamp(28px, 5vw, 64px); border-radius: 32px; background: url('../assets/merek/pola-gelap.webp') -260px 30% / 900px auto no-repeat var(--navy); color: var(--putih); }
+  .sayap { position: absolute; right: -90px; top: -150px; width: clamp(250px, 33vw, 430px); transform: rotate(8deg); }
+  .kepala { position: relative; display: flex; flex-direction: column; gap: 14px; max-width: min(600px, 68%); margin-bottom: 44px; }
+  .kepala p { font-size: 18px; color: #dcd8f6; }
+  ol { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 40px clamp(18px, 2.4vw, 32px); }
+  li { display: flex; flex-direction: column; gap: 20px; }
+  li > button { display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 18px; background: #312299; box-shadow: 0 18px 36px rgb(8 14 60 / .4); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  li > button:hover { transform: translateY(-5px); }
+  li > button img { width: 100%; }
+  .mendatang > button { box-shadow: 0 0 0 5px var(--oranye), 0 18px 36px rgb(8 14 60 / .4); }
+  .isi { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .status { padding: 4px 11px; border-radius: 8px; background: rgb(255 255 255 / .14); font-size: 14px; font-weight: 500; }
+  .mendatang .status { background: var(--oranye); color: var(--tinta); }
+  .waktu { font-size: 16px; color: #ffd48a; }
+  h3 { font-size: 23px; line-height: 1.25; }
+  .narasumber { font-size: 16px; line-height: 1.5; color: #dcd8f6; }
+  .narasumber strong { font-weight: 500; color: var(--putih); }
+  dialog { width: min(92vw, calc((94vh - 66px) * .8), 760px); max-width: none; max-height: none; margin: auto; padding: 0; border: 0; border-radius: 20px; background: var(--navy); overflow: hidden; }
+  dialog::backdrop { background: rgb(12 14 52 / .78); }
+  dialog img { width: 100%; height: auto; }
+  dialog form { display: flex; justify-content: flex-end; padding: 10px; }
+  dialog form button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: var(--putih); color: var(--tinta); }
+  dialog form button:hover { background: #e7e3f8; }
+  dialog svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+  @media (max-width: 700px) { .sayap { right: -52px; top: -92px; width: 230px; } .kepala { max-width: 100%; padding-top: 112px; } }
+</style>

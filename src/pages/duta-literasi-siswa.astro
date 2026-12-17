@@ -6,6 +6,7 @@ import KepalaBagian from '../components/KepalaBagian.astro';
 import KartuBidang from '../components/KartuBidang.astro';
 import Rincian from '../components/Rincian.astro';
 import Daftar from '../components/Daftar.astro';
+import JadwalPelatihan from '../components/JadwalPelatihan.astro';
 import DaftarDuta from '../components/DaftarDuta.astro';
 import { siswa, syaratLulus } from '../data/program';
 import { foto, semuaDuta } from '../lib/data';
@@ -26,6 +27,8 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
       {wakil.map(({ jenjang, d }) => <span><Image src={foto(d.data.foto)} alt="" width={480} loading="eager" /><span class="lencana">{jenjang}</span></span>)}
     </div>
   </PembukaProgram>
+
+  <JadwalPelatihan />
 
   <section class="bagian"><div class="wadah samping">
     <div><h2>Siapa yang bisa ikut</h2><p class="teks">Siswa berprestasi di bidang literasi yang mendapat undangan atau memenuhi kriteria program. Tugasnya disesuaikan dengan jenjang.</p></div>
@@ -73,11 +76,11 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
   .wakil img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
   .wakil .lencana { position: absolute; left: 14px; bottom: 14px; }
   .minggu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 34px 20px; }
-  .minggu li { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 6px solid #b9c8ff; font-size: 16px; line-height: 1.5; }
-  .minggu li:nth-child(n + 3) { border-color: #8ea5ff; }
-  .minggu li:nth-child(n + 5) { border-color: #5f7df5; }
-  .minggu li:nth-child(7) { border-color: #4a35c4; }
+  .minggu li { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 6px solid #c9c2ee; font-size: 16px; line-height: 1.5; }
+  .minggu li:nth-child(n + 3) { border-color: #9b8fde; }
+  .minggu li:nth-child(n + 5) { border-color: #6757c6; }
+  .minggu li:nth-child(7) { border-color: #312299; }
   .minggu li:nth-child(8) { border-color: var(--oranye); }
-  .minggu strong { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; font-weight: 500; }
+  .minggu strong { font-size: 19px; line-height: 1.35; letter-spacing: -.01em; font-weight: 500; }
   .ortu { display: flex; flex-direction: column; gap: 16px; max-width: 700px; }
 </style>
