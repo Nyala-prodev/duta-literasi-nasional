@@ -14,6 +14,8 @@ const duta = defineCollection({
       /** Kelas atau bidang yang dipilih, boleh lebih dari satu */
       bidang: z.array(z.string()).min(1),
       sekolah: z.string(),
+      /** Nama berkas di src/assets/logo. Kalau kosong, ikon sekolah yang tampil. */
+      logoSekolah: z.string().optional(),
       daerah: z.string(),
       angkatan: z.number(),
       /** Nama berkas di src/assets/foto. Awalan "sementara-" berarti ilustrasi, belum foto asli. */

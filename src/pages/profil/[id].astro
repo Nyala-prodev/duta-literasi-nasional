@@ -4,7 +4,7 @@ import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
 import Sampul from '../../components/Sampul.astro';
 import { situs } from '../../data/situs';
-import { altFoto, foto, fotoSementara, naskah, semuaBuku, semuaDuta, tautan } from '../../lib/data';
+import { altFoto, foto, fotoSementara, logo, naskah, semuaBuku, semuaDuta, tautan } from '../../lib/data';
 
 export async function getStaticPaths() {
   const duta = await semuaDuta();
@@ -41,8 +41,9 @@ const isi = [
           <p class="peran">Duta {guru ? `Guru, ${d.bidang.join(', ')}` : 'Siswa'}</p>
           {d.ringkasan && <p class="redup kecil">{d.ringkasan}</p>}
           <p class="tanda-tangan" aria-hidden="true">{d.nama}</p>
+          {d.logoSekolah && <div class="sekolah"><Image src={logo(d.logoSekolah)} alt={`Logo ${d.sekolah}`} height={120} /><span>{d.sekolah}</span></div>}
           <ul>
-            <li><Ikon nama="sekolah" />{d.sekolah}</li>
+            {!d.logoSekolah && <li><Ikon nama="sekolah" />{d.sekolah}</li>}
             <li><Ikon nama="tempat" />{d.daerah}</li>
             <li><Ikon nama="tanggal" />{d.mengajarSejak ? `Mengajar sejak ${d.mengajarSejak}` : `Angkatan ${d.angkatan}`}</li>
           </ul>
@@ -147,6 +148,9 @@ const isi = [
   .kecil { font-size: 16px; line-height: 1.5; }
   .tanda-tangan { font: 500 34px/1 Caveat, cursive; }
   .identitas ul { display: flex; flex-direction: column; gap: 10px; padding-top: 16px; border-top: 1px solid var(--garis); font-size: 16px; line-height: 1.4; }
+  .sekolah { display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid var(--garis); font-size: 17px; line-height: 1.35; }
+  .sekolah img { flex: none; width: 60px; height: 60px; object-fit: contain; }
+  .sekolah + ul { padding-top: 4px; border-top: 0; }
   .identitas li { display: flex; align-items: center; gap: 10px; }
   .identitas li :global(svg) { color: var(--biru); }
   .kontak { display: flex; flex-wrap: wrap; gap: 8px; }

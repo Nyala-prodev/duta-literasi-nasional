@@ -16,6 +16,8 @@ const naskahSemua = import.meta.glob<string>('../data/naskah/*.txt', { eager: tr
 /** Naskah lengkap sebuah karya, atau undefined kalau berkasnya belum ada. */
 export const naskah = (id: string) => naskahSemua[`../data/naskah/${id}.txt`];
 
+const logoSemua = import.meta.glob<{ default: ImageMetadata }>('../assets/logo/*.{webp,png}', { eager: true });
+
 function ambil(kumpulan: Record<string, { default: ImageMetadata }>, folder: string, nama: string) {
   const hasil = kumpulan[`../assets/${folder}/${nama}`];
   if (!hasil) throw new Error(`Gambar tidak ditemukan: src/assets/${folder}/${nama}`);
@@ -23,6 +25,7 @@ function ambil(kumpulan: Record<string, { default: ImageMetadata }>, folder: str
 }
 export const foto = (nama: string) => ambil(fotoSemua, 'foto', nama);
 export const sampulAsli = (nama: string) => ambil(sampulSemua, 'sampul', nama);
+export const logo = (nama: string) => ambil(logoSemua, 'logo', nama);
 export const objek = (nama: string) => ambil(objekSemua, 'objek', nama);
 
 // Astro mengurutkan isi koleksi menurut id. Situs mengikuti urutan penulisan di berkas JSON.
