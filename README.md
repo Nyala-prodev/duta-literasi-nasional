@@ -67,7 +67,9 @@ Semua nama, foto, sekolah, prestasi, kutipan, dan karya saat ini adalah contoh.
 
 ## Menerbitkan
 
-Unggah isi `dist/` ke layanan hosting statis apa pun. Dua pengaturan lewat environment variable:
+Setiap perubahan di cabang `main` diterbitkan otomatis ke GitHub Pages lewat `.github/workflows/terbitkan.yml`. Sumber Pages harus diatur ke **GitHub Actions** di Settings > Pages. Alamatnya: https://nyala-prodev.github.io/duta-literasi-nasional/
+
+Untuk hosting lain, unggah isi `dist/`. Dua pengaturan lewat environment variable:
 
 - `SITE_URL`: alamat situs, misalnya `https://contoh.id`
 - `BASE_PATH`: diisi kalau situs berada di subfolder, misalnya `/duta-literasi-nasional`
