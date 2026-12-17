@@ -39,7 +39,7 @@ Aturan setiap kolom data ada di `src/content.config.ts`. Kalau ada data yang sal
 
 ### Menambah Duta
 
-1. Simpan foto di `src/assets/foto/`. Pakai foto tegak, lebar minimal 800 piksel, wajah di bagian atas tengah.
+1. Simpan foto di `src/assets/foto/`. Pakai foto tegak, lebar minimal 800 piksel, wajah di bagian atas tengah, latar biru atau oranye selang-seling.
 2. Tambahkan satu data di `src/data/duta.json`. Contoh yang lengkap: `khairin-adhwa`. Contoh yang singkat: `habib-bulloh`.
 3. Tulis `id` dengan huruf kecil dan tanda hubung. `id` menjadi alamat profilnya.
 
@@ -70,7 +70,7 @@ Warna latar tiap bagian memakai `data-nuansa="biru"`, `"oranye"`, atau `"ungu"` 
 
 Data 18 Duta siswa sudah asli, diambil dari formulir perkenalan November 2026. Cerita mereka dirapikan tanpa mengubah maksudnya. Data contoh dari tahap desain masih ada di `duta.json` dan `buku.json` dengan tanda `"contoh": true`, dan tidak ditampilkan.
 
-- [ ] Ganti ilustrasi `sementara-*.jpg` dengan foto asli di `src/assets/foto/`, lalu ubah kolom `foto` di `duta.json`
+- [ ] Minta foto yang lebih tajam untuk Habib Bulloh, Rafael Adonai Mewo, dan Aldira Putri Fiandra
 - [ ] Isi buku asli di `buku.json` dan `bukuPilihan` di `situs.ts`. Selama kosong, halaman Karya menampilkan sampul dengan keterangan "Judul menyusul"
 - [ ] Tambahkan data Duta guru
 - [ ] Lengkapi nama lomba Habib Bulloh

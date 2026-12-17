@@ -12,8 +12,8 @@
     "sekolah": "SDIT Bina Insan Kombeng",
     "daerah": "Kutai Timur",
     "angkatan": 2026,
-    "foto": "sementara-azzam-faiz-al-arkhan.jpg",
-    "fotoLebar": "sementara-azzam-faiz-al-arkhan-lebar.jpg",
+    "foto": "azzam-faiz-al-arkhan.jpg",
+    "fotoLebar": "azzam-faiz-al-arkhan-lebar.jpg",
     "prestasiUtama": {
       "gelar": "Juara 1",
       "lomba": "Menulis Puisi SD",
@@ -52,106 +52,6 @@
     ]
   },
   {
-    "id": "andreas-sirait",
-    "nama": "Andreas Sirait",
-    "kelompok": "siswa",
-    "jenjang": "SMP",
-    "bidang": [
-      "Public Speaking",
-      "Penulisan Kreatif"
-    ],
-    "sekolah": "SMPN 1 Sangatta Selatan",
-    "daerah": "Kutai Timur",
-    "angkatan": 2026,
-    "foto": "sementara-andreas-sirait.jpg",
-    "prestasiUtama": {
-      "gelar": "Juara 3",
-      "lomba": "Duta Literasi Kutai Timur",
-      "acara": "Festival Literasi Kutai Timur #1"
-    },
-    "izinPublikasi": true,
-    "kutipan": "Biarlah kata-kata menjadi suaraku, ilmu menjadi bekalku, dan karya menjadi bukti bahwa aku pernah berjuang.",
-    "kalimatPembuka": "Biarlah kata-kata menjadi suaraku.",
-    "sorot": "kata-kata",
-    "ringkasan": "Suka sastra dan berbicara di depan umum.",
-    "cerita": [
-      "Saya tertarik pada sastra, literasi, dan seni berbicara di depan umum. Saya senang menyampaikan pikiran lewat puisi, dongeng, dan pidato. Saya juga suka tampil dan berinteraksi dengan banyak orang.",
-      "Di sela kesibukan, saya menulis puisi untuk menuangkan perasaan dan imajinasi. Bagi saya, kata-kata bisa membangun keberanian dan memberi inspirasi bagi sesama."
-    ],
-    "prestasiLain": [
-      {
-        "gelar": "Juara 2",
-        "lomba": "Duta Literasi Sekolah",
-        "keterangan": "Gerakan Sekolah Menulis Buku Nasional, 2025 sampai 2026"
-      },
-      {
-        "gelar": "Juara 1",
-        "lomba": "Cipta Baca Puisi SMP",
-        "keterangan": "Tingkat Kecamatan Sangatta Selatan"
-      },
-      {
-        "gelar": "Juara 3",
-        "lomba": "Mendongeng",
-        "keterangan": "FLS3N tingkat Kabupaten Kutai Timur, 2025"
-      },
-      {
-        "gelar": "Juara 1",
-        "lomba": "Pidato",
-        "keterangan": "Hari Sumpah Pemuda dan Bulan Bahasa, SMPN 1 Sangatta Selatan"
-      },
-      {
-        "gelar": "Juara 1",
-        "lomba": "Duta Anti Korupsi SD",
-        "keterangan": "Tingkat kecamatan, 2022"
-      }
-    ]
-  },
-  {
-    "id": "ni-komang-aura",
-    "nama": "Ni Komang Aura Pradnya Paramitha",
-    "panggilan": "Aura",
-    "kelompok": "siswa",
-    "jenjang": "SD",
-    "bidang": [
-      "Penulisan Kreatif"
-    ],
-    "sekolah": "SDN 8 Sanur",
-    "daerah": "Denpasar",
-    "angkatan": 2026,
-    "foto": "sementara-ni-komang-aura.jpg",
-    "prestasiUtama": {
-      "gelar": "Juara 1",
-      "lomba": "Menulis Puisi",
-      "acara": "Tingkat kecamatan"
-    },
-    "izinPublikasi": true,
-    "kutipan": "Duniaku mungkin sederhana, tapi imajinasiku tidak pernah kehabisan warna.",
-    "kalimatPembuka": "Duniaku mungkin sederhana, tapi imajinasiku tidak pernah kehabisan warna.",
-    "sorot": "tidak pernah kehabisan warna",
-    "ringkasan": "Suka membaca, melukis, dan menulis cerita di ponselnya.",
-    "cerita": [
-      "Aku punya dunia kecil yang cukup ramai di kepalaku. Aku selalu penuh rasa ingin tahu dan punya banyak hal untuk diceritakan. Aku bisa menghabiskan waktu memikirkan konsep tugas, lukisan, dan dekorasi.",
-      "Kalau sedang bosan, aku membuka buku sambil belajar. Rasanya ada yang kurang kalau seharian tidak membaca. Aku juga suka membuat cerita lewat ponsel. Aku ingin terus berkembang dan membuat orang lain tertarik pada literasi."
-    ],
-    "prestasiLain": [
-      {
-        "gelar": "Juara 3",
-        "lomba": "Finalis Duta Literasi",
-        "keterangan": "Jenjang SD"
-      },
-      {
-        "gelar": "Juara 1",
-        "lomba": "Menulis Surat Sahabat Pena",
-        "keterangan": "Jenjang SD"
-      },
-      {
-        "gelar": "Juara 1",
-        "lomba": "Cerdas Cermat",
-        "keterangan": "Juga pernah meraih juara 2"
-      }
-    ]
-  },
-  {
     "id": "zahra-alya-nabila",
     "nama": "Zahra Alya Nabila",
     "panggilan": "Alya",
@@ -165,7 +65,7 @@
     "sekolah": "SMP Muhammadiyah 1 Denpasar",
     "daerah": "Denpasar",
     "angkatan": 2026,
-    "foto": "sementara-zahra-alya-nabila.jpg",
+    "foto": "zahra-alya-nabila.jpg",
     "prestasiUtama": {
       "gelar": "Juara 2",
       "lomba": "Menulis Cerpen",
@@ -217,7 +117,7 @@
     "sekolah": "SMAN 1 Sukawati",
     "daerah": "Gianyar",
     "angkatan": 2026,
-    "foto": "sementara-esa-widianti.jpg",
+    "foto": "esa-widianti.jpg",
     "prestasiUtama": {
       "gelar": "Juara 1",
       "lomba": "Cipta Puisi",
@@ -266,6 +166,61 @@
     ]
   },
   {
+    "id": "andreas-sirait",
+    "nama": "Andreas Sirait",
+    "kelompok": "siswa",
+    "jenjang": "SMP",
+    "bidang": [
+      "Public Speaking",
+      "Penulisan Kreatif"
+    ],
+    "sekolah": "SMPN 1 Sangatta Selatan",
+    "daerah": "Kutai Timur",
+    "angkatan": 2026,
+    "foto": "andreas-sirait.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 3",
+      "lomba": "Duta Literasi Kutai Timur",
+      "acara": "Festival Literasi Kutai Timur #1"
+    },
+    "izinPublikasi": true,
+    "kutipan": "Biarlah kata-kata menjadi suaraku, ilmu menjadi bekalku, dan karya menjadi bukti bahwa aku pernah berjuang.",
+    "kalimatPembuka": "Biarlah kata-kata menjadi suaraku.",
+    "sorot": "kata-kata",
+    "ringkasan": "Suka sastra dan berbicara di depan umum.",
+    "cerita": [
+      "Saya tertarik pada sastra, literasi, dan seni berbicara di depan umum. Saya senang menyampaikan pikiran lewat puisi, dongeng, dan pidato. Saya juga suka tampil dan berinteraksi dengan banyak orang.",
+      "Di sela kesibukan, saya menulis puisi untuk menuangkan perasaan dan imajinasi. Bagi saya, kata-kata bisa membangun keberanian dan memberi inspirasi bagi sesama."
+    ],
+    "prestasiLain": [
+      {
+        "gelar": "Juara 2",
+        "lomba": "Duta Literasi Sekolah",
+        "keterangan": "Gerakan Sekolah Menulis Buku Nasional, 2025 sampai 2026"
+      },
+      {
+        "gelar": "Juara 1",
+        "lomba": "Cipta Baca Puisi SMP",
+        "keterangan": "Tingkat Kecamatan Sangatta Selatan"
+      },
+      {
+        "gelar": "Juara 3",
+        "lomba": "Mendongeng",
+        "keterangan": "FLS3N tingkat Kabupaten Kutai Timur, 2025"
+      },
+      {
+        "gelar": "Juara 1",
+        "lomba": "Pidato",
+        "keterangan": "Hari Sumpah Pemuda dan Bulan Bahasa, SMPN 1 Sangatta Selatan"
+      },
+      {
+        "gelar": "Juara 1",
+        "lomba": "Duta Anti Korupsi SD",
+        "keterangan": "Tingkat kecamatan, 2022"
+      }
+    ]
+  },
+  {
     "id": "felix-nevan-setiawan",
     "nama": "Felix Nevan Setiawan",
     "panggilan": "Nevan",
@@ -279,7 +234,7 @@
     "sekolah": "SMA Jembatan Budaya",
     "daerah": "Bali",
     "angkatan": 2026,
-    "foto": "sementara-felix-nevan-setiawan.jpg",
+    "foto": "felix-nevan-setiawan.jpg",
     "prestasiUtama": {
       "gelar": "Juara 2",
       "lomba": "Menulis Puisi SMA",
@@ -318,6 +273,51 @@
     ]
   },
   {
+    "id": "ni-komang-aura",
+    "nama": "Ni Komang Aura Pradnya Paramitha",
+    "panggilan": "Aura",
+    "kelompok": "siswa",
+    "jenjang": "SD",
+    "bidang": [
+      "Penulisan Kreatif"
+    ],
+    "sekolah": "SDN 8 Sanur",
+    "daerah": "Denpasar",
+    "angkatan": 2026,
+    "foto": "ni-komang-aura.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Menulis Puisi",
+      "acara": "Tingkat kecamatan"
+    },
+    "izinPublikasi": true,
+    "kutipan": "Duniaku mungkin sederhana, tapi imajinasiku tidak pernah kehabisan warna.",
+    "kalimatPembuka": "Duniaku mungkin sederhana, tapi imajinasiku tidak pernah kehabisan warna.",
+    "sorot": "tidak pernah kehabisan warna",
+    "ringkasan": "Suka membaca, melukis, dan menulis cerita di ponselnya.",
+    "cerita": [
+      "Aku punya dunia kecil yang cukup ramai di kepalaku. Aku selalu penuh rasa ingin tahu dan punya banyak hal untuk diceritakan. Aku bisa menghabiskan waktu memikirkan konsep tugas, lukisan, dan dekorasi.",
+      "Kalau sedang bosan, aku membuka buku sambil belajar. Rasanya ada yang kurang kalau seharian tidak membaca. Aku juga suka membuat cerita lewat ponsel. Aku ingin terus berkembang dan membuat orang lain tertarik pada literasi."
+    ],
+    "prestasiLain": [
+      {
+        "gelar": "Juara 3",
+        "lomba": "Finalis Duta Literasi",
+        "keterangan": "Jenjang SD"
+      },
+      {
+        "gelar": "Juara 1",
+        "lomba": "Menulis Surat Sahabat Pena",
+        "keterangan": "Jenjang SD"
+      },
+      {
+        "gelar": "Juara 1",
+        "lomba": "Cerdas Cermat",
+        "keterangan": "Juga pernah meraih juara 2"
+      }
+    ]
+  },
+  {
     "id": "dzakira-talita-zahra",
     "nama": "Dzakira Talita Zahra",
     "kelompok": "siswa",
@@ -328,7 +328,7 @@
     "sekolah": "SMPN 5 Sangatta Utara",
     "daerah": "Kutai Timur",
     "angkatan": 2026,
-    "foto": "sementara-dzakira-talita-zahra.jpg",
+    "foto": "dzakira-talita-zahra.jpg",
     "prestasiUtama": {
       "gelar": "Juara 3",
       "lomba": "Menulis Puisi",
@@ -357,7 +357,7 @@
     "sekolah": "Universitas Graha Karya Muara Bulian",
     "daerah": "Batang Hari",
     "angkatan": 2026,
-    "foto": "sementara-tiardina-sitompul.jpg",
+    "foto": "tiardina-sitompul.jpg",
     "prestasiUtama": {
       "gelar": "Juara 1",
       "lomba": "Menulis Cerpen SMA",
@@ -391,48 +391,33 @@
     ]
   },
   {
-    "id": "afifa-fitiya-adzyra",
-    "nama": "Afifa Fitiya Adzyra",
+    "id": "haibah-ainurrahmah",
+    "nama": "Haibah' Ainurrahmah",
+    "panggilan": "Rahmah",
     "kelompok": "siswa",
-    "jenjang": "SD",
+    "jenjang": "SMP",
     "bidang": [
-      "Public Speaking",
       "Penulisan Kreatif"
     ],
-    "sekolah": "SDN 009 Balikpapan Utara",
-    "daerah": "Balikpapan",
+    "sekolah": "SMPIT Daarussalaam",
+    "daerah": "Kutai Timur",
     "angkatan": 2026,
-    "foto": "sementara-afifa-fitiya-adzyra.jpg",
+    "foto": "haibah-ainurrahmah.jpg",
     "prestasiUtama": {
-      "gelar": "Juara 3",
-      "lomba": "Puisi SD",
-      "acara": "Lomba Nyalanesia"
+      "gelar": "Juara 2",
+      "lomba": "Menulis Puisi",
+      "acara": "Tingkat kabupaten"
     },
     "izinPublikasi": true,
-    "kalimatPembuka": "Aku menggambar di mana pun, saat marah maupun senang.",
-    "sorot": "di mana pun",
-    "ringkasan": "Suka bercerita, menggambar, dan bermain badminton.",
+    "kutipan": "Selagi tinta dapat terlihat, saya gunakan untuk menggambar.",
+    "kalimatPembuka": "Saya mengubah mimpi semalam menjadi cerita.",
+    "sorot": "menjadi cerita",
+    "ringkasan": "Biasa dipanggil Rahmah. Suka membaca, menulis, dan menggambar.",
     "cerita": [
-      "Saya senang bercerita, menggambar, dan bermain badminton. Kebiasaan unik saya adalah menggambar di mana pun, saat marah maupun senang.",
-      "Saya ingin terus mengembangkan bakat dan menunjukkan kepada teman-teman bahwa literasi juga bisa diwujudkan lewat gambar yang kreatif."
+      "Saya biasa dipanggil Rahmah. Saya senang membaca, menulis, dan membuat karya berwarna di selembar kertas. Kejadian tak terduga, atau mimpi semalam, sering saya ubah menjadi cerita untuk teman-teman terdekat.",
+      "Saat luang, saya menggambar dengan pensil, pulpen, krayon, atau spidol. Saya berharap bisa terus berkembang dan menginspirasi teman-teman lewat karya."
     ],
-    "prestasiLain": [
-      {
-        "gelar": "Juara Utama 1",
-        "lomba": "LOBB Garda 20",
-        "keterangan": "Jenjang SD, tingkat provinsi"
-      },
-      {
-        "gelar": "Juara Utama 1",
-        "lomba": "LOBB The Expo",
-        "keterangan": "Jenjang SD"
-      },
-      {
-        "gelar": "Harapan 1",
-        "lomba": "Mewarnai",
-        "keterangan": "Event Active"
-      }
-    ]
+    "prestasiLain": []
   },
   {
     "id": "khairin-adhwa",
@@ -446,7 +431,7 @@
     "sekolah": "SMAN 1 Batanghari",
     "daerah": "Batang Hari",
     "angkatan": 2026,
-    "foto": "sementara-khairin-adhwa.jpg",
+    "foto": "khairin-adhwa.jpg",
     "prestasiUtama": {
       "gelar": "Juara",
       "lomba": "Tari Kreasi FLS3N",
@@ -487,35 +472,6 @@
     ]
   },
   {
-    "id": "haibah-ainurrahmah",
-    "nama": "Haibah' Ainurrahmah",
-    "panggilan": "Rahmah",
-    "kelompok": "siswa",
-    "jenjang": "SMP",
-    "bidang": [
-      "Penulisan Kreatif"
-    ],
-    "sekolah": "SMPIT Daarussalaam",
-    "daerah": "Kutai Timur",
-    "angkatan": 2026,
-    "foto": "sementara-haibah-ainurrahmah.jpg",
-    "prestasiUtama": {
-      "gelar": "Juara 2",
-      "lomba": "Menulis Puisi",
-      "acara": "Tingkat kabupaten"
-    },
-    "izinPublikasi": true,
-    "kutipan": "Selagi tinta dapat terlihat, saya gunakan untuk menggambar.",
-    "kalimatPembuka": "Saya mengubah mimpi semalam menjadi cerita.",
-    "sorot": "menjadi cerita",
-    "ringkasan": "Biasa dipanggil Rahmah. Suka membaca, menulis, dan menggambar.",
-    "cerita": [
-      "Saya biasa dipanggil Rahmah. Saya senang membaca, menulis, dan membuat karya berwarna di selembar kertas. Kejadian tak terduga, atau mimpi semalam, sering saya ubah menjadi cerita untuk teman-teman terdekat.",
-      "Saat luang, saya menggambar dengan pensil, pulpen, krayon, atau spidol. Saya berharap bisa terus berkembang dan menginspirasi teman-teman lewat karya."
-    ],
-    "prestasiLain": []
-  },
-  {
     "id": "dayu-aurel",
     "nama": "Ida Ayu Vania Aurellia Putri Yana",
     "panggilan": "Dayu Aurel",
@@ -529,7 +485,7 @@
     "sekolah": "SMK Farmasi Saraswati 3 Denpasar",
     "daerah": "Denpasar",
     "angkatan": 2026,
-    "foto": "sementara-dayu-aurel.jpg",
+    "foto": "dayu-aurel.jpg",
     "prestasiUtama": {
       "gelar": "Juara 3",
       "lomba": "Menulis Cerpen",
@@ -563,30 +519,46 @@
     ]
   },
   {
-    "id": "habib-bulloh",
-    "nama": "Habib Bulloh",
+    "id": "afifa-fitiya-adzyra",
+    "nama": "Afifa Fitiya Adzyra",
     "kelompok": "siswa",
     "jenjang": "SD",
     "bidang": [
+      "Public Speaking",
       "Penulisan Kreatif"
     ],
-    "sekolah": "SDN 021 Balikpapan Utara",
+    "sekolah": "SDN 009 Balikpapan Utara",
     "daerah": "Balikpapan",
     "angkatan": 2026,
-    "foto": "sementara-habib-bulloh.jpg",
+    "foto": "afifa-fitiya-adzyra.jpg",
     "prestasiUtama": {
-      "gelar": "Juara 1",
-      "lomba": "Tingkat Kota",
-      "acara": "Nama lomba sedang dilengkapi"
+      "gelar": "Juara 3",
+      "lomba": "Puisi SD",
+      "acara": "Lomba Nyalanesia"
     },
     "izinPublikasi": true,
-    "ringkasan": "Suka menulis dan menggambar.",
-    "cerita": [],
+    "kalimatPembuka": "Aku menggambar di mana pun, saat marah maupun senang.",
+    "sorot": "di mana pun",
+    "ringkasan": "Suka bercerita, menggambar, dan bermain badminton.",
+    "cerita": [
+      "Saya senang bercerita, menggambar, dan bermain badminton. Kebiasaan unik saya adalah menggambar di mana pun, saat marah maupun senang.",
+      "Saya ingin terus mengembangkan bakat dan menunjukkan kepada teman-teman bahwa literasi juga bisa diwujudkan lewat gambar yang kreatif."
+    ],
     "prestasiLain": [
       {
-        "gelar": "Juara 1",
-        "lomba": "Tingkat Kecamatan",
-        "keterangan": "Nama lomba sedang dilengkapi"
+        "gelar": "Juara Utama 1",
+        "lomba": "LOBB Garda 20",
+        "keterangan": "Jenjang SD, tingkat provinsi"
+      },
+      {
+        "gelar": "Juara Utama 1",
+        "lomba": "LOBB The Expo",
+        "keterangan": "Jenjang SD"
+      },
+      {
+        "gelar": "Harapan 1",
+        "lomba": "Mewarnai",
+        "keterangan": "Event Active"
       }
     ]
   },
@@ -602,7 +574,7 @@
     "sekolah": "SMAN 1 Siak Kecil",
     "daerah": "Riau",
     "angkatan": 2026,
-    "foto": "sementara-kimberly-angelyna.jpg",
+    "foto": "kimberly-angelyna.jpg",
     "prestasiUtama": {
       "gelar": "Juara 1",
       "lomba": "Umum SMP",
@@ -620,32 +592,6 @@
     "prestasiLain": []
   },
   {
-    "id": "rafael-adonai-mewo",
-    "nama": "Rafael Adonai Mewo",
-    "kelompok": "siswa",
-    "jenjang": "SMA",
-    "bidang": [
-      "Public Speaking",
-      "Penulisan Kreatif"
-    ],
-    "sekolah": "SMKN 1 Balikpapan",
-    "daerah": "Balikpapan",
-    "angkatan": 2026,
-    "foto": "sementara-rafael-adonai-mewo.jpg",
-    "prestasiUtama": {
-      "gelar": "Juara 3",
-      "lomba": "Cerita Pendek",
-      "acara": "Tingkat Kota Balikpapan"
-    },
-    "izinPublikasi": true,
-    "ringkasan": "Siswa jurusan DPIB, aktif di OSIS, dan suka mendengarkan lagu.",
-    "cerita": [
-      "Saya biasa dipanggil Rafael atau El. Saya siswa SMKN 1 Balikpapan jurusan DPIB dan aktif di OSIS.",
-      "Dalam kegiatan sehari-hari, saya sering mendengarkan lagu."
-    ],
-    "prestasiLain": []
-  },
-  {
     "id": "fitriani",
     "nama": "Fitriani",
     "kelompok": "siswa",
@@ -656,7 +602,7 @@
     "sekolah": "SMAN 6 Batang Hari",
     "daerah": "Batang Hari",
     "angkatan": 2026,
-    "foto": "sementara-fitriani.jpg",
+    "foto": "fitriani.jpg",
     "prestasiUtama": {
       "gelar": "Juara 2",
       "lomba": "Menulis Cerpen",
@@ -674,6 +620,61 @@
     "prestasiLain": []
   },
   {
+    "id": "rafael-adonai-mewo",
+    "nama": "Rafael Adonai Mewo",
+    "kelompok": "siswa",
+    "jenjang": "SMA",
+    "bidang": [
+      "Public Speaking",
+      "Penulisan Kreatif"
+    ],
+    "sekolah": "SMKN 1 Balikpapan",
+    "daerah": "Balikpapan",
+    "angkatan": 2026,
+    "foto": "rafael-adonai-mewo.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 3",
+      "lomba": "Cerita Pendek",
+      "acara": "Tingkat Kota Balikpapan"
+    },
+    "izinPublikasi": true,
+    "ringkasan": "Siswa jurusan DPIB, aktif di OSIS, dan suka mendengarkan lagu.",
+    "cerita": [
+      "Saya biasa dipanggil Rafael atau El. Saya siswa SMKN 1 Balikpapan jurusan DPIB dan aktif di OSIS.",
+      "Dalam kegiatan sehari-hari, saya sering mendengarkan lagu."
+    ],
+    "prestasiLain": []
+  },
+  {
+    "id": "dwi-cahyo-saputro",
+    "nama": "Dwi Cahyo Saputro",
+    "panggilan": "Cahyo",
+    "kelompok": "siswa",
+    "jenjang": "SMA",
+    "bidang": [
+      "Konten Kreator"
+    ],
+    "sekolah": "SMKN 6 Denpasar",
+    "daerah": "Denpasar",
+    "angkatan": 2026,
+    "foto": "dwi-cahyo-saputro.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 3",
+      "lomba": "Menulis Puisi",
+      "acara": "Tingkat kota"
+    },
+    "izinPublikasi": true,
+    "kutipan": "Tiada hari tanpa menyentuh teknologi.",
+    "kalimatPembuka": "Tiada hari tanpa menyentuh teknologi.",
+    "sorot": "menyentuh teknologi",
+    "ringkasan": "Biasa dipanggil Cahyo. Menyukai teknologi dan ekonomi makro.",
+    "cerita": [
+      "Saya Cahyo. Saya ambisius di hal-hal yang saya sukai. Tiada hari tanpa mengulik dunia teknologi maupun ekonomi makro.",
+      "Saya juga suka berbincang di komunitas daring karena di sana saya belajar banyak hal. Lewat Duta Literasi Nasional, saya ingin melihat sejauh mana batas kemampuan saya."
+    ],
+    "prestasiLain": []
+  },
+  {
     "id": "aldira-putri-fiandra",
     "nama": "Aldira Putri Fiandra",
     "panggilan": "Dira",
@@ -686,7 +687,7 @@
     "sekolah": "SMKN 3 Balikpapan",
     "daerah": "Balikpapan",
     "angkatan": 2026,
-    "foto": "sementara-aldira-putri-fiandra.jpg",
+    "foto": "aldira-putri-fiandra.jpg",
     "prestasiUtama": {
       "gelar": "Juara 3",
       "lomba": "Menulis Cerpen",
@@ -704,33 +705,32 @@
     "prestasiLain": []
   },
   {
-    "id": "dwi-cahyo-saputro",
-    "nama": "Dwi Cahyo Saputro",
-    "panggilan": "Cahyo",
+    "id": "habib-bulloh",
+    "nama": "Habib Bulloh",
     "kelompok": "siswa",
-    "jenjang": "SMA",
+    "jenjang": "SD",
     "bidang": [
-      "Konten Kreator"
+      "Penulisan Kreatif"
     ],
-    "sekolah": "SMKN 6 Denpasar",
-    "daerah": "Denpasar",
+    "sekolah": "SDN 021 Balikpapan Utara",
+    "daerah": "Balikpapan",
     "angkatan": 2026,
-    "foto": "sementara-dwi-cahyo-saputro.jpg",
+    "foto": "habib-bulloh.jpg",
     "prestasiUtama": {
-      "gelar": "Juara 3",
-      "lomba": "Menulis Puisi",
-      "acara": "Tingkat kota"
+      "gelar": "Juara 1",
+      "lomba": "Tingkat Kota",
+      "acara": "Nama lomba sedang dilengkapi"
     },
     "izinPublikasi": true,
-    "kutipan": "Tiada hari tanpa menyentuh teknologi.",
-    "kalimatPembuka": "Tiada hari tanpa menyentuh teknologi.",
-    "sorot": "menyentuh teknologi",
-    "ringkasan": "Biasa dipanggil Cahyo. Menyukai teknologi dan ekonomi makro.",
-    "cerita": [
-      "Saya Cahyo. Saya ambisius di hal-hal yang saya sukai. Tiada hari tanpa mengulik dunia teknologi maupun ekonomi makro.",
-      "Saya juga suka berbincang di komunitas daring karena di sana saya belajar banyak hal. Lewat Duta Literasi Nasional, saya ingin melihat sejauh mana batas kemampuan saya."
-    ],
-    "prestasiLain": []
+    "ringkasan": "Suka menulis dan menggambar.",
+    "cerita": [],
+    "prestasiLain": [
+      {
+        "gelar": "Juara 1",
+        "lomba": "Tingkat Kecamatan",
+        "keterangan": "Nama lomba sedang dilengkapi"
+      }
+    ]
   },
   {
     "id": "alya-rahmadani",

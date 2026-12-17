@@ -11,7 +11,7 @@
   --lebar: 1200px;
   --tepi: max(5vw, 20px);
   --jarak: clamp(52px, 6vw, 80px);
-  --bayang-teks: linear-gradient(to top, rgb(8 13 45 / .95) 0%, rgb(8 13 45 / .86) 28%, rgb(8 13 45 / .6) 46%, transparent 72%);
+  --bayang-teks: linear-gradient(to top, rgb(8 13 45 / .95) 0%, rgb(8 13 45 / .84) 22%, rgb(8 13 45 / .48) 37%, transparent 55%);
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
