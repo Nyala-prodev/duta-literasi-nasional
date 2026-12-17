@@ -1,1 +1,73 @@
-# duta-literasi-nasional
+# Duta Literasi Nasional
+
+Situs etalase untuk guru dan siswa Duta Literasi Nasional, program dari Nyalanesia. Dibuat dengan [Astro](https://astro.build) dan menghasilkan halaman statis, tanpa server atau basis data.
+
+## Menjalankan di komputer
+
+Perlu Node.js 22.12 atau lebih baru.
+
+```sh
+npm install
+npm run dev      # buka http://localhost:4321
+npm run check    # periksa tipe dan galat
+npm run build    # hasilnya di folder dist/
+npm run preview  # lihat hasil build
+```
+
+## Halaman
+
+| Alamat | Berkas | Isi |
+| --- | --- | --- |
+| `/` | `src/pages/index.astro` | Beranda |
+| `/duta-literasi-siswa/` | `src/pages/duta-literasi-siswa.astro` | Detail program siswa |
+| `/duta-literasi-guru/` | `src/pages/duta-literasi-guru.astro` | Detail program guru |
+| `/karya/` | `src/pages/karya.astro` | Katalog buku |
+| `/profil/` | `src/pages/profil/index.astro` | Semua Duta, pencarian, dan saringan |
+| `/profil/<id>/` | `src/pages/profil/[id].astro` | Profil setiap Duta, dibuat otomatis dari data |
+
+## Mengubah isi
+
+| Yang diubah | Berkas |
+| --- | --- |
+| Data Duta | `src/data/duta.json` |
+| Data buku | `src/data/buku.json` |
+| Penjelasan program, tahapan, tanya jawab | `src/data/program.ts` |
+| Nama situs, menu, Duta dan buku pilihan di Beranda | `src/data/situs.ts` |
+| Warna dan gaya umum | `src/styles/global.css` |
+
+Aturan setiap kolom data ada di `src/content.config.ts`. Kalau ada data yang salah, `npm run build` berhenti dan menyebutkan kolomnya.
+
+### Menambah Duta
+
+1. Simpan foto di `src/assets/foto/`. Pakai foto tegak, lebar minimal 800 piksel, wajah di bagian atas tengah.
+2. Tambahkan satu data di `src/data/duta.json`. Contoh yang lengkap: `alya-rahmadani`. Contoh yang singkat: `raka-pratama`.
+3. Tulis `id` dengan huruf kecil dan tanda hubung. `id` menjadi alamat profilnya.
+
+Bagian profil yang datanya kosong tidak ditampilkan. Urutan di situs mengikuti urutan di berkas.
+
+### Menambah buku
+
+Tambahkan satu data di `src/data/buku.json` dan isi `penulis` dengan `id` Duta. Tombol "Baca buku" muncul kalau `berkas` diisi dengan alamat PDF atau tautan buku.
+
+## Izin dan data siswa
+
+- Duta hanya tampil kalau `izinPublikasi` bernilai `true`. Isi `true` setelah ada persetujuan tertulis. Untuk siswa, persetujuan dari orang tua atau wali.
+- Instagram dan email hanya boleh diisi untuk guru. Build gagal kalau kolom itu diisi untuk siswa. Kontak siswa diarahkan ke Nyalanesia.
+- Jangan menyimpan foto atau data yang belum mendapat izin di repositori ini, karena riwayat Git tetap menyimpannya walaupun berkasnya sudah dihapus.
+
+## Sebelum situs diterbitkan
+
+Semua nama, foto, sekolah, prestasi, kutipan, dan karya saat ini adalah contoh.
+
+- [ ] Ganti isi `duta.json`, `buku.json`, dan foto dengan data asli
+- [ ] Perbarui `dutaPilihan`, `fotoPembuka`, `fotoPenutup`, dan `bukuPilihan` di `situs.ts`
+- [ ] Minta tim program memeriksa isi `program.ts`
+- [ ] Ganti logo sementara di `src/components/Logo.astro` dan `public/favicon.svg`
+- [ ] Ubah `masihContoh` menjadi `false` di `situs.ts`. Selama bernilai `true`, situs menampilkan keterangan contoh dan meminta mesin pencari tidak mengindeksnya
+
+## Menerbitkan
+
+Unggah isi `dist/` ke layanan hosting statis apa pun. Dua pengaturan lewat environment variable:
+
+- `SITE_URL`: alamat situs, misalnya `https://contoh.id`
+- `BASE_PATH`: diisi kalau situs berada di subfolder, misalnya `/duta-literasi-nasional`

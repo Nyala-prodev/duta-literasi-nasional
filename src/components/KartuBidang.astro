@@ -1,0 +1,20 @@
+---
+interface Props {
+  bidang: { nama: string; dipelajari: string; karya: string }[];
+}
+---
+<div class="kisi">
+  {Astro.props.bidang.map((b) => (
+    <article>
+      <h3>{b.nama}</h3>
+      <p class="redup">{b.dipelajari}</p>
+      <p class="akhir"><span class="biru">Karya akhir:</span> {b.karya}</p>
+    </article>
+  ))}
+</div>
+
+<style>
+  .kisi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px; }
+  article { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 24px; background: var(--putih); box-shadow: 0 0 0 1px var(--garis); }
+  .akhir { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--garis); line-height: 1.5; }
+</style>

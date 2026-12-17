@@ -1,0 +1,43 @@
+---
+import Halaman from '../../layouts/Halaman.astro';
+import Menu from '../../components/Menu.astro';
+import KartuDuta from '../../components/KartuDuta.astro';
+import { situs } from '../../data/situs';
+import { semuaDuta, type Duta } from '../../lib/data';
+
+const duta = await semuaDuta();
+const bidang = [...new Set(duta.map((d) => d.data.bidang))];
+const kelompok = [['', 'Semua'], ['SD', 'Siswa SD'], ['SMP', 'Siswa SMP'], ['SMA', 'Siswa SMA'], ['Guru', 'Guru']];
+const teks = ({ data: d }: Duta) =>
+  [d.nama, d.sekolah, d.daerah, d.bidang, d.prestasiUtama.gelar, d.prestasiUtama.lomba].join(' ').toLocaleLowerCase('id');
+---
+<Halaman judul="Profil Duta" deskripsi="Kenali guru dan siswa Duta Literasi Nasional.">
+  <section class="cahaya"><Menu /><div class="sapa"><h1>Kenali para Duta</h1><p>Pilih fotonya untuk membaca cerita dan karyanya.</p></div></section>
+  <section class="katalog" data-katalog data-satuan="Duta">
+    <div class="alat">
+      <div class="saring" role="group" aria-label="Pilih kelompok">
+        {kelompok.map(([nilai, label], i) => <button type="button" data-kelompok-tombol={nilai} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+      </div>
+      <div class="isian">
+        <label>Cari<input type="search" placeholder="Nama, sekolah, atau daerah" /></label>
+        <label>Bidang<select><option value="">Semua bidang</option>{bidang.map((b) => <option>{b}</option>)}</select></label>
+      </div>
+    </div>
+    <p class="redup"><span data-jumlah aria-live="polite">{duta.length} Duta</span>{situs.masihContoh && ', semuanya masih data contoh'}</p>
+    <div class="kisi-duta">
+      {duta.map((d) => <KartuDuta duta={d} data-butir="" data-kelompok={d.data.jenjang ?? 'Guru'} data-pilihan={d.data.bidang} data-teks={teks(d)} />)}
+    </div>
+    <p class="kosong" data-kosong hidden>Belum ada Duta yang cocok. Coba kata atau bidang lain.</p>
+  </section>
+</Halaman>
+
+<script>
+  import { pasangSaring } from '../../lib/saring';
+  document.querySelectorAll<HTMLElement>('[data-katalog]').forEach(pasangSaring);
+</script>
+
+<style>
+  .sapa { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: clamp(48px, 6vw, 76px) 20px 36px; text-align: center; }
+  .sapa p { max-width: 440px; font-size: 19px; line-height: 1.5; color: var(--redup); text-wrap: balance; }
+  .katalog { display: flex; flex-direction: column; gap: 24px; max-width: 1280px; margin-inline: auto; padding: 0 var(--tepi) clamp(64px, 8vw, 112px); }
+</style>

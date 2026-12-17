@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Halaman from '../layouts/Halaman.astro';
+import PembukaProgram from '../components/PembukaProgram.astro';
+import KepalaBagian from '../components/KepalaBagian.astro';
+import KartuBidang from '../components/KartuBidang.astro';
+import Rincian from '../components/Rincian.astro';
+import Daftar from '../components/Daftar.astro';
+import DaftarDuta from '../components/DaftarDuta.astro';
+import { siswa, syaratLulus } from '../data/program';
+import { foto, semuaDuta } from '../lib/data';
+
+const duta = await semuaDuta();
+const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
+  const d = duta.find((x) => x.data.jenjang === j);
+  return d ? [{ jenjang: j, d }] : [];
+});
+---
+<Halaman judul="Duta Literasi Siswa" deskripsi="Program delapan minggu untuk siswa SD, SMP, dan SMA yang berprestasi di bidang literasi.">
+  <PembukaProgram judul="Duta Literasi Siswa" isi="Program delapan minggu untuk siswa yang pernah juara lewat tulisannya. Di sini mereka mencoba hal baru, membuat satu karya, dan belajar memperkenalkannya.">
+    <Fragment slot="aksi">
+      <a class="tombol" href="#duta">Lihat Duta Siswa</a>
+      <a class="tombol tombol-terang" href="#orang-tua">Informasi untuk orang tua</a>
+    </Fragment>
+    <div class="wakil">
+      {wakil.map(({ jenjang, d }) => <span><Image src={foto(d.data.foto)} alt="" width={480} loading="eager" /><span class="lencana">{jenjang}</span></span>)}
+    </div>
+  </PembukaProgram>
+
+  <section class="bagian"><div class="wadah samping">
+    <div><h2>Siapa yang bisa ikut</h2><p class="teks">Siswa berprestasi di bidang literasi yang mendapat undangan atau memenuhi kriteria program. Tugasnya disesuaikan dengan jenjang.</p></div>
+    <Rincian isi={siswa.jenjang} />
+  </div></section>
+
+  <section class="bagian"><div class="wadah samping">
+    <div><h2>Tiga kelas dasar</h2><p class="teks">Semua peserta mengikuti ketiganya sebelum memilih bidang.</p></div>
+    <Rincian isi={siswa.kelas} />
+  </div></section>
+
+  <section class="bagian"><div class="wadah tumpuk">
+    <KepalaBagian judul="Lalu memilih satu bidang" keterangan="Satu bidang, satu karya. Dengan begitu peserta punya waktu untuk menyelesaikannya." />
+    <KartuBidang bidang={siswa.bidang} />
+  </div></section>
+
+  <section class="bagian"><div class="wadah tumpuk">
+    <KepalaBagian judul="Kegiatan setiap minggu" />
+    <ol class="minggu">
+      {siswa.mingguan.map((m, i) => <li><span class="redup">Minggu {i + 1}</span><strong>{m.kegiatan}</strong><span class="redup">Hasil: {m.hasil[0].toLowerCase() + m.hasil.slice(1)}</span></li>)}
+    </ol>
+  </div></section>
+
+  <section class="bagian" id="orang-tua"><div class="wadah panel panel-gelap tumpuk">
+    <div class="ortu"><h2>Untuk orang tua dan wali</h2><p class="teks">Peserta masih usia sekolah, jadi setiap kegiatan dan publikasi dijelaskan dulu kepada orang tua atau wali.</p></div>
+    <div class="dua">
+      <div><h3>Yang kami jaga</h3><Daftar isi={siswa.dijaga} /></div>
+      <div><h3>Yang bisa dibantu di rumah</h3><Daftar isi={siswa.dibantu} /></div>
+    </div>
+  </div></section>
+
+  <section class="bagian"><div class="wadah dua">
+    <div><h2>Cara karya dinilai</h2><p class="teks">Mentor menilai perkembangan setiap anak. Karya siswa SD tidak dibandingkan dengan karya siswa SMP atau SMA.</p><Daftar isi={siswa.penilaian} /></div>
+    <div><h2>Syarat lulus</h2><Daftar isi={syaratLulus} /><p class="teks">Setelah lulus, siswa yang berminat bisa mendampingi peserta berikutnya bersama orang dewasa. Setiap tawaran dibicarakan dulu dengan siswa dan orang tuanya.</p></div>
+  </div></section>
+
+  <DaftarDuta judul="Duta Literasi Siswa" kelompok="siswa" />
+</Halaman>
+
+<style>
+  .wakil { display: flex; align-items: flex-end; gap: 12px; }
+  .wakil > span { position: relative; flex: 1; aspect-ratio: 4 / 5.6; overflow: hidden; border-radius: 24px; }
+  .wakil > span:nth-child(2) { flex: 1.15; aspect-ratio: 4 / 6; }
+  .wakil > span:nth-child(3) { flex: 1.3; aspect-ratio: 4 / 6.4; }
+  .wakil img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .wakil .lencana { position: absolute; left: 14px; bottom: 14px; }
+  .minggu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 34px 20px; }
+  .minggu li { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 6px solid #b9c8ff; font-size: 16px; line-height: 1.5; }
+  .minggu li:nth-child(n + 3) { border-color: #8ea5ff; }
+  .minggu li:nth-child(n + 5) { border-color: #5f7df5; }
+  .minggu li:nth-child(7) { border-color: #4a35c4; }
+  .minggu li:nth-child(8) { border-color: var(--oranye); }
+  .minggu strong { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; font-weight: 500; }
+  .ortu { display: flex; flex-direction: column; gap: 16px; max-width: 700px; }
+</style>

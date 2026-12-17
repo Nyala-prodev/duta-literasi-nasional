@@ -1,0 +1,36 @@
+---
+import '../styles/global.css';
+import '@fontsource/caveat/500.css';
+import { situs } from '../data/situs';
+import { tautan } from '../lib/data';
+
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+}
+const { judul, deskripsi = situs.deskripsi } = Astro.props;
+const judulLengkap = judul ? `${judul} | ${situs.nama}` : situs.nama;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={deskripsi} />
+    <meta property="og:title" content={judulLengkap} />
+    <meta property="og:description" content={deskripsi} />
+    <meta name="theme-color" content="#0d1a52" />
+    {situs.masihContoh && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href={tautan('/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="lewati" href="#isi">Lewati ke isi</a>
+    <slot />
+  </body>
+</html>
+
+<style>
+  .lewati { position: absolute; z-index: 10; top: 8px; left: 8px; padding: 12px 18px; border-radius: 12px; background: var(--oranye); color: var(--tinta); transform: translateY(-200%); }
+  .lewati:focus { transform: none; }
+</style>

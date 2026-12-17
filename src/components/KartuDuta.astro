@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { foto, tautan, type Duta } from '../lib/data';
+
+interface Props {
+  duta: Duta;
+  [atribut: `data-${string}`]: string;
+}
+const { duta, ...atribut } = Astro.props;
+const d = duta.data;
+---
+<a class="berfoto kartu" href={tautan(`/profil/${duta.id}/`)} {...atribut}>
+  <Image src={foto(d.foto)} alt={`Foto ${d.nama}`} widths={[240, 360, 560]} sizes="(max-width: 640px) 45vw, 290px" />
+  <span class="isi">
+    <span class="nama">{d.nama}</span>
+    <span class="gelar">{d.prestasiUtama.gelar} {d.prestasiUtama.lomba}</span>
+    <span class="asal">{d.sekolah}, {d.daerah}</span>
+  </span>
+</a>
+
+<style>
+  .kartu { aspect-ratio: 4 / 5; border-radius: 24px; }
+  .isi { gap: 3px; padding: 18px; }
+  .nama { font-size: 21px; line-height: 1.2; letter-spacing: -.03em; font-weight: 500; }
+  .gelar { font-size: 15px; line-height: 1.35; color: #ffd48a; }
+  .asal { font-size: 15px; line-height: 1.4; color: #d9e0ff; }
+  @media (max-width: 640px) {
+    .kartu::after { background: linear-gradient(to top, rgb(8 13 45 / .95) 0%, rgb(8 13 45 / .88) 38%, transparent 66%); }
+  }
+</style>

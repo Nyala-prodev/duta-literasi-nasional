@@ -1,0 +1,206 @@
+[
+  {
+    "id": "di-teras-rumah-nenek",
+    "judul": "Di Teras Rumah Nenek",
+    "penulis": "alya-rahmadani",
+    "jenis": "Kumpulan puisi",
+    "kategori": "Puisi",
+    "ringkasan": "Puisi-puisi pendek tentang rumah nenek, dari dapur, hujan, sampai kursi rotan di teras.",
+    "pertanyaan": "Tempat apa yang paling kamu ingat dari masa kecil?",
+    "sampul": {
+      "objek": "rumah.webp",
+      "latar": "oranye-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    },
+    "contoh": true,
+    "cuplikan": [
+      "Kursi rotan itu masih menghadap jalan,",
+      "menunggu suara sandal yang lama pulang.",
+      "Di lantai, hujan menulis pelan-pelan",
+      "dan aku membacanya sampai petang."
+    ]
+  },
+  {
+    "id": "perahu-di-selokan-depan-rumah",
+    "judul": "Perahu di Selokan Depan Rumah",
+    "penulis": "raka-pratama",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "ringkasan": "Dua sahabat berlomba perahu kertas setiap hujan turun, sampai salah satunya harus pindah kota.",
+    "pertanyaan": "Apa yang membuat persahabatan tetap terjaga walaupun berjauhan?",
+    "sampul": {
+      "objek": "perahu.webp",
+      "latar": "biru",
+      "teks": "terang",
+      "letakJudul": "atas"
+    },
+    "contoh": true
+  },
+  {
+    "id": "murid-memilih-bukunya-sendiri",
+    "judul": "Murid Memilih Bukunya Sendiri",
+    "penulis": "yosef-nahak",
+    "jenis": "Praktik baik",
+    "kategori": "Praktik baik",
+    "ringkasan": "Catatan seorang guru yang memindahkan buku dari rak ke meja dan membiarkan murid memilih.",
+    "pertanyaan": "Bagaimana cara ini diterapkan di sekolah Anda?",
+    "sampul": {
+      "objek": "buku.webp",
+      "latar": "biru-terang",
+      "teks": "gelap",
+      "letakJudul": "bawah"
+    },
+    "contoh": true,
+    "langkah": [
+      "Letakkan 20 buku di meja, sampulnya menghadap ke atas.",
+      "Beri murid lima menit untuk memilih.",
+      "Baca 15 menit tanpa tugas merangkum.",
+      "Tutup dengan satu pertanyaan ringan."
+    ]
+  },
+  {
+    "id": "payung-yang-tertinggal",
+    "judul": "Payung yang Tertinggal",
+    "penulis": "melati-kusuma",
+    "jenis": "Kumpulan puisi",
+    "kategori": "Puisi",
+    "ringkasan": "Puisi tentang barang-barang yang tertinggal di sekolah dan orang yang mencarinya.",
+    "pertanyaan": "Benda apa yang pernah kamu tinggalkan tetapi selalu kamu ingat?",
+    "sampul": {
+      "objek": "payung.webp",
+      "latar": "navy",
+      "teks": "terang",
+      "letakJudul": "atas"
+    },
+    "contoh": true
+  },
+  {
+    "id": "jatuh-tiga-kali",
+    "judul": "Jatuh Tiga Kali",
+    "penulis": "sinta-lestari",
+    "jenis": "Cerita pengalaman",
+    "kategori": "Cerita",
+    "ringkasan": "Cerita Sinta belajar naik sepeda di lapangan belakang rumah, lengkap dengan tiga kali jatuhnya.",
+    "pertanyaan": "Apa yang membuat tokohnya mau mencoba lagi?",
+    "sampul": {
+      "objek": "sepeda.webp",
+      "latar": "ungu-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    },
+    "contoh": true
+  },
+  {
+    "id": "lima-menit-sebelum-bel",
+    "judul": "Lima Menit Sebelum Bel",
+    "penulis": "nur-aisyah",
+    "jenis": "Kumpulan artikel",
+    "kategori": "Esai dan artikel",
+    "ringkasan": "Artikel pendek tentang kegiatan membaca yang bisa dilakukan di sisa waktu pelajaran.",
+    "pertanyaan": "Apa yang biasa Anda lakukan di lima menit terakhir?",
+    "sampul": {
+      "objek": "jam.webp",
+      "latar": "oranye",
+      "teks": "gelap",
+      "letakJudul": "bawah"
+    },
+    "contoh": true
+  },
+  {
+    "id": "lampu-terakhir-di-gang-kami",
+    "judul": "Lampu Terakhir di Gang Kami",
+    "penulis": "bagas-wicaksono",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "ringkasan": "Seorang anak mencari tahu siapa yang selalu menyalakan lampu di ujung gang setiap malam.",
+    "pertanyaan": "Siapa orang di sekitarmu yang membantu tanpa banyak diketahui?",
+    "sampul": {
+      "objek": "lampu.webp",
+      "latar": "ungu-gelap",
+      "teks": "terang",
+      "letakJudul": "bawah"
+    },
+    "contoh": true
+  },
+  {
+    "id": "layang-layang-dari-koran-bekas",
+    "judul": "Layang-Layang dari Koran Bekas",
+    "penulis": "dominggus-wanma",
+    "jenis": "Kumpulan puisi",
+    "kategori": "Puisi",
+    "ringkasan": "Puisi tentang bermain di tepi pantai dengan barang yang ada di rumah.",
+    "pertanyaan": "Mainan apa yang pernah kamu buat sendiri?",
+    "sampul": {
+      "objek": "layang.webp",
+      "latar": "biru-muda",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    },
+    "contoh": true
+  },
+  {
+    "id": "mengapa-kami-masih-menulis-surat",
+    "judul": "Mengapa Kami Masih Menulis Surat",
+    "penulis": "kadek-ayu-prameswari",
+    "jenis": "Esai",
+    "kategori": "Esai dan artikel",
+    "ringkasan": "Esai tentang kebiasaan satu kelas yang saling berkirim surat tulisan tangan.",
+    "pertanyaan": "Apa bedanya menulis surat dengan mengirim pesan singkat?",
+    "sampul": {
+      "objek": "pena.webp",
+      "latar": "oranye-terang",
+      "teks": "gelap",
+      "letakJudul": "bawah"
+    },
+    "contoh": true
+  },
+  {
+    "id": "suara-dari-bangku-belakang",
+    "judul": "Suara dari Bangku Belakang",
+    "penulis": "hasan-fauzi",
+    "jenis": "Praktik baik",
+    "kategori": "Praktik baik",
+    "ringkasan": "Cara seorang guru mengajak murid yang jarang bicara untuk ikut berpendapat.",
+    "pertanyaan": "Siapa murid yang jarang terdengar di kelas Anda?",
+    "sampul": {
+      "objek": "mik.webp",
+      "latar": "biru-gelap",
+      "teks": "terang",
+      "letakJudul": "bawah"
+    },
+    "contoh": true
+  },
+  {
+    "id": "secangkir-kopi-di-ruang-guru",
+    "judul": "Secangkir Kopi di Ruang Guru",
+    "penulis": "ratna-dewi",
+    "jenis": "Kumpulan artikel",
+    "kategori": "Esai dan artikel",
+    "ringkasan": "Artikel ringan tentang obrolan antarguru yang berubah menjadi ide mengajar.",
+    "pertanyaan": "Ide mengajar apa yang Anda dapat dari rekan guru?",
+    "sampul": {
+      "objek": "cangkir.webp",
+      "latar": "ungu-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    },
+    "contoh": true
+  },
+  {
+    "id": "bola-di-atap-sekolah",
+    "judul": "Bola di Atap Sekolah",
+    "penulis": "fajar-hidayat",
+    "jenis": "Cerita pengalaman",
+    "kategori": "Cerita",
+    "ringkasan": "Bola Fajar tersangkut di atap, dan satu kelas ikut memikirkan cara menurunkannya.",
+    "pertanyaan": "Masalah apa yang pernah kalian selesaikan bersama?",
+    "sampul": {
+      "objek": "bola.webp",
+      "latar": "biru",
+      "teks": "terang",
+      "letakJudul": "bawah"
+    },
+    "contoh": true
+  }
+]

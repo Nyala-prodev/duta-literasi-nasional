@@ -1,0 +1,20 @@
+---
+import KepalaBagian from './KepalaBagian.astro';
+import KartuDuta from './KartuDuta.astro';
+import { situs } from '../data/situs';
+import { semuaDuta, tautan } from '../lib/data';
+
+interface Props {
+  judul: string;
+  kelompok: 'siswa' | 'guru';
+}
+const { judul, kelompok } = Astro.props;
+const duta = (await semuaDuta()).filter((d) => d.data.kelompok === kelompok).slice(0, 4);
+---
+<section class="bagian" id="duta">
+  <div class="wadah tumpuk">
+    <KepalaBagian judul={judul} keterangan={situs.masihContoh ? 'Nama, foto, dan prestasinya masih contoh.' : undefined} />
+    <div class="kisi-duta">{duta.map((d) => <KartuDuta duta={d} />)}</div>
+    <div><a class="tombol" href={tautan('/profil/')}>Lihat semua Duta</a></div>
+  </div>
+</section>

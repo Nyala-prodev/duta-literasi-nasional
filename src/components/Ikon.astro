@@ -1,0 +1,19 @@
+---
+const gambar = {
+  kembali: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  orang: '<circle cx="12" cy="8" r="4"/><path d="M4.500 20c1.200-4 4-5.500 7.500-5.500s6.300 1.500 7.500 5.500"/>',
+  piala: '<path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4c0 3 1.500 4.500 3.500 4.800M17 6h3c0 3-1.500 4.500-3.500 4.800M12 14v4M8.500 20h7"/>',
+  jalan: '<path d="M5 19c6 0 1-7 7-7s2-7 7-7"/><circle cx="5" cy="19" r="1.500"/><circle cx="19" cy="5" r="1.500"/>',
+  buku: '<path d="M12 7c-2-2-5-2.500-8-2.500V18c3 0 6 .5 8 2.500 2-2 5-2.500 8-2.500V4.500c-3 0-6 .5-8 2.500zM12 7v13.500"/>',
+  sekolah: '<path d="M3 10l9-5 9 5-9 5-9-5z"/><path d="M7 12.500V17c3 2 7 2 10 0v-4.500"/>',
+  tempat: '<path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>',
+  tanggal: '<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+  bagikan: '<path d="M12 15V4M8 7.500L12 4l4 3.500M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.600"/><path d="M16.800 7.200v.01"/>',
+  email: '<rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 7.500l7.500 6 7.500-6"/>',
+};
+interface Props {
+  nama: keyof typeof gambar;
+}
+---
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none" set:html={gambar[Astro.props.nama]} />

@@ -1,0 +1,302 @@
+[
+  {
+    "id": "alya-rahmadani",
+    "nama": "Alya Rahmadani",
+    "kelompok": "siswa",
+    "jenjang": "SMA",
+    "bidang": "Penulisan",
+    "sekolah": "SMA Cakrawala",
+    "daerah": "Padang",
+    "angkatan": 2026,
+    "foto": "alya.jpg",
+    "fotoLebar": "alya-lebar.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Cipta Puisi SMA",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true,
+    "kutipan": "Puisi pertama saya tentang teras rumah nenek. Saya tidak menyangka tempat itu membawa saya sampai juara.",
+    "kalimatPembuka": "Saya menulis supaya hal kecil di rumah tidak terlupa.",
+    "sorot": "hal kecil di rumah",
+    "catatan": "puisi pertama, di buku belanja Ibu",
+    "ringkasan": "Suka menulis puisi tentang rumah dan keluarganya.",
+    "cerita": [
+      "Saya mulai menulis puisi di buku catatan belanja Ibu. Isinya pendek-pendek, tentang dapur, hujan, dan teras rumah nenek.",
+      "Waktu guru saya meminta satu puisi untuk lomba, saya memilih yang paling sederhana. Puisi itu yang akhirnya menang. Sekarang saya belajar membacakan puisi di depan orang banyak."
+    ],
+    "prestasiLain": [
+      {
+        "gelar": "Juara 3",
+        "lomba": "Baca Puisi",
+        "keterangan": "Tingkat kota, 2025"
+      }
+    ],
+    "perjalanan": [
+      {
+        "tahun": 2023,
+        "judul": "Puisi pertama",
+        "keterangan": "Ditulis di buku catatan dan dibacakan di kelas."
+      },
+      {
+        "tahun": 2025,
+        "judul": "Lomba pertama",
+        "keterangan": "Juara 3 baca puisi tingkat kota."
+      },
+      {
+        "tahun": 2026,
+        "judul": "Juara nasional",
+        "keterangan": "Juara 1 cipta puisi jenjang SMA."
+      },
+      {
+        "tahun": 2026,
+        "judul": "Duta Literasi Nasional",
+        "keterangan": "Mengikuti pelatihan dan menyiapkan kumpulan puisi."
+      }
+    ],
+    "pelatihan": [
+      "Public Speaking",
+      "Konten Kreator",
+      "Penulisan Kreatif"
+    ]
+  },
+  {
+    "id": "yosef-nahak",
+    "nama": "Yosef Nahak",
+    "kelompok": "guru",
+    "bidang": "Fasilitasi",
+    "sekolah": "SMP Tunas Timor",
+    "daerah": "Kupang",
+    "angkatan": 2026,
+    "foto": "yosef.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Praktik Baik Literasi",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true,
+    "kutipan": "Murid saya mulai suka membaca sejak mereka boleh memilih bukunya sendiri.",
+    "kalimatPembuka": "Murid saya mulai suka membaca sejak boleh memilih bukunya sendiri.",
+    "sorot": "memilih bukunya sendiri",
+    "catatan": "dimulai dari satu meja di kelas",
+    "ringkasan": "Guru Bahasa Indonesia yang mengurus pojok baca di sekolahnya.",
+    "mengajarSejak": 2019,
+    "cerita": [
+      "Di sekolah kami, pojok baca dulu hanya ramai saat ada tamu. Saya mencoba satu hal sederhana: bukunya dipindah ke meja, lalu murid memilih sendiri.",
+      "Kebiasaan itu saya tulis sebagai praktik baik. Sekarang saya membagikannya ke guru lain supaya bisa dicoba tanpa biaya tambahan."
+    ],
+    "prestasiLain": [
+      {
+        "gelar": "Juara 2",
+        "lomba": "Artikel Guru",
+        "keterangan": "Tingkat kabupaten, 2024"
+      }
+    ],
+    "perjalanan": [
+      {
+        "tahun": 2019,
+        "judul": "Mengajar Bahasa Indonesia",
+        "keterangan": "Memulai pojok baca di kelas."
+      },
+      {
+        "tahun": 2024,
+        "judul": "Tulisan pertama terbit",
+        "keterangan": "Juara 2 artikel guru tingkat kabupaten."
+      },
+      {
+        "tahun": 2026,
+        "judul": "Juara nasional",
+        "keterangan": "Juara 1 praktik baik literasi."
+      },
+      {
+        "tahun": 2026,
+        "judul": "Duta Literasi Nasional",
+        "keterangan": "Menyusun panduan membaca 15 menit untuk guru."
+      }
+    ],
+    "pelatihan": [
+      "Personal Branding Guru",
+      "Storytelling dan Komunikasi"
+    ]
+  },
+  {
+    "id": "sinta-lestari",
+    "nama": "Sinta Lestari",
+    "kelompok": "siswa",
+    "jenjang": "SD",
+    "bidang": "Penulisan",
+    "sekolah": "SD Taman Aksara",
+    "daerah": "Yogyakarta",
+    "angkatan": 2026,
+    "foto": "sinta.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Cerita Pengalaman SD",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true,
+    "kutipan": "Aku menulis cerita waktu belajar naik sepeda. Jatuhnya tiga kali."
+  },
+  {
+    "id": "raka-pratama",
+    "nama": "Raka Pratama",
+    "kelompok": "siswa",
+    "jenjang": "SMP",
+    "bidang": "Pembawa Acara",
+    "sekolah": "SMP Bina Pelita",
+    "daerah": "Semarang",
+    "angkatan": 2026,
+    "foto": "raka.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 2",
+      "lomba": "Cerpen SMP",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "nur-aisyah",
+    "nama": "Nur Aisyah",
+    "kelompok": "guru",
+    "bidang": "Penulisan",
+    "sekolah": "SD Bahari Ilmu",
+    "daerah": "Makassar",
+    "angkatan": 2026,
+    "foto": "nur.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 2",
+      "lomba": "Artikel Guru",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "dominggus-wanma",
+    "nama": "Dominggus Wanma",
+    "kelompok": "siswa",
+    "jenjang": "SD",
+    "bidang": "Konten",
+    "sekolah": "SD Harapan Pesisir",
+    "daerah": "Sorong",
+    "angkatan": 2026,
+    "foto": "domi.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 2",
+      "lomba": "Cipta Puisi SD",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "melati-kusuma",
+    "nama": "Melati Kusuma",
+    "kelompok": "siswa",
+    "jenjang": "SMP",
+    "bidang": "Penulisan",
+    "sekolah": "SMP Wiyata Kencana",
+    "daerah": "Malang",
+    "angkatan": 2026,
+    "foto": "melati.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Cipta Puisi SMP",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "hasan-fauzi",
+    "nama": "Hasan Fauzi",
+    "kelompok": "guru",
+    "bidang": "Pembicara",
+    "sekolah": "SMA Sungai Intan",
+    "daerah": "Banjarmasin",
+    "angkatan": 2026,
+    "foto": "hasan.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 3",
+      "lomba": "Praktik Baik Literasi",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "kadek-ayu-prameswari",
+    "nama": "Kadek Ayu Prameswari",
+    "kelompok": "siswa",
+    "jenjang": "SMA",
+    "bidang": "Konten",
+    "sekolah": "SMA Widya Segara",
+    "daerah": "Denpasar",
+    "angkatan": 2026,
+    "foto": "kadek.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 2",
+      "lomba": "Esai SMA",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "fajar-hidayat",
+    "nama": "Fajar Hidayat",
+    "kelompok": "siswa",
+    "jenjang": "SD",
+    "bidang": "Pembawa Acara",
+    "sekolah": "SD Cahaya Deli",
+    "daerah": "Medan",
+    "angkatan": 2026,
+    "foto": "fajar.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 3",
+      "lomba": "Cerita Pengalaman SD",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "ratna-dewi",
+    "nama": "Ratna Dewi",
+    "kelompok": "guru",
+    "bidang": "Konten",
+    "sekolah": "SMP Taruna Parahyangan",
+    "daerah": "Bandung",
+    "angkatan": 2026,
+    "foto": "ratna.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Artikel Guru",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  },
+  {
+    "id": "bagas-wicaksono",
+    "nama": "Bagas Wicaksono",
+    "kelompok": "siswa",
+    "jenjang": "SMA",
+    "bidang": "Penulisan",
+    "sekolah": "SMA Adi Wacana",
+    "daerah": "Surakarta",
+    "angkatan": 2026,
+    "foto": "bagas.jpg",
+    "prestasiUtama": {
+      "gelar": "Juara 1",
+      "lomba": "Cerpen SMA",
+      "acara": "Festival Literasi Nasional 2026"
+    },
+    "izinPublikasi": true,
+    "contoh": true
+  }
+]

@@ -1,0 +1,79 @@
+---
+import Halaman from '../layouts/Halaman.astro';
+import PembukaProgram from '../components/PembukaProgram.astro';
+import KepalaBagian from '../components/KepalaBagian.astro';
+import KartuBidang from '../components/KartuBidang.astro';
+import Daftar from '../components/Daftar.astro';
+import DaftarDuta from '../components/DaftarDuta.astro';
+import Objek from '../components/Objek.astro';
+import { guru, syaratLulus } from '../data/program';
+
+const warna = ['#16245f', '#2440c8', '#5f7df5', '#4a35c4', '#f7a20d'];
+---
+<Halaman judul="Duta Literasi Guru" deskripsi="Program delapan minggu untuk guru yang ingin membagikan praktik baiknya.">
+  <PembukaProgram judul="Duta Literasi Guru" isi="Program delapan minggu untuk guru yang punya praktik baik dan ingin membagikannya. Hasilnya satu karya yang bisa dipakai guru di sekolah lain.">
+    <Fragment slot="aksi">
+      <a class="tombol" href="#duta">Lihat Duta Guru</a>
+      <a class="tombol tombol-terang" href="#bidang">Pilihan bidang</a>
+    </Fragment>
+    <Objek nama="mik.webp" latar="ungu-terang" class="mik" />
+  </PembukaProgram>
+
+  <section class="bagian"><div class="wadah samping">
+    <div><h2>Siapa yang bisa ikut</h2><p class="teks">Guru yang pernah meraih prestasi di program literasi Nyalanesia atau kegiatan lain yang diakui program.</p></div>
+    <div class="syarat"><Daftar isi={guru.syarat} /></div>
+  </div></section>
+
+  <section class="bagian"><div class="wadah tumpuk">
+    <KepalaBagian judul="Dua kelas dasar" keterangan="Semua peserta mengikuti keduanya sebelum memilih bidang." />
+    <div class="kelas">{guru.kelas.map((k) => <article><h3>{k.nama}</h3><div><p>{k.isi}</p><p>{k.hasil}</p></div></article>)}</div>
+  </div></section>
+
+  <section class="bagian" id="bidang"><div class="wadah tumpuk">
+    <KepalaBagian judul="Pilihan bidang" keterangan="Setiap guru memilih satu bidang dan hanya mengikuti kelas teknik untuk bidang itu." />
+    <KartuBidang bidang={guru.bidang} />
+  </div></section>
+
+  <section class="bagian"><div class="wadah samping">
+    <div><h2>Kegiatan setiap minggu</h2><p class="teks">Kelas berlangsung lewat Zoom. Di antara kelas, peserta mengerjakan latihan dan karyanya sendiri.</p></div>
+    <ol class="minggu">{guru.mingguan.map((m, i) => <li><span class="biru">Minggu {i + 1}</span><span>{m.kegiatan}</span><span class="redup">{m.hasil}</span></li>)}</ol>
+  </div></section>
+
+  <section class="bagian"><div class="wadah samping">
+    <div><h2>Cara karya dinilai</h2><p class="teks">Nilai dipakai untuk melihat apa yang perlu dikembangkan. Peserta tidak diadu satu sama lain.</p></div>
+    <div>
+      <div class="batang" aria-hidden="true">{guru.nilai.map((n, i) => <span style={`flex-grow:${n.persen};background:${warna[i]}`} />)}</div>
+      <dl class="nilai">{guru.nilai.map((n, i) => <div><dt><span aria-hidden="true" style={`background:${warna[i]}`} />{n.aspek}, {n.persen}%</dt><dd>{n.isi}</dd></div>)}</dl>
+    </div>
+  </div></section>
+
+  <section class="bagian"><div class="wadah dua">
+    <div><h2>Syarat lulus</h2><Daftar isi={syaratLulus} /></div>
+    <div><h2>Setelah lulus</h2><p class="teks">Guru yang siap bisa diajak menulis, menjadi pembicara atau fasilitator, dan mendampingi peserta berikutnya.</p><Daftar isi={guru.setelahLulus} /></div>
+  </div></section>
+
+  <DaftarDuta judul="Duta Literasi Guru" kelompok="guru" />
+</Halaman>
+
+<style>
+  :global(.ubin.mik) { height: auto; aspect-ratio: 1 / .86; border-radius: 32px; }
+  .syarat { padding: clamp(24px, 3.4vw, 40px); border-radius: 28px; background: var(--putih); box-shadow: 0 0 0 1px var(--garis); }
+  .kelas { display: flex; flex-wrap: wrap; gap: 20px; }
+  .kelas article { flex: 1 1 400px; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; min-height: 360px; padding: clamp(26px, 3.4vw, 42px); border-radius: 28px; background: #cfdaff; }
+  .kelas article:first-child { background: var(--navy); color: var(--putih); }
+  .kelas h3 { font-size: clamp(26px, 2.8vw, 34px); }
+  .kelas p { font-size: 18px; }
+  .kelas p + p { margin-top: 14px; padding-top: 14px; border-top: 1px solid currentColor; font-size: 17px; line-height: 1.5; }
+  .minggu li { display: flex; flex-wrap: wrap; gap: 2px 28px; padding: 18px 0; border-top: 1px solid var(--garis-tegas); }
+  .minggu span:nth-child(1) { flex: 0 0 100px; }
+  .minggu span:nth-child(2) { flex: 1.5 1 260px; font-size: 18px; line-height: 1.45; }
+  .minggu span:nth-child(3) { flex: 1 1 190px; font-size: 16px; }
+  .batang { display: flex; gap: 4px; height: 34px; }
+  .batang span { flex-basis: 0; }
+  .batang span:first-child { border-radius: 12px 0 0 12px; }
+  .batang span:last-child { border-radius: 0 12px 12px 0; }
+  .nilai > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; padding: 17px 0; border-bottom: 1px solid var(--garis-tegas); }
+  .nilai dt { flex: 1 1 250px; display: flex; align-items: center; gap: 12px; font-size: 19px; letter-spacing: -.02em; font-weight: 500; }
+  .nilai dt span { flex: none; width: 14px; height: 14px; border-radius: 4px; }
+  .nilai dd { flex: 1.3 1 260px; font-size: 16px; line-height: 1.5; color: var(--redup); }
+</style>

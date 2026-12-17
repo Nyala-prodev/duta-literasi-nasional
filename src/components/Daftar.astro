@@ -1,0 +1,12 @@
+---
+interface Props {
+  isi: string[];
+}
+---
+<ul>{Astro.props.isi.map((x) => <li>{x}</li>)}</ul>
+
+<style>
+  ul { display: flex; flex-direction: column; gap: 12px; }
+  li { position: relative; padding-left: 21px; line-height: 1.55; }
+  li::before { content: ''; position: absolute; left: 0; top: 9px; width: 9px; height: 9px; border-radius: 3px; background: var(--oranye); }
+</style>

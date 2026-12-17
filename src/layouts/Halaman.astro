@@ -1,0 +1,13 @@
+---
+import Dasar from './Dasar.astro';
+import KakiHalaman from '../components/KakiHalaman.astro';
+
+interface Props {
+  judul?: string;
+  deskripsi?: string;
+}
+---
+<Dasar {...Astro.props}>
+  <main id="isi"><slot /></main>
+  <KakiHalaman />
+</Dasar>

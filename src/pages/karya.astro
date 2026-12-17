@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import Halaman from '../layouts/Halaman.astro';
+import Menu from '../components/Menu.astro';
+import Sampul from '../components/Sampul.astro';
+import { situs } from '../data/situs';
+import { foto, semuaBuku, tautan } from '../lib/data';
+
+const semua = await semuaBuku();
+const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b) => ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(a) - ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(b));
+---
+<Halaman judul="Karya" deskripsi="Katalog buku karya para Duta Literasi Nasional.">
+  <section class="cahaya"><Menu />
+    <div class="atas"><div class="wadah">
+      <h1>Buku karya para Duta</h1>
+      <p>Setiap Duta punya satu buku. Pilih sampulnya untuk membaca isinya secara singkat.</p>
+      <div class="panel" id="buku" tabindex="-1">
+        {semua.map(({ buku, penulis }, i) => (
+          <article data-detail={buku.id} hidden={i > 0}>
+            <div class="sampul"><Sampul {buku} {penulis} /></div>
+            <div class="rinci">
+              <p class="biru">{buku.data.jenis}</p>
+              <h2>{buku.data.judul}</h2>
+              <p class="ringkas">{buku.data.ringkasan}</p>
+              <p><span class="biru">Pertanyaan diskusi:</span> {buku.data.pertanyaan}</p>
+              <div class="penulis">
+                <Image class="foto-kecil" src={foto(penulis.data.foto)} alt="" width={104} />
+                <span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}, {penulis.data.daerah}</span></span>
+              </div>
+              <div class="aksi">
+                {buku.data.berkas && <a class="tombol" href={buku.data.berkas}>Baca buku</a>}
+                <a class="tombol tombol-terang" href={tautan(`/profil/${penulis.id}/`)}>Lihat profil penulis</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div></div>
+  </section>
+
+  <section class="rak"><div class="wadah" data-katalog data-satuan="buku">
+    <div class="alat">
+      <div class="saring" role="group" aria-label="Pilih jenis buku">
+        <button type="button" data-kelompok-tombol="" aria-pressed="true">Semua</button>
+        {kategori.map((k) => <button type="button" data-kelompok-tombol={k} aria-pressed="false">{k}</button>)}
+      </div>
+      <div class="isian">
+        <label>Cari<input type="search" placeholder="Judul atau nama penulis" /></label>
+        <label>Penulis<select><option value="">Siswa dan guru</option><option value="siswa">Siswa</option><option value="guru">Guru</option></select></label>
+      </div>
+    </div>
+    <p class="redup"><span data-jumlah aria-live="polite">{semua.length} buku</span>{situs.masihContoh && ', semuanya masih contoh'}</p>
+    <div class="kisi">
+      {semua.map(({ buku, penulis }) => (
+        <a href={`#${buku.id}`} data-butir data-kelompok={buku.data.kategori} data-pilihan={penulis.data.kelompok} data-teks={`${buku.data.judul} ${buku.data.jenis} ${penulis.data.nama} ${penulis.data.sekolah}`.toLocaleLowerCase('id')}>
+          <Sampul {buku} {penulis} />
+          <strong>{buku.data.judul}</strong>
+          <span class="redup">{buku.data.jenis}, {penulis.data.nama}</span>
+        </a>
+      ))}
+    </div>
+    <p class="kosong" data-kosong hidden>Belum ada buku yang cocok. Coba judul atau jenis lain.</p>
+  </div></section>
+</Halaman>
+
+<script>
+  import { pasangSaring } from '../lib/saring';
+  document.querySelectorAll<HTMLElement>('[data-katalog]').forEach(pasangSaring);
+
+  // Buku yang dibuka mengikuti alamat, misalnya /karya/#jatuh-tiga-kali, jadi bisa dibagikan.
+  const panel = document.getElementById('buku');
+  const detail = [...document.querySelectorAll<HTMLElement>('[data-detail]')];
+  function buka(pindah: boolean) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!detail.some((d) => d.dataset.detail === id)) return;
+    detail.forEach((d) => (d.hidden = d.dataset.detail !== id));
+    panel?.scrollIntoView({ block: 'center' });
+    if (pindah) panel?.focus({ preventScroll: true });
+  }
+  addEventListener('hashchange', () => buka(true));
+  // Klik ulang pada buku yang sama tidak memicu hashchange.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-butir]').forEach((a) =>
+    a.addEventListener('click', () => { if (a.hash === location.hash) buka(true); }),
+  );
+  buka(false);
+</script>
+
+<style>
+  .atas { padding: clamp(40px, 5vw, 68px) var(--tepi) clamp(32px, 4vw, 48px); }
+  .atas h1 + p { max-width: 600px; margin: 14px 0 34px; font-size: 20px; line-height: 1.55; color: var(--redup); }
+  .panel { padding: clamp(26px, 4.4vw, 56px); outline: 0; }
+  article { display: flex; flex-wrap: wrap; align-items: center; gap: 36px clamp(36px, 6vw, 84px); }
+  .sampul { flex: 0 1 300px; min-width: 220px; }
+  .rinci { flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px; }
+  .rinci > p { max-width: 600px; }
+  .ringkas { font-size: 19px; color: var(--redup); }
+  .penulis { display: flex; align-items: center; gap: 12px; line-height: 1.35; }
+  .rak { padding: 20px var(--tepi) clamp(64px, 7vw, 96px); }
+  .rak > div { display: flex; flex-direction: column; gap: 26px; }
+  .kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(140px, 20%), 1fr)); gap: clamp(36px, 4vw, 54px) clamp(20px, 3.4vw, 44px); }
+  .kisi a { display: flex; flex-direction: column; gap: 3px; color: var(--tinta); font-size: 16px; line-height: 1.4; text-decoration: none; }
+  .kisi strong { margin-top: 15px; font-size: 18px; line-height: 1.3; letter-spacing: -.02em; font-weight: 500; }
+</style>

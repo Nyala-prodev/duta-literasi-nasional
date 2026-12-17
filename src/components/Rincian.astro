@@ -1,0 +1,6 @@
+---
+interface Props {
+  isi: { label: string; isi: string }[];
+}
+---
+<dl class="rincian">{Astro.props.isi.map((x) => <div><dt>{x.label}</dt><dd>{x.isi}</dd></div>)}</dl>

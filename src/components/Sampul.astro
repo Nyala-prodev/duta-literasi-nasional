@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { objek, type Buku, type Duta } from '../lib/data';
+
+interface Props {
+  buku: Buku;
+  penulis: Duta;
+}
+const { buku, penulis } = Astro.props;
+const s = buku.data.sampul;
+---
+<span class:list={['buku', `latar-${s.latar}`, s.teks, s.letakJudul]}>
+  <span class="muka">
+    <Image src={objek(s.objek)} alt="" width={420} />
+    <span class="judul">{buku.data.judul}</span>
+    <span class="penulis">{penulis.data.nama}</span>
+  </span>
+</span>
+
+<style>
+  .buku { display: block; border-radius: 4px 12px 12px 4px; box-shadow: 4px 2px 0 -1px #fff, 6px 3px 0 -1px #b9c5e6, 0 22px 34px rgb(13 26 82 / .24); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+  :global(a:hover) > .buku { transform: translateY(-6px) rotate(-1deg); }
+  .muka { container-type: inline-size; position: relative; display: block; overflow: hidden; aspect-ratio: 5 / 7; border-radius: inherit; background: var(--bg) center / cover; }
+  .muka::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 13 45 / .28) 0%, rgb(255 255 255 / .22) 3%, rgb(8 13 45 / .16) 6%, transparent 10%); }
+  .gelap { color: var(--tinta); }
+  .terang { color: var(--putih); }
+  img { position: absolute; left: 12%; width: 80%; height: 47%; object-fit: contain; filter: drop-shadow(0 10px 10px rgb(8 13 45 / .3)); }
+  .judul, .penulis { position: absolute; left: 13%; right: 8%; }
+  .judul { font-size: 10.6cqw; line-height: 1.08; letter-spacing: -.04em; font-weight: 500; }
+  .penulis { bottom: 5.5%; font-size: 5.4cqw; line-height: 1.2; }
+  .atas img { bottom: 15%; } .atas .judul { top: 8%; }
+  .bawah img { top: 9%; } .bawah .judul { bottom: 15%; }
+</style>

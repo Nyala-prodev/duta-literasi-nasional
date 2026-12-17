@@ -1,0 +1,11 @@
+---
+const { ukuran = 44 } = Astro.props;
+---
+<span style={`width:${ukuran}px;height:${ukuran}px`}>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#f7a20d" d="M31 3l8 17 19-4-9 17 12 15-20-2-9 16-7-18-20 1 12-15L6 14l19 5z" /></svg>
+</span>
+
+<style>
+  span { flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--putih); }
+  svg { width: 64%; }
+</style>

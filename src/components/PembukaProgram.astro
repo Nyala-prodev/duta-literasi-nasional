@@ -1,0 +1,24 @@
+---
+import Menu from './Menu.astro';
+
+interface Props {
+  judul: string;
+  isi: string;
+}
+const { judul, isi } = Astro.props;
+---
+<section class="cahaya">
+  <Menu />
+  <div class="isi"><div class="wadah baris">
+    <div class="kata"><h1>{judul}</h1><p>{isi}</p><div class="aksi"><slot name="aksi" /></div></div>
+    <div class="gambar"><slot /></div>
+  </div></div>
+</section>
+
+<style>
+  .isi { padding: clamp(40px, 5vw, 72px) var(--tepi) clamp(36px, 4vw, 56px); }
+  .baris { display: flex; flex-wrap: wrap; align-items: center; gap: 44px clamp(36px, 5vw, 72px); }
+  .kata { flex: 1.1 1 400px; display: flex; flex-direction: column; gap: 22px; }
+  .kata p { max-width: 540px; font-size: 20px; line-height: 1.55; color: var(--redup); }
+  .gambar { flex: 1 1 400px; }
+</style>
