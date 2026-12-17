@@ -4,27 +4,16 @@ import Halaman from '../layouts/Halaman.astro';
 import Menu from '../components/Menu.astro';
 import Sampul from '../components/Sampul.astro';
 import { situs } from '../data/situs';
-import { foto, panggilan, semuaBuku, semuaDuta, tautan, type Buku } from '../lib/data';
+import { foto, semuaBuku, tautan } from '../lib/data';
 
 const semua = await semuaBuku();
-
-// Selama belum ada buku, katalog menampilkan sampul kosong untuk setiap Duta.
-const rupa = [
-  ['buku', 'biru', 'terang'], ['pena', 'oranye-terang', 'gelap'], ['layang', 'biru-terang', 'gelap'], ['lampu', 'ungu-gelap', 'terang'],
-  ['perahu', 'navy', 'terang'], ['cangkir', 'ungu-terang', 'gelap'], ['payung', 'oranye', 'gelap'], ['jam', 'biru-muda', 'gelap'], ['rumah', 'biru-gelap', 'terang'],
-] as const;
-const menyusul = semua.length > 0 ? [] : (await semuaDuta()).map((penulis, i) => {
-  const [objek, latar, teks] = rupa[i % rupa.length];
-  const sampul = { objek: `${objek}.webp`, latar, teks, letakJudul: i % 2 ? 'bawah' : 'atas' };
-  return { penulis, buku: { data: { judul: `Karya ${panggilan(penulis)}`, sampul } } as Buku };
-});
 const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b) => ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(a) - ['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik'].indexOf(b));
 ---
-<Halaman judul="Karya" deskripsi="Katalog buku karya para Duta Literasi Nasional.">
+<Halaman judul="Karya" deskripsi="Puisi, cerpen, dan buku karya para Duta Literasi Nasional.">
   <section class="cahaya"><Menu />
     <div class="atas"><div class="wadah">
-      <h1>Buku karya para Duta</h1>
-      <p>{semua.length > 0 ? 'Pilih sampulnya untuk membaca isinya secara singkat.' : 'Setiap Duta akan punya satu buku. Naskahnya sedang disiapkan, jadi judul dan isinya menyusul.'}</p>
+      <h1>Karya para Duta</h1>
+      <p>Puisi dan cerpen yang mereka tulis untuk lomba literasi. Pilih salah satu untuk melihat penulisnya.</p>
       {semua.length > 0 && <div class="panel" id="buku" tabindex="-1">
         {semua.map(({ buku, penulis }, i) => (
           <article data-detail={buku.id} hidden={i > 0}>
@@ -32,16 +21,20 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
             <div class="rinci">
               <p class="biru">{buku.data.jenis}</p>
               <h2>{buku.data.judul}</h2>
-              <p class="ringkas">{buku.data.ringkasan}</p>
-              <p><span class="biru">Pertanyaan diskusi:</span> {buku.data.pertanyaan}</p>
+              {buku.data.prestasi && <p class="ringkas">{buku.data.prestasi}</p>}
+              {buku.data.ringkasan && <p class="ringkas">{buku.data.ringkasan}</p>}
+              {buku.data.pertanyaan && <p><span class="biru">Pertanyaan diskusi:</span> {buku.data.pertanyaan}</p>}
+              {buku.data.antologi && <p>Sampul di samping adalah buku <em>{buku.data.antologi.judul}</em>, {buku.data.antologi.keterangan}.</p>}
               <div class="penulis">
                 <Image class="foto-kecil" src={foto(penulis.data.foto)} alt="" width={104} />
                 <span>{penulis.data.nama}<br /><span class="redup">{penulis.data.sekolah}, {penulis.data.daerah}</span></span>
               </div>
               <div class="aksi">
                 {buku.data.berkas && <a class="tombol" href={buku.data.berkas}>Baca buku</a>}
+                {buku.data.antologi && <a class="tombol" href={buku.data.antologi.tautan}>Lihat buku di Nyalagaleri</a>}
                 <a class="tombol tombol-terang" href={tautan(`/profil/${penulis.id}/`)}>Lihat profil penulis</a>
               </div>
+              {!buku.data.antologi && !buku.data.contoh && <p class="catatan">Sampul ini ilustrasi untuk situs.</p>}
             </div>
           </article>
         ))}
@@ -49,38 +42,29 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
     </div></div>
   </section>
 
-  {menyusul.length > 0 && <section class="rak"><div class="wadah"><div class="kisi">
-    {menyusul.map(({ buku, penulis }) => (
-      <a href={tautan(`/profil/${penulis.id}/`)}>
-        <Sampul {buku} {penulis} />
-        <strong>{penulis.data.nama}</strong>
-        <span class="redup">Judul menyusul</span>
-      </a>
-    ))}
-  </div></div></section>}
-
-  {semua.length > 0 && <section class="rak"><div class="wadah" data-katalog data-satuan="buku">
+  {semua.length > 0 && <section class="rak"><div class="wadah" data-katalog data-satuan="karya">
     <div class="alat">
-      <div class="saring" role="group" aria-label="Pilih jenis buku">
+      <div class="saring" role="group" aria-label="Pilih jenis karya">
         <button type="button" data-kelompok-tombol="" aria-pressed="true">Semua</button>
         {kategori.map((k) => <button type="button" data-kelompok-tombol={k} aria-pressed="false">{k}</button>)}
       </div>
       <div class="isian">
         <label>Cari<input type="search" placeholder="Judul atau nama penulis" /></label>
-        <label>Penulis<select><option value="">Siswa dan guru</option><option value="siswa">Siswa</option><option value="guru">Guru</option></select></label>
+{semua.some((b) => b.penulis.data.kelompok === 'guru') && <label>Penulis<select><option value="">Siswa dan guru</option><option value="siswa">Siswa</option><option value="guru">Guru</option></select></label>}
       </div>
     </div>
-    <p class="redup"><span data-jumlah aria-live="polite">{semua.length} buku</span>{situs.tampilkanContoh && ', termasuk contoh'}</p>
+    <p class="redup"><span data-jumlah aria-live="polite">{semua.length} karya</span>{situs.tampilkanContoh && ', termasuk contoh'}</p>
     <div class="kisi">
       {semua.map(({ buku, penulis }) => (
         <a href={`#${buku.id}`} data-butir data-kelompok={buku.data.kategori} data-pilihan={penulis.data.kelompok} data-teks={`${buku.data.judul} ${buku.data.jenis} ${penulis.data.nama} ${penulis.data.sekolah}`.toLocaleLowerCase('id')}>
           <Sampul {buku} {penulis} />
           <strong>{buku.data.judul}</strong>
           <span class="redup">{buku.data.jenis}, {penulis.data.nama}</span>
+          {buku.data.antologi && <span class="redup">Sampul: {buku.data.antologi.judul}</span>}
         </a>
       ))}
     </div>
-    <p class="kosong" data-kosong hidden>Belum ada buku yang cocok. Coba judul atau jenis lain.</p>
+    <p class="kosong" data-kosong hidden>Belum ada karya yang cocok. Coba judul atau jenis lain.</p>
   </div></section>}
 </Halaman>
 
@@ -88,7 +72,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
   import { pasangSaring } from '../lib/saring';
   document.querySelectorAll<HTMLElement>('[data-katalog]').forEach(pasangSaring);
 
-  // Buku yang dibuka mengikuti alamat, misalnya /karya/#jatuh-tiga-kali, jadi bisa dibagikan.
+  // Buku yang dibuka mengikuti alamat, misalnya /karya/#desaku, jadi bisa dibagikan.
   const panel = document.getElementById('buku');
   const detail = [...document.querySelectorAll<HTMLElement>('[data-detail]')];
   function buka(pindah: boolean) {
@@ -115,6 +99,7 @@ const kategori = [...new Set(semua.map((b) => b.buku.data.kategori))].sort((a, b
   .rinci { flex: 1 1 380px; display: flex; flex-direction: column; gap: 18px; }
   .rinci > p { max-width: 600px; }
   .ringkas { font-size: 19px; color: var(--redup); }
+  .catatan { font-size: 15px; color: var(--redup); }
   .penulis { display: flex; align-items: center; gap: 12px; line-height: 1.35; }
   .rak { padding: 20px var(--tepi) clamp(64px, 7vw, 96px); }
   .rak > div { display: flex; flex-direction: column; gap: 26px; }

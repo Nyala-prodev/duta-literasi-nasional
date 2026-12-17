@@ -1,5 +1,277 @@
 [
   {
+    "id": "desaku",
+    "judul": "Desaku",
+    "penulis": "azzam-faiz-al-arkhan",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 1 Menulis Puisi SD, Festival Literasi Nasional 2026",
+    "sampul": {
+      "objek": "rumah.webp",
+      "latar": "oranye-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    },
+    "antologi": {
+      "judul": "Diary Kehidupan Bina Insan",
+      "keterangan": "antologi puisi SDIT Bina Insan Kongbeng",
+      "gambar": "diary-kehidupan-bina-insan.jpg",
+      "tautan": "https://nyalagaleri.nyalanesia.id/shop/diary-kehidupan-bina-insan-11789"
+    }
+  },
+  {
+    "id": "sepucuk-surat-di-bawah-sinar-purnama",
+    "judul": "Sepucuk Surat di Bawah Sinar Purnama",
+    "penulis": "zahra-alya-nabila",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Juara 2 Menulis Cerpen SMP, Festival Literasi Nasional 2026",
+    "sampul": {
+      "objek": "pena.webp",
+      "latar": "ungu-gelap",
+      "teks": "terang",
+      "letakJudul": "bawah"
+    }
+  },
+  {
+    "id": "dialog-fiksi",
+    "judul": "Dialog Fiksi",
+    "penulis": "esa-widianti",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 1 Cipta Puisi, Tingkat kota, Nyalanesia",
+    "sampul": {
+      "objek": "mik.webp",
+      "latar": "biru-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "legenda-nyanyi-sunyi",
+    "judul": "Legenda Nyanyi Sunyi",
+    "penulis": "andreas-sirait",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 3 Duta Literasi Kutai Timur, Festival Literasi Kutai Timur #1",
+    "sampul": {
+      "objek": "perahu.webp",
+      "latar": "navy",
+      "teks": "terang",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "langit-tanpa-arah",
+    "judul": "Langit Tanpa Arah",
+    "penulis": "felix-nevan-setiawan",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 2 Menulis Puisi SMA, Festival Literasi Denpasar #6, 2026",
+    "sampul": {
+      "objek": "layang.webp",
+      "latar": "biru-terang",
+      "teks": "gelap",
+      "letakJudul": "bawah"
+    }
+  },
+  {
+    "id": "perang-senyap-di-dalam-hati",
+    "judul": "Perang Senyap di dalam Hati",
+    "penulis": "ni-komang-aura",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 1 Menulis Puisi, Tingkat kecamatan",
+    "sampul": {
+      "objek": "lampu.webp",
+      "latar": "biru-gelap",
+      "teks": "terang",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "lonceng-terakhir",
+    "judul": "Lonceng Terakhir",
+    "penulis": "dzakira-talita-zahra",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 3 Menulis Puisi, Tingkat kabupaten",
+    "sampul": {
+      "objek": "jam.webp",
+      "latar": "oranye",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "tumbuh-dengan-trauma",
+    "judul": "Tumbuh dengan Trauma",
+    "penulis": "tiardina-sitompul",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Juara 1 Menulis Cerpen SMA, Festival Literasi Nasional 2026",
+    "sampul": {
+      "objek": "payung.webp",
+      "latar": "ungu-gelap",
+      "teks": "terang",
+      "letakJudul": "bawah"
+    }
+  },
+  {
+    "id": "seharusnya-aku-tak-melakukan-itu",
+    "judul": "Seharusnya Aku Tak Melakukan Itu",
+    "penulis": "tiardina-sitompul",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Karya pemenang Festival Literasi Batang Hari",
+    "sampul": {
+      "objek": "cangkir.webp",
+      "latar": "biru-muda",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "palu-keadilan",
+    "judul": "Palu Keadilan",
+    "penulis": "haibah-ainurrahmah",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 2 Menulis Puisi, Tingkat kabupaten",
+    "sampul": {
+      "objek": "piala.webp",
+      "latar": "biru",
+      "teks": "terang",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "berdua-di-antara-ribuan-pergi",
+    "judul": "Berdua di Antara Ribuan Pergi",
+    "penulis": "khairin-adhwa",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara Menulis Puisi SMP, Festival Literasi Batang Hari",
+    "sampul": {
+      "objek": "perahu.webp",
+      "latar": "oranye-terang",
+      "teks": "gelap",
+      "letakJudul": "bawah"
+    }
+  },
+  {
+    "id": "the-loop",
+    "judul": "The Loop",
+    "penulis": "dayu-aurel",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Juara 3 Menulis Cerpen SMA, Festival Literasi Nasional 2026",
+    "sampul": {
+      "objek": "sepeda.webp",
+      "latar": "ungu-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "balikpapan-dalam-kuas-senja",
+    "judul": "Balikpapan dalam Kuas Senja",
+    "penulis": "afifa-fitiya-adzyra",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 3 Puisi SD, Lomba Nyalanesia",
+    "sampul": {
+      "objek": "pena.webp",
+      "latar": "oranye",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "rasa-yang-tertinggal-di-lempeng-sagu",
+    "judul": "Rasa yang Tertinggal di Lempeng Sagu",
+    "penulis": "kimberly-angelyna",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 1 Menulis Puisi SMP, Festival Literasi Nasional 2026",
+    "sampul": {
+      "objek": "cangkir.webp",
+      "latar": "biru-terang",
+      "teks": "gelap",
+      "letakJudul": "bawah"
+    }
+  },
+  {
+    "id": "lumbung-yang-merindu",
+    "judul": "Lumbung yang Merindu",
+    "penulis": "fitriani",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Juara 2 Menulis Cerpen, Tingkat kabupaten",
+    "sampul": {
+      "objek": "rumah.webp",
+      "latar": "navy",
+      "teks": "terang",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "sekeping-tradisi-di-ujung-nusantara",
+    "judul": "Sekeping Tradisi di Ujung Nusantara",
+    "penulis": "rafael-adonai-mewo",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Juara 3 Cerita Pendek, Tingkat Kota Balikpapan",
+    "sampul": {
+      "objek": "lampu.webp",
+      "latar": "ungu-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "kotak-menjadi-bulat",
+    "judul": "Kotak Menjadi Bulat",
+    "penulis": "dwi-cahyo-saputro",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 3 Menulis Puisi, Tingkat kota",
+    "sampul": {
+      "objek": "bola.webp",
+      "latar": "biru",
+      "teks": "terang",
+      "letakJudul": "bawah"
+    }
+  },
+  {
+    "id": "di-balik-seragam-ayah",
+    "judul": "Di Balik Seragam Ayah yang Lusuh dan Benang Jahit Ibu yang Tak Pernah Putus",
+    "penulis": "aldira-putri-fiandra",
+    "jenis": "Cerpen",
+    "kategori": "Cerita",
+    "prestasi": "Juara 3 Menulis Cerpen SMP, Festival Literasi Nasional 2026",
+    "sampul": {
+      "objek": "buku.webp",
+      "latar": "biru-muda",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
+    "id": "nafas-kehidupan-di-ujung-senja",
+    "judul": "Nafas Kehidupan di Ujung Senja",
+    "penulis": "habib-bulloh",
+    "jenis": "Puisi",
+    "kategori": "Puisi",
+    "prestasi": "Juara 1 Menulis Puisi SD, Tingkat Kota Balikpapan",
+    "sampul": {
+      "objek": "layang.webp",
+      "latar": "oranye-terang",
+      "teks": "gelap",
+      "letakJudul": "atas"
+    }
+  },
+  {
     "id": "di-teras-rumah-nenek",
     "judul": "Di Teras Rumah Nenek",
     "penulis": "alya-rahmadani",

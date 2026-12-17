@@ -10,12 +10,15 @@ export type Buku = CollectionEntry<'buku'>;
 const fotoSemua = import.meta.glob<{ default: ImageMetadata }>('../assets/foto/*.{jpg,jpeg,png,webp}', { eager: true });
 const objekSemua = import.meta.glob<{ default: ImageMetadata }>('../assets/objek/*.{webp,png}', { eager: true });
 
+const sampulSemua = import.meta.glob<{ default: ImageMetadata }>('../assets/sampul/*.{jpg,jpeg,png,webp}', { eager: true });
+
 function ambil(kumpulan: Record<string, { default: ImageMetadata }>, folder: string, nama: string) {
   const hasil = kumpulan[`../assets/${folder}/${nama}`];
   if (!hasil) throw new Error(`Gambar tidak ditemukan: src/assets/${folder}/${nama}`);
   return hasil.default;
 }
 export const foto = (nama: string) => ambil(fotoSemua, 'foto', nama);
+export const sampulAsli = (nama: string) => ambil(sampulSemua, 'sampul', nama);
 export const objek = (nama: string) => ambil(objekSemua, 'objek', nama);
 
 // Astro mengurutkan isi koleksi menurut id. Situs mengikuti urutan penulisan di berkas JSON.

@@ -59,8 +59,12 @@ const buku = defineCollection({
     penulis: reference('duta'),
     jenis: z.string(),
     kategori: z.enum(['Puisi', 'Cerita', 'Esai dan artikel', 'Praktik baik']),
-    ringkasan: z.string(),
-    pertanyaan: z.string(),
+    ringkasan: z.string().optional(),
+    pertanyaan: z.string().optional(),
+    /** Penghargaan yang diraih karya ini */
+    prestasi: z.string().optional(),
+    /** Buku terbitan sekolah penulisnya. Kalau diisi, sampul asli buku ini yang tampil. */
+    antologi: z.object({ judul: z.string(), keterangan: z.string(), gambar: z.string(), tautan: z.string() }).optional(),
     sampul: z.object({
       /** Nama berkas di src/assets/objek */
       objek: z.string(),

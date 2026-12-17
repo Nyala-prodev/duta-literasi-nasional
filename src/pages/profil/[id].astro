@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Dasar from '../../layouts/Dasar.astro';
 import Ikon from '../../components/Ikon.astro';
-import Objek from '../../components/Objek.astro';
+import Sampul from '../../components/Sampul.astro';
 import { situs } from '../../data/situs';
 import { altFoto, foto, fotoSementara, semuaBuku, semuaDuta, tautan } from '../../lib/data';
 
@@ -81,16 +81,17 @@ const isi = [
       {buku.length > 0 && <section id="karya"><h2>Karya</h2>
         {buku.map((b) => (
           <article class="karya">
-            <Objek nama={b.data.sampul.objek} latar={b.data.sampul.latar} />
+            <span class="alas"><Sampul buku={b} penulis={duta} /></span>
             <div class="rinci">
               <div>
                 <h3>{b.data.judul}</h3>
                 {b.data.cuplikan ? <p class="cuplikan redup">{b.data.cuplikan.map((x) => <>{x}<br /></>)}</p>
                   : b.data.langkah ? <ol class="langkah redup">{b.data.langkah.map((x) => <li>{x}</li>)}</ol>
-                  : <p class="redup">{b.data.ringkasan}</p>}
-                <a href={tautan(`/karya/#${b.id}`)}>Lihat di katalog buku</a>
+                  : <p class="redup">{b.data.ringkasan ?? `${b.data.jenis}. ${b.data.prestasi ?? ''}`}</p>}
+                {b.data.antologi && <p class="redup">Buku sekolahnya: <a href={b.data.antologi.tautan}>{b.data.antologi.judul}</a></p>}
+                <a href={tautan(`/karya/#${b.id}`)}>Lihat di halaman Karya</a>
               </div>
-              <div class="diskusi"><p class="biru">Pertanyaan diskusi</p><p>{b.data.pertanyaan}</p></div>
+              {b.data.pertanyaan && <div class="diskusi"><p class="biru">Pertanyaan diskusi</p><p>{b.data.pertanyaan}</p></div>}
             </div>
           </article>
         ))}
@@ -170,7 +171,10 @@ const isi = [
   .perjalanan li > div { flex: 1 1 260px; }
   .perjalanan strong { font-size: 20px; letter-spacing: -.02em; font-weight: 500; }
   .karya { padding: 10px; border-radius: 24px; box-shadow: 0 0 0 1px var(--garis); }
-  .rinci { display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 18px 18px; }
+  .karya { display: flex; flex-wrap: wrap; }
+  .alas { flex: 0 1 240px; display: grid; place-items: center; padding: 28px; border-radius: 18px; background: #eef1fb; }
+  .alas > :global(.buku) { width: 100%; max-width: 170px; }
+  .rinci { flex: 1 1 320px; display: flex; flex-wrap: wrap; gap: 24px; padding: 28px 18px 18px; }
   .rinci > div:first-child { flex: 2 1 320px; display: flex; flex-direction: column; gap: 14px; }
   .cuplikan { font-size: 18px; line-height: 1.75; }
   .langkah { display: flex; flex-direction: column; gap: 8px; padding-left: 22px; list-style: decimal; }

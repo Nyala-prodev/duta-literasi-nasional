@@ -9,7 +9,7 @@
       "Public Speaking",
       "Penulisan Kreatif"
     ],
-    "sekolah": "SDIT Bina Insan Kombeng",
+    "sekolah": "SDIT Bina Insan Kongbeng",
     "daerah": "Kutai Timur",
     "angkatan": 2026,
     "foto": "azzam-faiz-al-arkhan.jpg",
@@ -17,7 +17,7 @@
     "prestasiUtama": {
       "gelar": "Juara 1",
       "lomba": "Menulis Puisi SD",
-      "acara": "Tingkat nasional"
+      "acara": "Festival Literasi Nasional 2026"
     },
     "izinPublikasi": true,
     "kutipan": "Aku masih belia, tapi cita-cita harus setinggi langit.",
@@ -68,8 +68,8 @@
     "foto": "zahra-alya-nabila.jpg",
     "prestasiUtama": {
       "gelar": "Juara 2",
-      "lomba": "Menulis Cerpen",
-      "acara": "Tingkat nasional, 2026"
+      "lomba": "Menulis Cerpen SMP",
+      "acara": "Festival Literasi Nasional 2026"
     },
     "izinPublikasi": true,
     "kutipan": "Luka dan kecewa hari ini bukan akhir dari ceritamu.",
@@ -83,8 +83,8 @@
     "prestasiLain": [
       {
         "gelar": "Juara 1",
-        "lomba": "Menulis Cerpen",
-        "keterangan": "Tingkat Kota Denpasar, 2026"
+        "lomba": "Menulis Cerpen SMP",
+        "keterangan": "Festival Literasi Denpasar #6, 2026"
       },
       {
         "gelar": "Finalis",
@@ -361,7 +361,7 @@
     "prestasiUtama": {
       "gelar": "Juara 1",
       "lomba": "Menulis Cerpen SMA",
-      "acara": "Festival Literasi Nasional"
+      "acara": "Festival Literasi Nasional 2026"
     },
     "izinPublikasi": true,
     "kutipan": "Jika tidak ada jalan untuk menyelesaikan masalah, maka aku akan buat jalan aku sendiri.",
@@ -434,8 +434,8 @@
     "foto": "khairin-adhwa.jpg",
     "prestasiUtama": {
       "gelar": "Juara",
-      "lomba": "Tari Kreasi FLS3N",
-      "acara": "2025"
+      "lomba": "Menulis Puisi SMP",
+      "acara": "Festival Literasi Batang Hari"
     },
     "izinPublikasi": true,
     "kutipan": "Jalan hidupmu hanya milikmu sendiri.",
@@ -447,6 +447,11 @@
       "Dari organisasi dan perlombaan, saya belajar tentang kepemimpinan, tanggung jawab, dan kerja sama. Saya percaya literasi juga tentang bagaimana kita memahami dunia dan menemukan makna dari setiap pengalaman."
     ],
     "prestasiLain": [
+      {
+        "gelar": "Juara",
+        "lomba": "Tari Kreasi FLS3N",
+        "keterangan": "2025"
+      },
       {
         "gelar": "Juara",
         "lomba": "Tari Kreasi FLS2N",
@@ -488,8 +493,8 @@
     "foto": "dayu-aurel.jpg",
     "prestasiUtama": {
       "gelar": "Juara 3",
-      "lomba": "Menulis Cerpen",
-      "acara": "Festival Literasi Nasional 2025/2026"
+      "lomba": "Menulis Cerpen SMA",
+      "acara": "Festival Literasi Nasional 2026"
     },
     "izinPublikasi": true,
     "kutipan": "Menulis adalah cara untuk menuangkan ide, merangkai perasaan, dan menciptakan dunia melalui kata-kata.",
@@ -577,8 +582,8 @@
     "foto": "kimberly-angelyna.jpg",
     "prestasiUtama": {
       "gelar": "Juara 1",
-      "lomba": "Umum SMP",
-      "acara": "Tingkat sekolah"
+      "lomba": "Menulis Puisi SMP",
+      "acara": "Festival Literasi Nasional 2026"
     },
     "izinPublikasi": true,
     "kutipan": "Mimpi besar diraih dengan tekad yang besar juga.",
@@ -589,7 +594,13 @@
       "Setiap hari saya senang membaca novel. Pada momen tertentu, saya menggambar bagian yang saya suka dari novel itu.",
       "Saat ini saya sedang belajar menulis cerita yang menarik dan menggambar beberapa visualnya. Saya ingin terus mengasah kemampuan dan menginspirasi teman-teman lewat karya."
     ],
-    "prestasiLain": []
+    "prestasiLain": [
+      {
+        "gelar": "Juara 1",
+        "lomba": "Umum SMP",
+        "keterangan": "Tingkat sekolah"
+      }
+    ]
   },
   {
     "id": "fitriani",
@@ -690,8 +701,8 @@
     "foto": "aldira-putri-fiandra.jpg",
     "prestasiUtama": {
       "gelar": "Juara 3",
-      "lomba": "Menulis Cerpen",
-      "acara": "Tingkat nasional"
+      "lomba": "Menulis Cerpen SMP",
+      "acara": "Festival Literasi Nasional 2026"
     },
     "izinPublikasi": true,
     "kutipan": "Kekurangan bukan menjadi penghalang kesuksesan, jadi carilah kesuksesanmu sendiri.",
@@ -718,8 +729,8 @@
     "foto": "habib-bulloh.jpg",
     "prestasiUtama": {
       "gelar": "Juara 1",
-      "lomba": "Tingkat Kota",
-      "acara": "Nama lomba sedang dilengkapi"
+      "lomba": "Menulis Puisi SD",
+      "acara": "Tingkat Kota Balikpapan"
     },
     "izinPublikasi": true,
     "ringkasan": "Suka menulis dan menggambar.",

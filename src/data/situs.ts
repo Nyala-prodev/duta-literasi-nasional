@@ -7,12 +7,12 @@ export const situs = {
   /** Ubah ke true kalau situs sudah siap ditemukan lewat mesin pencari. */
   tampilDiPencarian: false,
   /** Catatan kecil di bagian bawah situs. Kosongkan kalau semua isi sudah lengkap. */
-  catatan: 'Karya para Duta sedang dilengkapi.',
+  catatan: 'Naskah lengkap karya para Duta sedang disiapkan.',
   /** id dari duta.json. Yang pertama tampil di kartu tengah dan kartu lebar. */
   dutaPilihan: ['azzam-faiz-al-arkhan', 'zahra-alya-nabila', 'andreas-sirait'],
   fotoPembuka: ['felix-nevan-setiawan', 'khairin-adhwa', 'andreas-sirait', 'zahra-alya-nabila', 'esa-widianti', 'tiardina-sitompul'],
   fotoPenutup: ['dayu-aurel', 'afifa-fitiya-adzyra', 'haibah-ainurrahmah', 'fitriani', 'dzakira-talita-zahra', 'khairin-adhwa', 'kimberly-angelyna'],
-  bukuPilihan: ['di-teras-rumah-nenek', 'jatuh-tiga-kali', 'murid-memilih-bukunya-sendiri'],
+  bukuPilihan: ['desaku', 'sepucuk-surat-di-bawah-sinar-purnama', 'legenda-nyanyi-sunyi'],
 };
 
 export const menu = [
