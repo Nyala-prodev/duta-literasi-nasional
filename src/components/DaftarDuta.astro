@@ -17,6 +17,6 @@ const duta = (await semuaDuta()).filter((d) => d.data.kelompok === kelompok).sli
     {duta.length > 0
       ? <div class="kisi-duta">{duta.map((d) => <KartuDuta duta={d} />)}</div>
       : <p class="kosong">Profil para Duta {kelompok} sedang disiapkan.</p>}
-    <div><a class="tombol" href={tautan('/profil/')}>Lihat semua Duta</a></div>
+    <div><a class="tombol" href={tautan('/profil/')}>Lihat Profil</a></div>
   </div>
 </section>
