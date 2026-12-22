@@ -16,8 +16,8 @@ const acara = await Promise.all(pelatihan.map(async (p) => {
 <section class="bagian" id="jadwal"><div class="wadah panggung">
   <Image class="sayap" src={sayap} alt="" width={520} />
   <div class="kepala">
-    <h2>Jadwal kelas pelatihan</h2>
-    <p>Setiap kelas diisi narasumber dari bidangnya dan berlangsung daring lewat Zoom. Klik posternya untuk melihat ukuran penuh.</p>
+    <h2>Pelatihan yang Telah Diakses oleh Duta Literasi Nasional </h2>
+    <p>Kelas dimentori oleh narasumber yang ahli di bidangnya dan berlangsung secara daring melalui Zoom Meeting</p>
   </div>
   <ol>
     {acara.map((a) => (
@@ -28,8 +28,8 @@ const acara = await Promise.all(pelatihan.map(async (p) => {
         <div class="isi">
           <p class="status" data-status>{a.selesai < new Date() ? 'Sudah berlangsung' : 'Akan datang'}</p>
           <p class="waktu"><time datetime={`${a.tanggal}T10:00+07:00`}>{a.tampil}</time>, {a.jam}</p>
-          <h3>{a.judul}</h3>
-          <p class="narasumber"><strong>{a.narasumber}</strong><br />{a.peran}</p>
+          <h3>{a.kelas}</h3>
+          <p class="narasumber"><strong>{a.judul}</strong><br />{a.peran}</p>
         </div>
       </li>
     ))}
