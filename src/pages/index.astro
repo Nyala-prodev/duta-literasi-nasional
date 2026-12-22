@@ -39,8 +39,8 @@ const kelompok = [
   <section class="pembuka">
     <Menu />
     <div class="sapa">
-      <h1>Mereka juara.<br />Mereka Duta Literasi Nasional.</h1>
-      <p>Guru dan siswa dari berbagai daerah yang menang lewat tulisannya, lalu terus berkarya.</p>
+      <h1>DUTA LITERASI NASIONAL<br />Generasi Kreator & Penggerak Literasi</h1>
+      <p>Guru & Siswa Juara yang terus menciptakan karya hebat</p>
       <div class="aksi">
         <a class="tombol" href={tautan('/profil/')}>Lihat semua Duta</a>
         <a class="tombol tombol-terang" href="#tentang">Apa itu Duta Literasi?</a>
@@ -54,13 +54,13 @@ const kelompok = [
       <div class="dua">
         <div>
           <h2>Mengenal Duta Literasi Nasional</h2>
-          <p class="besar">Forum pengembangan diri bagi siswa &amp; guru berprestasi untuk menciptakan generasi kreator &amp; penggerak literasi. Dirancang untuk memfasilitasi para pelajar dan pendidik guna melanjutkan kontribusinya secara luas dan berdampak.</p>
+          <p class="teks">Forum pengembangan diri bagi siswa & guru berprestasi untuk menciptakan generasi kreator & penggerak literasi. Dirancang untuk memfasilitasi para pelajar dan pendidik guna melanjutkan kontribusinya secara luas dan berdampak.</p>
           <p class="teks">Melalui program ini, Para Duta Literasi Nasional dilatih, didampingi, hingga membuat karya hebat lainnya. Karya yang telah tercipta ditampilkan melalui situs ini agar dapat menciptakan dampak secara luas.</p>
         </div>
         <dl class="fakta">{ringkasan.map((r) => <div><dt>{r.label}</dt><dd>{r.isi}</dd></div>)}</dl>
       </div>
       <div>
-        <h3>Yang mereka jalani selama delapan minggu</h3>
+        <h3>Perjalanan 8 Minggu Para Duta Literasi Nasional</h3>
         <ol class="tahap">
           {tahapan.map((t) => (
             <li style={`--minggu:${t.minggu === 2 ? 2 : 1.25};--min:${t.minggu === 2 ? 185 : 140}px`}>
