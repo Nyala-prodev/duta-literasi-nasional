@@ -17,10 +17,10 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
   return d ? [{ jenjang: j, d }] : [];
 });
 ---
-<Halaman judul="Duta Literasi Siswa" deskripsi="Program delapan minggu untuk siswa SD, SMP, dan SMA yang berprestasi di bidang literasi.">
-  <PembukaProgram judul="Duta Literasi Siswa" isi="Program delapan minggu untuk siswa yang pernah juara lewat tulisannya. Di sini mereka mencoba hal baru, membuat satu karya, dan belajar memperkenalkannya.">
+<Halaman judul="Mari Berkenalan dengan Para Duta Literasi Nasional" deskripsi="Program delapan minggu untuk siswa SD, SMP, dan SMA yang berprestasi di bidang literasi.">
+  <PembukaProgram judul="Mengenal Duta Literasi Siswa" isi="Program delapan minggu untuk siswa yang pernah juara lewat tulisannya. Di sini mereka mencoba hal baru, membuat satu karya, dan belajar memperkenalkannya.">
     <Fragment slot="aksi">
-      <a class="tombol" href="#duta">Lihat Duta Siswa</a>
+      <a class="tombol" href="#duta">Lihat Profil DLN Siswa</a>
       <a class="tombol tombol-terang" href="#orang-tua">Informasi untuk orang tua</a>
     </Fragment>
     <div class="wakil">
@@ -28,7 +28,7 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
     </div>
   </PembukaProgram>
 
-  <JadwalPelatihan />
+  <JadwalPelatihan/>
 
   <section class="bagian"><div class="wadah samping">
     <div><h2>Siapa yang bisa ikut</h2><p class="teks">Siswa berprestasi di bidang literasi yang mendapat undangan atau memenuhi kriteria program. Tugasnya disesuaikan dengan jenjang.</p></div>
@@ -41,7 +41,7 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
   </div></section>
 
   <section class="bagian"><div class="wadah tumpuk">
-    <KepalaBagian judul="Lalu memilih satu bidang" keterangan="Satu bidang, satu karya. Dengan begitu peserta punya waktu untuk menyelesaikannya." />
+    <KepalaBagian judul="Talenta Duta Literasi Nasional Siswa" keterangan="Satu bidang, satu karya. Dengan begitu peserta punya waktu untuk menyelesaikannya." />
     <KartuBidang bidang={siswa.bidang} />
   </div></section>
 
@@ -65,7 +65,7 @@ const wakil = (['SD', 'SMP', 'SMA'] as const).flatMap((j) => {
     <div><h2>Syarat lulus</h2><Daftar isi={syaratLulus} /><p class="teks">Setelah lulus, siswa yang berminat bisa mendampingi peserta berikutnya bersama orang dewasa. Setiap tawaran dibicarakan dulu dengan siswa dan orang tuanya.</p></div>
   </div></section>
 
-  <DaftarDuta judul="Duta Literasi Siswa" kelompok="siswa" />
+  <DaftarDuta judul="Mari Berkenalan dengan Para Duta Literasi Nasional" kelompok="siswa" />
 </Halaman>
 
 <style>
