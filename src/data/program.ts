@@ -3,50 +3,50 @@
 export const ringkasan = [
   {
     "label": "Peserta",
-    "isi": "Guru dan siswa SD sampai SMA yang berprestasi di bidang literasi"
+    "isi": "Guru & Siswa Jenjang SD-SMA yang berprestasi di bidang literasi"
   },
   {
-    "label": "Cara bergabung",
-    "isi": "Lewat undangan, atau memenuhi kriteria program"
+    "label": "Durasi Program",
+    "isi": "Delapan minggu, terselenggara secara daring"
   },
   {
-    "label": "Lama program",
-    "isi": "Delapan minggu, daring lewat Zoom"
+    "label": "Cara Bergabung",
+    "isi": "Melalui seleksi penjurian daerah dan nasional"
   },
   {
     "label": "Hasil akhir",
-    "isi": "Satu karya utama dan satu halaman profil"
+    "isi": "Portofolio dan halaman profil DLN"
   }
 ];
 
 export const tahapan = [
   {
-    "waktu": "Minggu 1 dan 2",
-    "judul": "Perkenalan",
+    "waktu": "Minggu 1-2: Aktivasi & Onboarding",
+    "judul": "Peserta mengisi asesmen minat pelatihan",
     "isi": "Peserta mengisi asesmen minat. Orang tua atau wali siswa memberi persetujuan.",
     "minggu": 2
   },
   {
-    "waktu": "Minggu 3 dan 4",
-    "judul": "Pelatihan dasar",
+    "waktu": "Minggu 3-4: Pelatihan",
+    "judul": "Peserta mendapatkan pelatihan public speaking, content creator, penulisan kreatif",
     "isi": "Belajar menulis, berbicara, dan menyusun konten.",
     "minggu": 2
   },
   {
-    "waktu": "Minggu 5 dan 6",
-    "judul": "Membuat karya",
+    "waktu": "Minggu 5-6: Talent Discovery & Challenge",
+    "judul": "Peserta memilih satu bidang dan mengerjakan project dengan output portofolio para Duta Literasi Nasional",
     "isi": "Memilih satu bidang, lalu mengerjakan satu karya utama.",
     "minggu": 2
   },
   {
-    "waktu": "Minggu 7",
-    "judul": "Revisi",
+    "waktu": "Minggu 7: Asesmen",
+    "judul": "Peserta mendapatkan masukan dari mentor terkait project yang dikerjakan",
     "isi": "Karya diperbaiki dari masukan mentor.",
     "minggu": 1
   },
   {
-    "waktu": "Minggu 8",
-    "judul": "Tampil",
+    "waktu": "Minggu 8: Apresiasi & Showcase",
+    "judul": "Karya dan profil Duta Literasi Nasional dikenalkan kepada publik",
     "isi": "Karya dan profil diperkenalkan ke publik.",
     "minggu": 1
   }
@@ -106,24 +106,24 @@ export const siswa = {
 ],
   bidang: [
   {
-    "nama": "Konten",
+    "nama": "Young Creator",
     "dipelajari": "Menemukan ide, menyusun pesan, membuat storyboard sederhana, dan memilih gambar yang aman.",
-    "karya": "Satu konten kreatif berisi pesan literasi."
+    "karya": "Diperuntukkan bagi DLN yang berminat membuat konten kreatif, baik visual maupun video, untuk menyampaikan pesan literasi."
   },
   {
-    "nama": "Mentor sebaya",
+    "nama": "Young Mentor",
     "dipelajari": "Menjelaskan sesuatu dengan runtut dan ramah kepada teman atau adik kelas.",
-    "karya": "Video tips 3 sampai 5 menit."
+    "karya": "Diperuntukkan bagi DLN yang ingin berbagi pengetahuan dan membimbing teman atau adik kelas melalui tips menulis yang disampaikan dengan runtut dan empatik."
   },
   {
-    "nama": "Pembawa acara",
+    "nama": "Young Host",
     "dipelajari": "Membuka acara, memperkenalkan narasumber, mengajukan pertanyaan, dan mengatur tempo.",
-    "karya": "Video simulasi 2 sampai 3 menit."
+    "karya": "Diperuntukkan bagi DLN yang ingin melatih kepercayaan diri dan komunikasi lisan dengan membawakan acara, diskusi, atau sesi literasi di depan kamera."
   },
   {
-    "nama": "Penulisan",
+    "nama": "Young Writer",
     "dipelajari": "Mencari ide, membuat kerangka, membangun alur, dan menyunting tulisan sendiri.",
-    "karya": "Artikel atau cerita 400 sampai 600 kata. Untuk SD, panjangnya disesuaikan."
+    "karya": "Diperuntukkan bagi DLN yang ingin mengasah kemampuan menulis dan menyampaikan gagasan lewat artikel orisinal yang disempurnakan bersama editor. "
   }
 ],
   mingguan: [
@@ -203,24 +203,24 @@ export const guru = {
 ],
   bidang: [
   {
-    "nama": "Penulis",
+    "nama": "Literacy Writer",
     "dipelajari": "Menentukan sudut pandang, menyusun kerangka, memakai contoh atau data, dan menyunting tulisan sendiri.",
-    "karya": "Artikel, opini, atau praktik baik, 700 sampai 1.000 kata."
+    "karya": "Guru yang ingin menulis artikel, opini, praktik baik, maupun tulisan kreatif lainnya"
   },
   {
-    "nama": "Pembicara",
+    "nama": "Literacy Speaker",
     "dipelajari": "Menyusun alur bicara, mengatur intonasi dan waktu, serta menanggapi audiens.",
-    "karya": "Video presentasi atau moderasi, 5 sampai 7 menit."
+    "karya": "Guru yang ingin melatih public speaking, MC, dan moderator"
   },
   {
-    "nama": "Fasilitator",
+    "nama": "Literacy Educator",
     "dipelajari": "Merumuskan tujuan belajar, menyusun aktivitas, membuat pertanyaan pemantik, dan memandu refleksi.",
-    "karya": "Rancangan sesi belajar dan simulasi mengajar, 8 sampai 10 menit."
+    "karya": "Guru yang ingin merancang dan memfasilitasi sesi belajar"
   },
   {
-    "nama": "Kreator konten",
+    "nama": "Literacy Creator",
     "dipelajari": "Menentukan sasaran, menyusun pesan inti, dan menulis naskah singkat.",
-    "karya": "Video edukatif 60 sampai 90 detik, atau satu rangkaian konten visual."
+    "karya": "Guru yang ingin bercerita dan berbagi melalui konten edukatif"
   }
 ],
   mingguan: [
